@@ -1,0 +1,98 @@
+% Konfigurasi utama dokumen.
+% File ini opsional namanya; bisa diganti lalu di-\input dari file utama Anda.
+% Semua perintah di sini diletakkan di preamble (sebelum \begin{document}).
+
+%==============================================================================%
+%  INFORMASI KARYA TULIS
+%==============================================================================%
+
+% Judul (wajib).
+\judul{Judul Karya Ilmiah Anda}                  % Bahasa Indonesia.
+\judulInggris{Your Scientific Publication Title} % English.
+\kampusMerdekaType{}                             % Khusus Kampus Merdeka (kosongkan jika tidak dipakai).
+
+% Deklarasi penggunaan AI (kosongkan jika tidak dipakai).
+\aiplatform{}   % contoh: ChatGPT, GitHub Copilot
+\tujuanai{}     % contoh: membantu penulisan kode
+
+%==============================================================================%
+%  INFORMASI PIHAK TERKAIT DAN BIODATA LAIN
+%==============================================================================%
+
+% Penulis (wajib): satu \penulis per orang.
+\penulis{Nama Lengkap Anda}
+\npm{Nomor Pokok Mahasiswa Anda}
+\programStudi{Program Studi Anda}{Your Study Program}
+
+% Penulis kedua (opsional).
+%\penulis{Nama Lengkap Penulis Kedua}
+%\npm{NPM Penulis Kedua}
+%\programStudi{Program Studi Penulis Kedua}{Second Author Study Program}
+
+% Penulis ketiga (opsional).
+%\penulis{Nama Lengkap Penulis Ketiga}
+%\npm{NPM Penulis Ketiga}
+%\programStudi{Program Studi Penulis Ketiga}{Third Author Study Program}
+
+% Penanggung jawab mitra (wajib untuk Kampus Merdeka).
+\mitra{}{}   % {jabatan}{instansi}, contoh: \mitra{Cohort Manager}{Bangkit Academy 2024}
+
+% Dosen pembimbing (wajib): minimal satu \pembimbing per orang.
+\pembimbing{Nama Pembimbing Pertama Anda}
+%\pembimbing{Nama Pembimbing Kedua Anda}  % Pembimbing kedua (opsional).
+%\pembimbing{Nama Pembimbing Ketiga}      % Pembimbing ketiga (umumnya S3).
+
+% Dosen penguji (minimal sesuai ketentuan prodi): satu \penguji per orang.
+\penguji{Nama Penguji Pertama Anda}
+\penguji{Nama Penguji Kedua Anda}
+%\penguji{Nama Penguji Ketiga}            % Penguji ketiga (opsional; umum di S2).
+%\penguji{Nama Penguji Keempat}           % Penguji keempat hingga keenam (opsional; umum di S3).
+%\penguji{Nama Penguji Kelima}
+%\penguji{Nama Penguji Keenam}
+
+\fakultas{Fakultas/Sekolah Anda}{Your Faculty/School}
+\gelar{Sarjana Komputer (S.Kom.)}         % Gelar yang diperoleh
+
+\bulanTahun{Bulan Tahun}                  % Bulan dan tahun publikasi (contoh: Mei 2026)
+\tahunAkademik{2025/2026}                 % Opsional untuk Surat Pernyataan (contoh: 2025/2026)
+\tanggalSiapSidang{Tanggal Bulan Tahun}   % Tanggal laporan diserahkan ke penguji/sekretariat.
+\tanggalLulus{Tanggal Bulan Tahun}        % Tanggal kelulusan dari sidang.
+\kota{Depok}                              % Kota (default: Depok).
+
+%==============================================================================%
+%  KONFIGURASI TEKNIS DOKUMEN
+%==============================================================================%
+
+% Konfigurasi BibLaTeX lanjutan (opsional).
+% Gunakan ini jika preset citation=... belum cukup.
+%\setuicitationpreset{custom}
+%\setuicitestyle{authoryear}
+%\setuibibstyle{chicago-authordate}
+%\setuicitationmapping{british}
+%\setuibiblatexoptions{sorting=nyt}
+%\setuibiblatexstyle{apa} % pintasan jika citestyle=bibstyle
+
+% Logo Makara (opsional). Isi dengan nama berkas gambar Anda (tanpa path),
+% atau path relatif dari direktori utama proyek (tempat thesis.tex berada).
+%\setmakaraimage{uithesis-makara.png}
+
+% Override nama tampilan tipe karya (opsional, per bahasa).
+%\namaTipeTesis{Tugas Akhir}{Final Project}
+
+% Pakai PDF pengesahan eksternal (opsional, tanpa ekstensi .pdf).
+%\pengesahanPDF{assets/pdfs/lembar-pengesahan}
+
+% Batas minimum entri semua halaman daftar (gambar, tabel, kode program, singkatan, dll.)
+% agar halaman daftar tidak muncul jika isinya terlalu sedikit (0 = selalu tampil).
+% Perubahan terlihat setelah dua kali kompilasi.
+%\minimumListEntries{3}
+
+
+% Judul bab (opsional, untuk konsistensi istilah di seluruh dokumen).
+
+\Var{\babSatu}{Pendahuluan}
+\Var{\babDua}{Kerangka Berpikir}
+\Var{\babTiga}{Penggunaan Lanjutan}
+\Var{\babEmpat}{Struktur Template}
+\Var{\babLima}{Kasus-Kasus Khusus}
+\Var{\kesimpulan}{Penutup}

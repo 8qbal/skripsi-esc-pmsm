@@ -1,0 +1,3018 @@
+** Drc report for BESC.kicad_pcb **
+** Created on 2026-11-26T11:32:33 **
+** Report includes: Errors, Warnings **
+
+** Found 747 DRC violations **
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(171.4750 mm, 123.1500 mm): Pad 1 [+3V3] of U1 on F.Cu
+    @(171.4750 mm, 122.6500 mm): Pad 2 [<no net>] of U1 on F.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(171.4750 mm, 122.6500 mm): Pad 2 [<no net>] of U1 on F.Cu
+    @(171.4750 mm, 122.1500 mm): Pad 3 [<no net>] of U1 on F.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(171.4750 mm, 122.1500 mm): Pad 3 [<no net>] of U1 on F.Cu
+    @(171.4750 mm, 121.6500 mm): Pad 4 [<no net>] of U1 on F.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(171.4750 mm, 121.6500 mm): Pad 4 [<no net>] of U1 on F.Cu
+    @(171.4750 mm, 121.1500 mm): Pad 5 [Net-(U1-PH0)] of U1 on F.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(171.4750 mm, 121.1500 mm): Pad 5 [Net-(U1-PH0)] of U1 on F.Cu
+    @(171.4750 mm, 120.6500 mm): Pad 6 [Net-(U1-PH1)] of U1 on F.Cu
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(156.6750 mm, 96.0000 mm): Polygon of R63 on B.Mask
+    @(152.3000 mm, 93.5000 mm): Track [/power_stage/ISNS_V_N] on B.Cu, length 3.1500 mm
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(171.4750 mm, 120.6500 mm): Pad 6 [Net-(U1-PH1)] of U1 on F.Cu
+    @(171.4750 mm, 120.1500 mm): Pad 7 [NRST] of U1 on F.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(171.4750 mm, 120.1500 mm): Pad 7 [NRST] of U1 on F.Cu
+    @(171.4750 mm, 119.6500 mm): Pad 8 [ISENSE_U_FILT] of U1 on F.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(171.4750 mm, 119.6500 mm): Pad 8 [ISENSE_U_FILT] of U1 on F.Cu
+    @(171.4750 mm, 119.1500 mm): Pad 9 [ISENSE_V_FILT] of U1 on F.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(171.4750 mm, 119.1500 mm): Pad 9 [ISENSE_V_FILT] of U1 on F.Cu
+    @(171.4750 mm, 118.6500 mm): Pad 10 [ISENSE_W_FILT] of U1 on F.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(171.4750 mm, 118.6500 mm): Pad 10 [ISENSE_W_FILT] of U1 on F.Cu
+    @(171.4750 mm, 118.1500 mm): Pad 11 [USENSE] of U1 on F.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(171.4750 mm, 118.1500 mm): Pad 11 [USENSE] of U1 on F.Cu
+    @(171.4750 mm, 117.6500 mm): Pad 12 [GND] of U1 on F.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(171.4750 mm, 117.6500 mm): Pad 12 [GND] of U1 on F.Cu
+    @(171.4750 mm, 117.1500 mm): Pad 13 [+3V3A] of U1 on F.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(171.4750 mm, 117.1500 mm): Pad 13 [+3V3A] of U1 on F.Cu
+    @(171.4750 mm, 116.6500 mm): Pad 14 [USENSE_U] of U1 on F.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(171.4750 mm, 116.6500 mm): Pad 14 [USENSE_U] of U1 on F.Cu
+    @(171.4750 mm, 116.1500 mm): Pad 15 [USENSE_V] of U1 on F.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(171.4750 mm, 116.1500 mm): Pad 15 [USENSE_V] of U1 on F.Cu
+    @(171.4750 mm, 115.6500 mm): Pad 16 [USENSE_W] of U1 on F.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(169.5500 mm, 113.7250 mm): Pad 17 [TEMP] of U1 on F.Cu
+    @(169.0500 mm, 113.7250 mm): Pad 18 [GND] of U1 on F.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(169.0500 mm, 113.7250 mm): Pad 18 [GND] of U1 on F.Cu
+    @(168.5500 mm, 113.7250 mm): Pad 19 [+3V3] of U1 on F.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(168.5500 mm, 113.7250 mm): Pad 19 [+3V3] of U1 on F.Cu
+    @(168.0500 mm, 113.7250 mm): Pad 20 [RX_SDA_NSS] of U1 on F.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(168.0500 mm, 113.7250 mm): Pad 20 [RX_SDA_NSS] of U1 on F.Cu
+    @(167.5500 mm, 113.7250 mm): Pad 21 [SCK_ADC_EXT] of U1 on F.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(167.5500 mm, 113.7250 mm): Pad 21 [SCK_ADC_EXT] of U1 on F.Cu
+    @(167.0500 mm, 113.7250 mm): Pad 22 [MISO_ADC_EXT2] of U1 on F.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(167.0500 mm, 113.7250 mm): Pad 22 [MISO_ADC_EXT2] of U1 on F.Cu
+    @(166.5500 mm, 113.7250 mm): Pad 23 [TX_SCL_MOSI] of U1 on F.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(166.5500 mm, 113.7250 mm): Pad 23 [TX_SCL_MOSI] of U1 on F.Cu
+    @(166.0500 mm, 113.7250 mm): Pad 24 [TEMP_MOTOR] of U1 on F.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(166.0500 mm, 113.7250 mm): Pad 24 [TEMP_MOTOR] of U1 on F.Cu
+    @(165.5500 mm, 113.7250 mm): Pad 25 [<no net>] of U1 on F.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(165.5500 mm, 113.7250 mm): Pad 25 [<no net>] of U1 on F.Cu
+    @(165.0500 mm, 113.7250 mm): Pad 26 [Net-(R71-Pad2)] of U1 on F.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(165.0500 mm, 113.7250 mm): Pad 26 [Net-(R71-Pad2)] of U1 on F.Cu
+    @(164.5500 mm, 113.7250 mm): Pad 27 [Net-(R70-Pad2)] of U1 on F.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(164.5500 mm, 113.7250 mm): Pad 27 [Net-(R70-Pad2)] of U1 on F.Cu
+    @(164.0500 mm, 113.7250 mm): Pad 28 [<no net>] of U1 on F.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(164.0500 mm, 113.7250 mm): Pad 28 [<no net>] of U1 on F.Cu
+    @(163.5500 mm, 113.7250 mm): Pad 29 [TX_SCL_MOSI] of U1 on F.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(163.5500 mm, 113.7250 mm): Pad 29 [TX_SCL_MOSI] of U1 on F.Cu
+    @(163.0500 mm, 113.7250 mm): Pad 30 [RX_SDA_NSS] of U1 on F.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(163.0500 mm, 113.7250 mm): Pad 30 [RX_SDA_NSS] of U1 on F.Cu
+    @(162.5500 mm, 113.7250 mm): Pad 31 [Net-(U1-VCAP_1)] of U1 on F.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(162.5500 mm, 113.7250 mm): Pad 31 [Net-(U1-VCAP_1)] of U1 on F.Cu
+    @(162.0500 mm, 113.7250 mm): Pad 32 [+3V3] of U1 on F.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(160.1250 mm, 115.6500 mm): Pad 33 [<no net>] of U1 on F.Cu
+    @(160.1250 mm, 116.1500 mm): Pad 34 [Net-(U1-PB13)] of U1 on F.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(160.1250 mm, 116.1500 mm): Pad 34 [Net-(U1-PB13)] of U1 on F.Cu
+    @(160.1250 mm, 116.6500 mm): Pad 35 [Net-(U1-PB14)] of U1 on F.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(160.1250 mm, 116.6500 mm): Pad 35 [Net-(U1-PB14)] of U1 on F.Cu
+    @(160.1250 mm, 117.1500 mm): Pad 36 [Net-(U1-PB15)] of U1 on F.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(160.1250 mm, 117.1500 mm): Pad 36 [Net-(U1-PB15)] of U1 on F.Cu
+    @(160.1250 mm, 117.6500 mm): Pad 37 [/io/HALL_U] of U1 on F.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(160.1250 mm, 117.6500 mm): Pad 37 [/io/HALL_U] of U1 on F.Cu
+    @(160.1250 mm, 118.1500 mm): Pad 38 [/io/HALL_V] of U1 on F.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(160.1250 mm, 118.1500 mm): Pad 38 [/io/HALL_V] of U1 on F.Cu
+    @(160.1250 mm, 118.6500 mm): Pad 39 [/io/HALL_W] of U1 on F.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(160.1250 mm, 118.6500 mm): Pad 39 [/io/HALL_W] of U1 on F.Cu
+    @(160.1250 mm, 119.1500 mm): Pad 40 [<no net>] of U1 on F.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(160.1250 mm, 119.1500 mm): Pad 40 [<no net>] of U1 on F.Cu
+    @(160.1250 mm, 119.6500 mm): Pad 41 [Net-(U1-PA8)] of U1 on F.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(160.1250 mm, 119.6500 mm): Pad 41 [Net-(U1-PA8)] of U1 on F.Cu
+    @(160.1250 mm, 120.1500 mm): Pad 42 [Net-(U1-PA9)] of U1 on F.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(160.1250 mm, 120.1500 mm): Pad 42 [Net-(U1-PA9)] of U1 on F.Cu
+    @(160.1250 mm, 120.6500 mm): Pad 43 [Net-(U1-PA10)] of U1 on F.Cu
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(89.1750 mm, 96.0000 mm): Polygon of R18 on B.Mask
+    @(84.8000 mm, 93.5000 mm): Track [/power_stage/ISNS_U_N] on B.Cu, length 3.4000 mm
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(160.1250 mm, 120.6500 mm): Pad 43 [Net-(U1-PA10)] of U1 on F.Cu
+    @(160.1250 mm, 121.1500 mm): Pad 44 [USB_DM] of U1 on F.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(160.1250 mm, 121.1500 mm): Pad 44 [USB_DM] of U1 on F.Cu
+    @(160.1250 mm, 121.6500 mm): Pad 45 [USB_DP] of U1 on F.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(160.1250 mm, 121.6500 mm): Pad 45 [USB_DP] of U1 on F.Cu
+    @(160.1250 mm, 122.1500 mm): Pad 46 [SWDIO] of U1 on F.Cu
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(224.1750 mm, 96.0000 mm): Polygon of R80 on B.Mask
+    @(219.8000 mm, 93.5000 mm): Track [/power_stage/ISNS_W_N] on B.Cu, length 3.4000 mm
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(160.1250 mm, 122.1500 mm): Pad 46 [SWDIO] of U1 on F.Cu
+    @(160.1250 mm, 122.6500 mm): Pad 47 [Net-(U1-VCAP_2)] of U1 on F.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(160.1250 mm, 122.6500 mm): Pad 47 [Net-(U1-VCAP_2)] of U1 on F.Cu
+    @(160.1250 mm, 123.1500 mm): Pad 48 [+3V3] of U1 on F.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(162.0500 mm, 125.0750 mm): Pad 49 [SWCLK] of U1 on F.Cu
+    @(162.5500 mm, 125.0750 mm): Pad 50 [<no net>] of U1 on F.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(162.5500 mm, 125.0750 mm): Pad 50 [<no net>] of U1 on F.Cu
+    @(163.0500 mm, 125.0750 mm): Pad 51 [<no net>] of U1 on F.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(163.0500 mm, 125.0750 mm): Pad 51 [<no net>] of U1 on F.Cu
+    @(163.5500 mm, 125.0750 mm): Pad 52 [<no net>] of U1 on F.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(163.5500 mm, 125.0750 mm): Pad 52 [<no net>] of U1 on F.Cu
+    @(164.0500 mm, 125.0750 mm): Pad 53 [<no net>] of U1 on F.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(164.0500 mm, 125.0750 mm): Pad 53 [<no net>] of U1 on F.Cu
+    @(164.5500 mm, 125.0750 mm): Pad 54 [<no net>] of U1 on F.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(164.5500 mm, 125.0750 mm): Pad 54 [<no net>] of U1 on F.Cu
+    @(165.0500 mm, 125.0750 mm): Pad 55 [<no net>] of U1 on F.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(165.0500 mm, 125.0750 mm): Pad 55 [<no net>] of U1 on F.Cu
+    @(165.5500 mm, 125.0750 mm): Pad 56 [<no net>] of U1 on F.Cu
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(36.4700 mm, 111.0400 mm): Pad 1 [VFB] of U2 on B.Cu
+    @(36.4700 mm, 110.5400 mm): Pad 2 [ITH] of U2 on B.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(165.5500 mm, 125.0750 mm): Pad 56 [<no net>] of U1 on F.Cu
+    @(166.0500 mm, 125.0750 mm): Pad 57 [DISABLE] of U1 on F.Cu
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(36.4700 mm, 111.0400 mm): Pad 1 [VFB] of U2 on B.Cu
+    @(38.4200 mm, 109.5400 mm): Pad 25 [GND] of U2 on B.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(166.0500 mm, 125.0750 mm): Pad 57 [DISABLE] of U1 on F.Cu
+    @(166.5500 mm, 125.0750 mm): Pad 58 [RC_PWM] of U1 on F.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(166.5500 mm, 125.0750 mm): Pad 58 [RC_PWM] of U1 on F.Cu
+    @(167.0500 mm, 125.0750 mm): Pad 59 [<no net>] of U1 on F.Cu
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(36.4700 mm, 110.5400 mm): Pad 2 [ITH] of U2 on B.Cu
+    @(36.4700 mm, 110.0400 mm): Pad 3 [GND] of U2 on B.Cu
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(36.4700 mm, 110.5400 mm): Pad 2 [ITH] of U2 on B.Cu
+    @(38.4200 mm, 109.5400 mm): Pad 25 [GND] of U2 on B.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(167.0500 mm, 125.0750 mm): Pad 59 [<no net>] of U1 on F.Cu
+    @(167.5500 mm, 125.0750 mm): Pad 60 [GND] of U1 on F.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(167.5500 mm, 125.0750 mm): Pad 60 [GND] of U1 on F.Cu
+    @(168.0500 mm, 125.0750 mm): Pad 61 [CAN_RX] of U1 on F.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(168.0500 mm, 125.0750 mm): Pad 61 [CAN_RX] of U1 on F.Cu
+    @(168.5500 mm, 125.0750 mm): Pad 62 [CAN_TX] of U1 on F.Cu
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(36.4700 mm, 109.5400 mm): Pad 4 [GND] of U2 on B.Cu
+    @(36.4700 mm, 109.0400 mm): Pad 5 [INTVCC] of U2 on B.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(168.5500 mm, 125.0750 mm): Pad 62 [CAN_TX] of U1 on F.Cu
+    @(169.0500 mm, 125.0750 mm): Pad 63 [GND] of U1 on F.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(169.0500 mm, 125.0750 mm): Pad 63 [GND] of U1 on F.Cu
+    @(169.5500 mm, 125.0750 mm): Pad 64 [+3V3] of U1 on F.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(144.9000 mm, 121.1875 mm): Pad 1 [Net-(R56-Pad2)] of U12 on F.Cu
+    @(144.9750 mm, 120.6500 mm): Pad 2 [GND] of U12 on F.Cu
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(36.4700 mm, 109.0400 mm): Pad 5 [INTVCC] of U2 on B.Cu
+    @(36.4700 mm, 108.5400 mm): Pad 6 [GND] of U2 on B.Cu
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(36.4700 mm, 109.0400 mm): Pad 5 [INTVCC] of U2 on B.Cu
+    @(38.4200 mm, 109.5400 mm): Pad 25 [GND] of U2 on B.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(144.9750 mm, 120.6500 mm): Pad 2 [GND] of U12 on F.Cu
+    @(144.9000 mm, 120.1125 mm): Pad 3 [Net-(R57-Pad2)] of U12 on F.Cu
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(36.4700 mm, 108.5400 mm): Pad 6 [GND] of U2 on B.Cu
+    @(36.4700 mm, 108.0400 mm): Pad 7 [PG] of U2 on B.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(143.2000 mm, 120.1125 mm): Pad 4 [Net-(J1-D-)] of U12 on F.Cu
+    @(143.1250 mm, 120.6500 mm): Pad 5 [Net-(J1-VBUS)] of U12 on F.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(143.1250 mm, 120.6500 mm): Pad 5 [Net-(J1-VBUS)] of U12 on F.Cu
+    @(143.2000 mm, 121.1875 mm): Pad 6 [Net-(J1-D+)] of U12 on F.Cu
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(36.4700 mm, 108.0400 mm): Pad 7 [PG] of U2 on B.Cu
+    @(38.4200 mm, 109.5400 mm): Pad 25 [GND] of U2 on B.Cu
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(37.4200 mm, 107.0900 mm): Pad 8 [Net-(U2-FREQ)] of U2 on B.Cu
+    @(37.9200 mm, 107.0900 mm): Pad 9 [Net-(U2-DRVSET)] of U2 on B.Cu
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(37.4200 mm, 107.0900 mm): Pad 8 [Net-(U2-FREQ)] of U2 on B.Cu
+    @(38.4200 mm, 109.5400 mm): Pad 25 [GND] of U2 on B.Cu
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(37.9200 mm, 107.0900 mm): Pad 9 [Net-(U2-DRVSET)] of U2 on B.Cu
+    @(38.4200 mm, 107.0900 mm): Pad 10 [GND] of U2 on B.Cu
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(37.9200 mm, 107.0900 mm): Pad 9 [Net-(U2-DRVSET)] of U2 on B.Cu
+    @(38.4200 mm, 109.5400 mm): Pad 25 [GND] of U2 on B.Cu
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(38.4200 mm, 107.0900 mm): Pad 10 [GND] of U2 on B.Cu
+    @(38.9200 mm, 107.0900 mm): Pad 11 [TOP_GATE] of U2 on B.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(94.1000 mm, 114.5000 mm): Pad 1 [+5V] of U10 on F.Cu
+    @(95.0500 mm, 114.5000 mm): Pad 2 [GND] of U10 on F.Cu
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(38.9200 mm, 107.0900 mm): Pad 11 [TOP_GATE] of U2 on B.Cu
+    @(39.4200 mm, 107.0900 mm): Pad 12 [SW] of U2 on B.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(95.0500 mm, 114.5000 mm): Pad 2 [GND] of U10 on F.Cu
+    @(96.0000 mm, 114.5000 mm): Pad 3 [+5V] of U10 on F.Cu
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(38.9200 mm, 107.0900 mm): Pad 11 [TOP_GATE] of U2 on B.Cu
+    @(38.4200 mm, 109.5400 mm): Pad 25 [GND] of U2 on B.Cu
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(39.4200 mm, 107.0900 mm): Pad 12 [SW] of U2 on B.Cu
+    @(38.4200 mm, 109.5400 mm): Pad 25 [GND] of U2 on B.Cu
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(40.3700 mm, 108.0400 mm): Pad 13 [Net-(U2-BOOST)] of U2 on B.Cu
+    @(40.3700 mm, 108.5400 mm): Pad 14 [BOTTOM_GATE] of U2 on B.Cu
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(40.3700 mm, 108.0400 mm): Pad 13 [Net-(U2-BOOST)] of U2 on B.Cu
+    @(38.4200 mm, 109.5400 mm): Pad 25 [GND] of U2 on B.Cu
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(40.3700 mm, 108.5400 mm): Pad 14 [BOTTOM_GATE] of U2 on B.Cu
+    @(40.3700 mm, 109.0400 mm): Pad 15 [DRVCC] of U2 on B.Cu
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(40.3700 mm, 108.5400 mm): Pad 14 [BOTTOM_GATE] of U2 on B.Cu
+    @(38.4200 mm, 109.5400 mm): Pad 25 [GND] of U2 on B.Cu
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(40.3700 mm, 109.0400 mm): Pad 15 [DRVCC] of U2 on B.Cu
+    @(38.4200 mm, 109.5400 mm): Pad 25 [GND] of U2 on B.Cu
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(40.3700 mm, 109.5400 mm): Pad 16 [DRVCC] of U2 on B.Cu
+    @(40.3700 mm, 110.0400 mm): Pad 17 [Net-(U2-VIN)] of U2 on B.Cu
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(40.3700 mm, 109.5400 mm): Pad 16 [DRVCC] of U2 on B.Cu
+    @(38.4200 mm, 109.5400 mm): Pad 25 [GND] of U2 on B.Cu
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(40.3700 mm, 110.0400 mm): Pad 17 [Net-(U2-VIN)] of U2 on B.Cu
+    @(40.3700 mm, 110.5400 mm): Pad 18 [+12V] of U2 on B.Cu
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(40.3700 mm, 110.0400 mm): Pad 17 [Net-(U2-VIN)] of U2 on B.Cu
+    @(38.4200 mm, 109.5400 mm): Pad 25 [GND] of U2 on B.Cu
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(40.3700 mm, 110.5400 mm): Pad 18 [+12V] of U2 on B.Cu
+    @(40.3700 mm, 111.0400 mm): Pad 19 [IGNITION] of U2 on B.Cu
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(40.3700 mm, 110.5400 mm): Pad 18 [+12V] of U2 on B.Cu
+    @(38.4200 mm, 109.5400 mm): Pad 25 [GND] of U2 on B.Cu
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(40.3700 mm, 111.0400 mm): Pad 19 [IGNITION] of U2 on B.Cu
+    @(38.4200 mm, 109.5400 mm): Pad 25 [GND] of U2 on B.Cu
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(39.4200 mm, 111.9900 mm): Pad 20 [INTVCC] of U2 on B.Cu
+    @(38.4200 mm, 109.5400 mm): Pad 25 [GND] of U2 on B.Cu
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(39.4200 mm, 111.9900 mm): Pad 20 [INTVCC] of U2 on B.Cu
+    @(38.9200 mm, 111.9900 mm): Pad 21 [OVLO] of U2 on B.Cu
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(38.9200 mm, 111.9900 mm): Pad 21 [OVLO] of U2 on B.Cu
+    @(38.4200 mm, 109.5400 mm): Pad 25 [GND] of U2 on B.Cu
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(38.9200 mm, 111.9900 mm): Pad 21 [OVLO] of U2 on B.Cu
+    @(38.4200 mm, 111.9900 mm): Pad 22 [SENSE+] of U2 on B.Cu
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(38.4200 mm, 111.9900 mm): Pad 22 [SENSE+] of U2 on B.Cu
+    @(38.4200 mm, 109.5400 mm): Pad 25 [GND] of U2 on B.Cu
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(38.4200 mm, 111.9900 mm): Pad 22 [SENSE+] of U2 on B.Cu
+    @(37.9200 mm, 111.9900 mm): Pad 23 [+12V] of U2 on B.Cu
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(37.9200 mm, 111.9900 mm): Pad 23 [+12V] of U2 on B.Cu
+    @(38.4200 mm, 109.5400 mm): Pad 25 [GND] of U2 on B.Cu
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(37.9200 mm, 111.9900 mm): Pad 23 [+12V] of U2 on B.Cu
+    @(37.4200 mm, 111.9900 mm): Pad 24 [Net-(U2-SS)] of U2 on B.Cu
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(37.4200 mm, 111.9900 mm): Pad 24 [Net-(U2-SS)] of U2 on B.Cu
+    @(38.4200 mm, 109.5400 mm): Pad 25 [GND] of U2 on B.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(143.0750 mm, 124.6800 mm): PTH pad 1 [Net-(J1-VBUS)] of J1
+    @(143.7250 mm, 125.6800 mm): PTH pad 2 [Net-(J1-D-)] of J1
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(143.0750 mm, 124.6800 mm): PTH pad 1 [Net-(J1-VBUS)] of J1
+    @(143.7250 mm, 125.6800 mm): PTH pad 2 [Net-(J1-D-)] of J1
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(40.0500 mm, 111.1500 mm): Polygon on F.Mask
+    @(35.8375 mm, 107.6500 mm): Pad 2 [GND] of C44 on F.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(40.0500 mm, 111.1500 mm): Polygon on F.Mask
+    @(35.8000 mm, 109.3625 mm): Pad 1 [GND] of C43 on F.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(40.0500 mm, 111.1500 mm): Polygon on F.Mask
+    @(40.9925 mm, 108.1500 mm): Track [GND] on F.Cu, length 1.5675 mm
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(40.0500 mm, 111.1500 mm): Polygon on F.Mask
+    @(40.0500 mm, 112.1500 mm): Zone [GND] on F.Cu, priority 2
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(40.0500 mm, 111.1500 mm): Polygon on F.Mask
+    @(37.6750 mm, 109.1500 mm): Via [GND] on F.Cu - B.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(40.0500 mm, 111.1500 mm): Polygon on F.Mask
+    @(39.1750 mm, 109.9000 mm): Via [GND] on F.Cu - B.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(40.0500 mm, 111.1500 mm): Polygon on F.Mask
+    @(38.4250 mm, 110.6500 mm): Via [GND] on F.Cu - B.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(40.0500 mm, 111.1500 mm): Polygon on F.Mask
+    @(39.1750 mm, 108.4000 mm): Via [GND] on F.Cu - B.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(40.0500 mm, 111.1500 mm): Polygon on F.Mask
+    @(34.3000 mm, 103.9000 mm): Via [GND] on F.Cu - B.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(40.0500 mm, 111.1500 mm): Polygon on F.Mask
+    @(38.4250 mm, 109.1500 mm): Via [GND] on F.Cu - B.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(40.0500 mm, 111.1500 mm): Polygon on F.Mask
+    @(37.6750 mm, 109.9000 mm): Via [GND] on F.Cu - B.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(40.0500 mm, 111.1500 mm): Polygon on F.Mask
+    @(39.1750 mm, 109.1500 mm): Via [GND] on F.Cu - B.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(40.0500 mm, 111.1500 mm): Polygon on F.Mask
+    @(37.6750 mm, 110.6500 mm): Via [GND] on F.Cu - B.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(40.0500 mm, 111.1500 mm): Polygon on F.Mask
+    @(39.1750 mm, 110.6500 mm): Via [GND] on F.Cu - B.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(40.0500 mm, 111.1500 mm): Polygon on F.Mask
+    @(37.6750 mm, 108.4000 mm): Via [GND] on F.Cu - B.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(40.0500 mm, 111.1500 mm): Polygon on F.Mask
+    @(38.4250 mm, 108.4000 mm): Via [GND] on F.Cu - B.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(40.0500 mm, 111.1500 mm): Polygon on F.Mask
+    @(38.4250 mm, 109.9000 mm): Via [GND] on F.Cu - B.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(40.0500 mm, 111.1500 mm): Polygon on F.Mask
+    @(37.5600 mm, 102.9800 mm): Via [GND] on F.Cu - B.Cu
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(84.8000 mm, 89.4000 mm): Polygon on B.Mask
+    @(147.3000 mm, 88.4000 mm): Pad 1 [GND] of J12 on B.Cu
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(84.8000 mm, 89.4000 mm): Polygon on B.Mask
+    @(82.1125 mm, 93.5000 mm): Pad 4 [GND] of R18 on B.Cu
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(84.8000 mm, 89.4000 mm): Polygon on B.Mask
+    @(87.4875 mm, 93.5000 mm): Pad 4 [GND] of R18 on B.Cu
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(84.8000 mm, 89.4000 mm): Polygon on B.Mask
+    @(102.3000 mm, 91.9000 mm): PTH pad 2 [GND] of C110
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(84.8000 mm, 89.4000 mm): Polygon on B.Mask
+    @(68.0500 mm, 91.9000 mm): PTH pad 2 [GND] of C111
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(84.8000 mm, 89.4000 mm): Polygon on B.Mask
+    @(112.5500 mm, 84.4000 mm): Zone [GND] on B.Cu, priority 1
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(152.3000 mm, 89.4000 mm): Polygon on B.Mask
+    @(135.5500 mm, 91.9000 mm): PTH pad 2 [GND] of C109
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(152.3000 mm, 89.4000 mm): Polygon on B.Mask
+    @(147.3000 mm, 88.4000 mm): Pad 1 [GND] of J12 on B.Cu
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(152.3000 mm, 89.4000 mm): Polygon on B.Mask
+    @(169.8000 mm, 91.9000 mm): PTH pad 2 [GND] of C108
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(152.3000 mm, 89.4000 mm): Polygon on B.Mask
+    @(149.6125 mm, 93.5000 mm): Pad 4 [GND] of R63 on B.Cu
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(152.3000 mm, 89.4000 mm): Polygon on B.Mask
+    @(154.9875 mm, 93.5000 mm): Pad 4 [GND] of R63 on B.Cu
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(152.3000 mm, 89.4000 mm): Polygon on B.Mask
+    @(112.5500 mm, 84.4000 mm): Zone [GND] on B.Cu, priority 1
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(219.8000 mm, 89.4000 mm): Polygon on B.Mask
+    @(147.3000 mm, 88.4000 mm): Pad 1 [GND] of J12 on B.Cu
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(219.8000 mm, 89.4000 mm): Polygon on B.Mask
+    @(222.4875 mm, 93.5000 mm): Pad 4 [GND] of R80 on B.Cu
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(219.8000 mm, 89.4000 mm): Polygon on B.Mask
+    @(203.0500 mm, 91.9000 mm): PTH pad 2 [GND] of C107
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(219.8000 mm, 89.4000 mm): Polygon on B.Mask
+    @(237.3000 mm, 91.9000 mm): PTH pad 2 [GND] of C106
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(219.8000 mm, 89.4000 mm): Polygon on B.Mask
+    @(217.1125 mm, 93.5000 mm): Pad 4 [GND] of R80 on B.Cu
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(219.8000 mm, 89.4000 mm): Polygon on B.Mask
+    @(112.5500 mm, 84.4000 mm): Zone [GND] on B.Cu, priority 1
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(219.8000 mm, 89.4000 mm): Polygon on B.Mask
+    @(244.8000 mm, 84.4000 mm): Track [GND] on B.Cu, length 10.6066 mm
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(156.6750 mm, 96.0000 mm): Polygon of R63 on B.Mask
+    @(152.3000 mm, 93.5000 mm): Track [/power_stage/ISNS_V_N] on B.Cu, length 3.1500 mm
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(156.6750 mm, 96.0000 mm): Polygon of R63 on B.Mask
+    @(152.3000 mm, 93.5000 mm): Pad 3 [/power_stage/ISNS_V_N] of R63 on B.Cu
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(156.6750 mm, 96.0000 mm): Polygon of R63 on B.Mask
+    @(152.3000 mm, 93.5000 mm): Track [/power_stage/ISNS_V_N] on B.Cu, length 3.1500 mm
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(156.6750 mm, 96.0000 mm): Polygon of R63 on B.Mask
+    @(152.3000 mm, 93.5000 mm): Pad 3 [/power_stage/ISNS_V_N] of R63 on B.Cu
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(89.1750 mm, 96.0000 mm): Polygon of R18 on B.Mask
+    @(84.8000 mm, 93.5000 mm): Track [/power_stage/ISNS_U_N] on B.Cu, length 3.4000 mm
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(89.1750 mm, 96.0000 mm): Polygon of R18 on B.Mask
+    @(84.8000 mm, 93.5000 mm): Pad 3 [/power_stage/ISNS_U_N] of R18 on B.Cu
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(89.1750 mm, 96.0000 mm): Polygon of R18 on B.Mask
+    @(84.8000 mm, 93.5000 mm): Track [/power_stage/ISNS_U_N] on B.Cu, length 3.4000 mm
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(89.1750 mm, 96.0000 mm): Polygon of R18 on B.Mask
+    @(84.8000 mm, 93.5000 mm): Pad 3 [/power_stage/ISNS_U_N] of R18 on B.Cu
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(224.1750 mm, 96.0000 mm): Polygon of R80 on B.Mask
+    @(219.8000 mm, 93.5000 mm): Track [/power_stage/ISNS_W_N] on B.Cu, length 3.4000 mm
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(224.1750 mm, 96.0000 mm): Polygon of R80 on B.Mask
+    @(219.8000 mm, 93.5000 mm): Pad 3 [/power_stage/ISNS_W_N] of R80 on B.Cu
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(224.1750 mm, 96.0000 mm): Polygon of R80 on B.Mask
+    @(219.8000 mm, 93.5000 mm): Track [/power_stage/ISNS_W_N] on B.Cu, length 3.4000 mm
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(224.1750 mm, 96.0000 mm): Polygon of R80 on B.Mask
+    @(219.8000 mm, 93.5000 mm): Pad 3 [/power_stage/ISNS_W_N] of R80 on B.Cu
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0,5000 mm; actual 0,4800 mm)
+    Rule: board setup constraints edge; error
+    @(260.8000 mm, 127.9000 mm): Segment on Edge.Cuts
+    @(163.1600 mm, 127.3200 mm): Track [SWCLK] on F.Cu, length 20.5100 mm
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0,5000 mm; actual 0,4800 mm)
+    Rule: board setup constraints edge; error
+    @(260.8000 mm, 127.9000 mm): Segment on Edge.Cuts
+    @(183.6700 mm, 127.3200 mm): Track [SWCLK] on F.Cu, length 2.7153 mm
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0,5000 mm; actual 0,4800 mm)
+    Rule: board setup constraints edge; error
+    @(260.8000 mm, 127.9000 mm): Segment on Edge.Cuts
+    @(162.0500 mm, 126.2100 mm): Track [SWCLK] on F.Cu, length 1.5698 mm
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0,5000 mm; actual 0,4500 mm)
+    Rule: board setup constraints edge; error
+    @(260.8000 mm, 127.9000 mm): Segment on Edge.Cuts
+    @(64.8000 mm, 127.9000 mm): Zone [+3V3] on In1.Cu, priority 0
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0,5000 mm; actual 0,3000 mm)
+    Rule: board setup constraints edge; error
+    @(33.8000 mm, 60.9000 mm): Segment on Edge.Cuts
+    @(53.3000 mm, 64.4000 mm): PTH pad 1 [Net-(H1-Pad1)] of H1
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0,5000 mm; actual 0,3000 mm)
+    Rule: board setup constraints edge; error
+    @(33.8000 mm, 60.9000 mm): Segment on Edge.Cuts
+    @(250.8000 mm, 64.4000 mm): PTH pad 1 [Net-(H3-Pad1)] of H3
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0,5000 mm; actual 0,3000 mm)
+    Rule: board setup constraints edge; error
+    @(33.8000 mm, 60.9000 mm): Segment on Edge.Cuts
+    @(186.3000 mm, 64.4000 mm): PTH pad 1 [Net-(H2-Pad1)] of H2
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0,5000 mm; actual 0,3000 mm)
+    Rule: board setup constraints edge; error
+    @(33.8000 mm, 60.9000 mm): Segment on Edge.Cuts
+    @(119.3000 mm, 64.4000 mm): PTH pad 1 [Net-(H4-Pad1)] of H4
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; error
+    @(53.3000 mm, 64.4000 mm): Footprint H1
+    @(47.3000 mm, 76.4000 mm): Footprint C100
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; error
+    @(90.3000 mm, 72.4000 mm): Footprint R11
+    @(92.3000 mm, 73.4000 mm): Footprint Q2
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; error
+    @(157.8000 mm, 72.4625 mm): Footprint R66
+    @(159.8000 mm, 73.4000 mm): Footprint Q15
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; error
+    @(225.3000 mm, 72.4000 mm): Footprint R83
+    @(227.2200 mm, 73.4000 mm): Footprint Q23
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; error
+    @(122.3000 mm, 76.9000 mm): Footprint C103
+    @(119.3000 mm, 64.4000 mm): Footprint H4
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; error
+    @(189.8000 mm, 76.9000 mm): Footprint C95
+    @(186.3000 mm, 64.4000 mm): Footprint H2
+[clearance]: Clearance violation (netclass 'high voltage' clearance 0,3000 mm; actual 0,2831 mm)
+    Rule: netclass 'high voltage'; error
+    @(38.9200 mm, 106.1550 mm): Track [TOP_GATE] on B.Cu, length 0.2500 mm
+    @(39.4200 mm, 106.3400 mm): Track [SW] on B.Cu, length 1.1915 mm
+[clearance]: Clearance violation (netclass 'high voltage' clearance 0,3000 mm; actual 0,2750 mm)
+    Rule: netclass 'high voltage'; error
+    @(38.4200 mm, 107.0900 mm): Pad 10 [GND] of U2 on B.Cu
+    @(38.9200 mm, 107.0900 mm): Track [TOP_GATE] on B.Cu, length 0.9350 mm
+[clearance]: Clearance violation (netclass 'high voltage' clearance 0,3000 mm; actual 0,2500 mm)
+    Rule: netclass 'high voltage'; error
+    @(39.4200 mm, 106.3400 mm): Track [SW] on B.Cu, length 1.1915 mm
+    @(38.9200 mm, 107.0900 mm): Track [TOP_GATE] on B.Cu, length 0.9350 mm
+[clearance]: Clearance violation (netclass 'high voltage' clearance 0,3000 mm; actual 0,2750 mm)
+    Rule: netclass 'high voltage'; error
+    @(39.4200 mm, 107.0900 mm): Track [SW] on B.Cu, length 0.7500 mm
+    @(38.9200 mm, 107.0900 mm): Track [TOP_GATE] on B.Cu, length 0.9350 mm
+[clearance]: Clearance violation (netclass 'high voltage' clearance 0,3000 mm; actual 0,2750 mm)
+    Rule: netclass 'high voltage'; error
+    @(38.4200 mm, 107.0900 mm): Track [GND] on B.Cu, length 2.4500 mm
+    @(38.9200 mm, 107.0900 mm): Pad 11 [TOP_GATE] of U2 on B.Cu
+[clearance]: Clearance violation (zone clearance 0,2000 mm; actual 0,1989 mm)
+    Local override; error
+    @(149.8000 mm, 108.9375 mm): Pad 1 [+3V3] of C35 on F.Cu
+    @(149.0500 mm, 98.1500 mm): Zone [GND] on F.Cu, priority 1
+[clearance]: Clearance violation (netclass 'high voltage' clearance 0,3000 mm; actual 0,2993 mm)
+    Rule: netclass 'high voltage'; error
+    @(252.4350 mm, 103.7500 mm): Pad 13 [<no net>] of U14 on B.Cu
+    @(254.0500 mm, 97.9000 mm): Zone [PHASE_W] on B.Cu, priority 0
+[clearance]: Clearance violation (zone clearance 0,5000 mm; actual 0,4993 mm)
+    Local override; error
+    @(181.1250 mm, 103.2500 mm): Pad 10 [Net-(R29-Pad1)] of U5 on B.Cu
+    @(112.5500 mm, 84.4000 mm): Zone [GND] on B.Cu, priority 1
+[clearance]: Clearance violation (zone clearance 0,5000 mm; actual 0,4993 mm)
+    Local override; error
+    @(113.6250 mm, 103.2500 mm): Pad 10 [Net-(R28-Pad1)] of U3 on B.Cu
+    @(112.5500 mm, 84.4000 mm): Zone [GND] on B.Cu, priority 1
+[clearance]: Clearance violation (netclass 'high voltage' clearance 0,3000 mm; actual 0,2993 mm)
+    Rule: netclass 'high voltage'; error
+    @(184.9350 mm, 103.2500 mm): Pad 13 [<no net>] of U5 on B.Cu
+    @(186.5500 mm, 97.4000 mm): Zone [PHASE_V] on B.Cu, priority 0
+[clearance]: Clearance violation (zone clearance 0,2000 mm; actual 0,1989 mm)
+    Local override; error
+    @(175.3000 mm, 110.6875 mm): Pad 1 [TEMP] of C11 on F.Cu
+    @(178.3000 mm, 106.9000 mm): Zone [GND] on F.Cu, priority 0
+[clearance]: Clearance violation (netclass 'high voltage' clearance 0,3000 mm; actual 0,2993 mm)
+    Rule: netclass 'high voltage'; error
+    @(117.4350 mm, 103.2500 mm): Pad 13 [<no net>] of U3 on B.Cu
+    @(119.0500 mm, 97.4000 mm): Zone [PHASE_U] on B.Cu, priority 0
+[clearance]: Clearance violation (zone clearance 0,5000 mm; actual 0,4988 mm)
+    Local override; error
+    @(47.7000 mm, 114.2500 mm): Pad 2 [GND] of C39 on F.Cu
+    @(45.5500 mm, 121.9000 mm): Zone [+72V] on F.Cu, priority 4
+[clearance]: Clearance violation (zone clearance 0,3000 mm; actual 0,2989 mm)
+    Local override; error
+    @(42.5875 mm, 106.9000 mm): Pad 1 [DRVCC] of C54 on F.Cu
+    @(40.0500 mm, 112.1500 mm): Zone [GND] on F.Cu, priority 2
+[clearance]: Clearance violation (zone clearance 0,3000 mm; actual 0,2989 mm)
+    Local override; error
+    @(35.8000 mm, 110.9375 mm): Pad 2 [ITH] of C43 on F.Cu
+    @(40.0500 mm, 112.1500 mm): Zone [GND] on F.Cu, priority 2
+[clearance]: Clearance violation (zone clearance 0,2000 mm; actual 0,1994 mm)
+    Local override; error
+    @(94.1000 mm, 114.5000 mm): Pad 1 [+5V] of U10 on F.Cu
+    @(93.5400 mm, 113.6500 mm): Zone [GND] on F.Cu, priority 3
+[clearance]: Clearance violation (zone clearance 0,2000 mm; actual 0,1992 mm)
+    Local override; error
+    @(96.0000 mm, 114.5000 mm): Pad 3 [+5V] of U10 on F.Cu
+    @(98.0500 mm, 115.1500 mm): Zone [+3V3] on F.Cu, priority 0
+[clearance]: Clearance violation (zone clearance 0,2000 mm; actual 0,1992 mm)
+    Local override; error
+    @(94.1000 mm, 112.3000 mm): Pad 5 [+3V3] of U10 on F.Cu
+    @(93.5400 mm, 113.6500 mm): Zone [GND] on F.Cu, priority 3
+[clearance]: Clearance violation (zone clearance 0,2000 mm; actual 0,1982 mm)
+    Local override; error
+    @(78.8000 mm, 119.1500 mm): PTH pad 1 [GND] of J2
+    @(64.8000 mm, 127.9000 mm): Zone [+3V3] on In1.Cu, priority 0
+[clearance]: Clearance violation (zone clearance 0,2000 mm; actual 0,1990 mm)
+    Local override; error
+    @(143.0750 mm, 124.6800 mm): PTH pad 1 [Net-(J1-VBUS)] of J1
+    @(64.8000 mm, 127.9000 mm): Zone [+3V3] on In1.Cu, priority 0
+[clearance]: Clearance violation (zone clearance 0,3000 mm; actual 0,2990 mm)
+    Local override; error
+    @(143.0750 mm, 124.6800 mm): PTH pad 1 [Net-(J1-VBUS)] of J1
+    @(96.0500 mm, 127.9000 mm): Zone [GND] on In2.Cu, priority 0
+[clearance]: Clearance violation (netclass 'high voltage' clearance 0,3000 mm; actual 0,2500 mm)
+    Rule: netclass 'high voltage'; error
+    @(38.4200 mm, 107.0900 mm): Pad 10 [GND] of U2 on B.Cu
+    @(38.9200 mm, 107.0900 mm): Pad 11 [TOP_GATE] of U2 on B.Cu
+[clearance]: Clearance violation (netclass 'high voltage' clearance 0,3000 mm; actual 0,2500 mm)
+    Rule: netclass 'high voltage'; error
+    @(39.4200 mm, 107.0900 mm): Pad 12 [SW] of U2 on B.Cu
+    @(38.9200 mm, 107.0900 mm): Pad 11 [TOP_GATE] of U2 on B.Cu
+[clearance]: Clearance violation (zone clearance 0,5000 mm; actual 0,4989 mm)
+    Local override; error
+    @(193.8375 mm, 94.4000 mm): Pad 1 [+3V3] of TH1 on B.Cu
+    @(238.0500 mm, 93.9000 mm): Zone [Net-(Q20-S)] on B.Cu, priority 0
+[clearance]: Clearance violation (netclass 'high voltage' clearance 0,3000 mm; actual 0,2000 mm)
+    Rule: netclass 'high voltage'; error
+    @(38.4200 mm, 109.5400 mm): Pad 25 [GND] of U2 on B.Cu
+    @(38.9200 mm, 107.0900 mm): Pad 11 [TOP_GATE] of U2 on B.Cu
+[clearance]: Clearance violation (netclass 'high voltage' clearance 0,3000 mm; actual 0,2000 mm)
+    Rule: netclass 'high voltage'; error
+    @(38.4200 mm, 109.5400 mm): Pad 25 [GND] of U2 on B.Cu
+    @(39.4200 mm, 107.0900 mm): Pad 12 [SW] of U2 on B.Cu
+[zones_intersect]: Copper zones intersect (intersecting zones must have distinct priorities)
+    Local override; error
+    @(76.8000 mm, 121.9000 mm): Zone [+12V] on F.Cu, priority 1
+    @(53.8000 mm, 112.6500 mm): Zone [+12V] on F.Cu, priority 1
+[zones_intersect]: Copper zones intersect (intersecting zones must have distinct priorities)
+    Local override; error
+    @(32.3000 mm, 78.4000 mm): Zone [+72V] on B.Cu, priority 0
+    @(191.3000 mm, 79.6500 mm): Zone [+72V] on B.Cu, priority 0
+[zones_intersect]: Copper zones intersect (intersecting zones must have distinct priorities)
+    Local override; error
+    @(32.3000 mm, 78.4000 mm): Zone [+72V] on B.Cu, priority 0
+    @(258.8000 mm, 80.5971 mm): Zone [+72V] on B.Cu, priority 0
+[clearance]: Clearance violation (zone clearance 0,2 mm; actual 0,199999 mm)
+    Local override; error
+    @(93.5400 mm, 113.6500 mm): Zone [GND] on F.Cu, priority 3
+    @(94.5500 mm, 114.4000 mm): Zone [+5V] on F.Cu, priority 2
+[zones_intersect]: Copper zones intersect (intersecting zones must have distinct priorities)
+    Local override; error
+    @(32.3000 mm, 78.4000 mm): Zone [+72V] on B.Cu, priority 0
+    @(63.3000 mm, 72.4000 mm): Zone [+72V] on B.Cu, priority 0
+[zones_intersect]: Copper zones intersect (intersecting zones must have distinct priorities)
+    Local override; error
+    @(32.3000 mm, 78.4000 mm): Zone [+72V] on B.Cu, priority 0
+    @(50.3000 mm, 82.4000 mm): Zone [+72V] on B.Cu, priority 0
+[zones_intersect]: Copper zones intersect (intersecting zones must have distinct priorities)
+    Local override; error
+    @(32.3000 mm, 78.4000 mm): Zone [+72V] on B.Cu, priority 0
+    @(130.8000 mm, 72.4000 mm): Zone [+72V] on B.Cu, priority 0
+[zones_intersect]: Copper zones intersect (intersecting zones must have distinct priorities)
+    Local override; error
+    @(32.3000 mm, 78.4000 mm): Zone [+72V] on B.Cu, priority 0
+    @(123.8000 mm, 80.1500 mm): Zone [+72V] on B.Cu, priority 0
+[zones_intersect]: Copper zones intersect (intersecting zones must have distinct priorities)
+    Local override; error
+    @(32.3000 mm, 78.4000 mm): Zone [+72V] on B.Cu, priority 0
+    @(198.3000 mm, 72.4000 mm): Zone [+72V] on B.Cu, priority 0
+[clearance]: Clearance violation (zone clearance 0,2 mm; actual 0,199999 mm)
+    Local override; error
+    @(216.5500 mm, 98.1500 mm): Zone [GND] on F.Cu, priority 1
+    @(218.7000 mm, 104.4000 mm): Zone [VSUPA_W] on F.Cu, priority 2
+[clearance]: Clearance violation (zone clearance 0,2 mm; actual 0,199999 mm)
+    Local override; error
+    @(81.5500 mm, 98.1500 mm): Zone [GND] on F.Cu, priority 1
+    @(83.7000 mm, 104.4000 mm): Zone [VSUPA_U] on F.Cu, priority 2
+[clearance]: Clearance violation (zone clearance 0,2 mm; actual 0,199999 mm)
+    Local override; error
+    @(149.0500 mm, 98.1500 mm): Zone [GND] on F.Cu, priority 1
+    @(151.2000 mm, 104.4000 mm): Zone [VSUPA_V] on F.Cu, priority 2
+[clearance]: Clearance violation (zone clearance 0,2 mm; actual 0,199999 mm)
+    Local override; error
+    @(98.0500 mm, 115.1500 mm): Zone [+3V3] on F.Cu, priority 0
+    @(81.5500 mm, 98.1500 mm): Zone [GND] on F.Cu, priority 1
+[zones_intersect]: Copper zones intersect (intersecting zones must have distinct priorities)
+    Local override; error
+    @(112.3000 mm, 92.4000 mm): Zone [PHASE_U] on In2.Cu, priority 0
+    @(85.3000 mm, 59.9000 mm): Zone [PHASE_U] on In2.Cu, priority 0
+[clearance]: Clearance violation (zone clearance 0,5 mm; actual 0,499999 mm)
+    Local override; error
+    @(254.0500 mm, 97.9000 mm): Zone [PHASE_W] on B.Cu, priority 0
+    @(112.5500 mm, 84.4000 mm): Zone [GND] on B.Cu, priority 1
+[zones_intersect]: Copper zones intersect (intersecting zones must have distinct priorities)
+    Local override; error
+    @(96.8000 mm, 115.1500 mm): Zone [GND] on In2.Cu, priority 0
+    @(56.3000 mm, 74.4000 mm): Zone [GND] on In2.Cu, priority 0
+[zones_intersect]: Copper zones intersect (intersecting zones must have distinct priorities)
+    Local override; error
+    @(96.8000 mm, 115.1500 mm): Zone [GND] on In2.Cu, priority 0
+    @(96.0500 mm, 127.9000 mm): Zone [GND] on In2.Cu, priority 0
+[clearance]: Clearance violation (zone clearance 0,5 mm; actual 0,499999 mm)
+    Local override; error
+    @(44.8000 mm, 68.4000 mm): Zone [+72V] on In2.Cu, priority 2
+    @(56.3000 mm, 74.4000 mm): Zone [GND] on In2.Cu, priority 0
+[clearance]: Clearance violation (zone clearance 0,2 mm; actual 0,199999 mm)
+    Local override; error
+    @(98.0500 mm, 115.1500 mm): Zone [+3V3] on F.Cu, priority 0
+    @(93.5400 mm, 113.6500 mm): Zone [GND] on F.Cu, priority 3
+[clearance]: Clearance violation (zone clearance 0,5000 mm; actual 0,4996 mm)
+    Local override; error
+    @(170.8000 mm, 93.9000 mm): Zone [Net-(Q12-S)] on B.Cu, priority 2
+    @(112.5500 mm, 84.4000 mm): Zone [GND] on B.Cu, priority 1
+[clearance]: Clearance violation (zone clearance 0,5 mm; actual 0,499999 mm)
+    Local override; error
+    @(112.5500 mm, 84.4000 mm): Zone [GND] on B.Cu, priority 1
+    @(103.3000 mm, 93.9000 mm): Zone [Net-(Q5-S)] on B.Cu, priority 2
+[clearance]: Clearance violation (zone clearance 0,5 mm; actual 0,499999 mm)
+    Local override; error
+    @(238.0500 mm, 93.9000 mm): Zone [Net-(Q20-S)] on B.Cu, priority 0
+    @(112.5500 mm, 84.4000 mm): Zone [GND] on B.Cu, priority 1
+[clearance]: Clearance violation (zone clearance 0,3 mm; actual 0,299999 mm)
+    Local override; error
+    @(76.5500 mm, 122.1500 mm): Zone [+12V] on In1.Cu, priority 2
+    @(64.8000 mm, 127.9000 mm): Zone [+3V3] on In1.Cu, priority 0
+[clearance]: Clearance violation (zone clearance 0,3 mm; actual 0,299999 mm)
+    Local override; error
+    @(199.8000 mm, 109.9000 mm): Zone [GND] on In1.Cu, priority 3
+    @(64.8000 mm, 127.9000 mm): Zone [+3V3] on In1.Cu, priority 0
+[items_not_allowed]: Items not allowed (keepout area)
+    Rule: keepout area; error
+    @(85.8000 mm, 59.9000 mm): Zone [PHASE_U] on F.Cu, priority 0
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[items_not_allowed]: Items not allowed (keepout area)
+    Rule: keepout area; error
+    @(152.8000 mm, 59.9000 mm): Zone [PHASE_V] on In1.Cu, priority 0
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[items_not_allowed]: Items not allowed (keepout area)
+    Rule: keepout area; error
+    @(181.8000 mm, 96.5878 mm): Zone [GND] on In1.Cu, priority 0
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[items_not_allowed]: Items not allowed (keepout area)
+    Rule: keepout area; error
+    @(31.8000 mm, 102.4000 mm): Zone [GND] on In2.Cu, priority 2
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[items_not_allowed]: Items not allowed (keepout area)
+    Rule: keepout area; error
+    @(181.8000 mm, 96.5878 mm): Zone [GND] on In2.Cu, priority 0
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[items_not_allowed]: Items not allowed (keepout area)
+    Rule: keepout area; error
+    @(153.3000 mm, 59.9000 mm): Zone [PHASE_V] on In2.Cu, priority 0
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[items_not_allowed]: Items not allowed (keepout area)
+    Rule: keepout area; error
+    @(56.3000 mm, 74.4000 mm): Zone [GND] on In2.Cu, priority 0
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(182.3000 mm, 112.6500 mm): Reference field of G2_R5
+    @(183.5500 mm, 113.9000 mm): Reference field of R73
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(187.3000 mm, 106.6500 mm): Reference field of R58
+    @(186.0500 mm, 105.6500 mm): Reference field of C96
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(185.3000 mm, 106.9000 mm): Reference field of C66
+    @(186.0500 mm, 105.6500 mm): Reference field of C96
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(253.5500 mm, 105.6500 mm): Reference field of C99
+    @(254.8000 mm, 106.9000 mm): Reference field of R74
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(114.3000 mm, 112.9000 mm): Reference field of G2_R2
+    @(114.3000 mm, 114.9000 mm): Reference field of R72
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(126.3000 mm, 118.6500 mm): Reference field of J16
+    @(110.9000 mm, 119.2000 mm): Segment on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(118.3000 mm, 112.9000 mm): Reference field of G2_R1
+    @(118.3000 mm, 114.9000 mm): Reference field of C72
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(35.8000 mm, 111.6500 mm): Segment on F.Silkscreen
+    @(35.8000 mm, 112.4000 mm): Reference field of C43
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(215.0500 mm, 107.1500 mm): Segment of R80 on B.Silkscreen
+    @(214.9600 mm, 99.0900 mm): Segment of Q22 on B.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(215.0500 mm, 107.1500 mm): Segment of R80 on B.Silkscreen
+    @(214.9600 mm, 99.0900 mm): Segment of Q22 on B.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(224.6400 mm, 99.0900 mm): Segment of Q20 on B.Silkscreen
+    @(224.5500 mm, 107.1500 mm): Segment of R80 on B.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(224.6400 mm, 99.0900 mm): Segment of Q20 on B.Silkscreen
+    @(224.5500 mm, 107.1500 mm): Segment of R80 on B.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(245.5500 mm, 111.6500 mm): Reference field of U14
+    @(246.4750 mm, 112.2750 mm): Segment of U14 on B.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(157.1400 mm, 99.0900 mm): Segment of Q12 on B.Silkscreen
+    @(157.0500 mm, 107.1500 mm): Segment of R63 on B.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(157.0500 mm, 107.1500 mm): Segment of R63 on B.Silkscreen
+    @(157.1400 mm, 99.0900 mm): Segment of Q12 on B.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(89.5500 mm, 107.1500 mm): Segment of R18 on B.Silkscreen
+    @(89.6400 mm, 99.0900 mm): Segment of Q7 on B.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(89.5500 mm, 107.1500 mm): Segment of R18 on B.Silkscreen
+    @(89.6400 mm, 99.0900 mm): Segment of Q7 on B.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(80.0500 mm, 107.1500 mm): Segment of R18 on B.Silkscreen
+    @(79.9900 mm, 99.0900 mm): Segment of Q8 on B.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(79.9900 mm, 99.0900 mm): Segment of Q8 on B.Silkscreen
+    @(80.0500 mm, 107.1500 mm): Segment of R18 on B.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(137.5500 mm, 114.6500 mm): Reference field of G2_C90
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(51.0500 mm, 66.1500 mm): Reference field of C100
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(51.0500 mm, 76.4000 mm): Circle of C100 on F.Silkscreen
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(86.7729 mm, 74.4569 mm): Reference field of C101
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(154.2729 mm, 73.9569 mm): Reference field of C105
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(173.2000 mm, 115.8000 mm): Reference field of G2_C73
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(80.0500 mm, 90.6500 mm): Segment of R18 on B.Silkscreen
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(80.0500 mm, 90.6500 mm): Segment of R18 on B.Silkscreen
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(89.5500 mm, 90.6500 mm): Segment of R18 on B.Silkscreen
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(89.5500 mm, 90.6500 mm): Segment of R18 on B.Silkscreen
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(215.0500 mm, 90.6500 mm): Segment of R80 on B.Silkscreen
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(215.0500 mm, 90.6500 mm): Segment of R80 on B.Silkscreen
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(224.5500 mm, 90.6500 mm): Segment of R80 on B.Silkscreen
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(224.5500 mm, 90.6500 mm): Segment of R80 on B.Silkscreen
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(105.3700 mm, 72.2500 mm): Segment of Q1 on B.Silkscreen
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(107.9100 mm, 72.2500 mm): Segment of Q1 on B.Silkscreen
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(72.3300 mm, 96.5500 mm): Segment of Q8 on B.Silkscreen
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(74.8700 mm, 96.5500 mm): Segment of Q8 on B.Silkscreen
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(131.8400 mm, 72.2500 mm): Segment of Q11 on B.Silkscreen
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(134.3800 mm, 72.2500 mm): Segment of Q11 on B.Silkscreen
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(199.2600 mm, 72.2500 mm): Segment of Q19 on B.Silkscreen
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(201.8000 mm, 72.2500 mm): Segment of Q19 on B.Silkscreen
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(94.8400 mm, 72.2500 mm): Segment of Q2 on B.Silkscreen
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(97.3800 mm, 72.2500 mm): Segment of Q2 on B.Silkscreen
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(61.7200 mm, 96.5500 mm): Segment of Q5 on B.Silkscreen
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(64.2600 mm, 96.5500 mm): Segment of Q5 on B.Silkscreen
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(142.3400 mm, 72.2500 mm): Segment of Q13 on B.Silkscreen
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(144.8800 mm, 72.2500 mm): Segment of Q13 on B.Silkscreen
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(159.7200 mm, 96.5500 mm): Segment of Q12 on B.Silkscreen
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(162.2600 mm, 96.5500 mm): Segment of Q12 on B.Silkscreen
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(209.8400 mm, 72.2500 mm): Segment of Q21 on B.Silkscreen
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(212.3800 mm, 72.2500 mm): Segment of Q21 on B.Silkscreen
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(227.2200 mm, 96.5500 mm): Segment of Q20 on B.Silkscreen
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(229.7600 mm, 96.5500 mm): Segment of Q20 on B.Silkscreen
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(74.8400 mm, 72.2500 mm): Segment of Q3 on B.Silkscreen
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(77.3800 mm, 72.2500 mm): Segment of Q3 on B.Silkscreen
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(103.2200 mm, 96.5500 mm): Segment of Q6 on B.Silkscreen
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(105.7600 mm, 96.5500 mm): Segment of Q6 on B.Silkscreen
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(162.3400 mm, 72.2500 mm): Segment of Q15 on B.Silkscreen
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(164.8800 mm, 72.2500 mm): Segment of Q15 on B.Silkscreen
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(139.7200 mm, 96.5500 mm): Segment of Q14 on B.Silkscreen
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(142.2600 mm, 96.5500 mm): Segment of Q14 on B.Silkscreen
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(229.7600 mm, 72.2500 mm): Segment of Q23 on B.Silkscreen
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(232.3000 mm, 72.2500 mm): Segment of Q23 on B.Silkscreen
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(207.3000 mm, 96.5500 mm): Segment of Q22 on B.Silkscreen
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(209.8400 mm, 96.5500 mm): Segment of Q22 on B.Silkscreen
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(64.3400 mm, 72.2500 mm): Segment of Q4 on B.Silkscreen
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(66.8800 mm, 72.2500 mm): Segment of Q4 on B.Silkscreen
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(92.2200 mm, 96.5500 mm): Segment of Q7 on B.Silkscreen
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(94.7600 mm, 96.5500 mm): Segment of Q7 on B.Silkscreen
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(172.8400 mm, 72.2500 mm): Segment of Q17 on B.Silkscreen
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(175.3800 mm, 72.2500 mm): Segment of Q17 on B.Silkscreen
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(129.2200 mm, 96.5500 mm): Segment of Q16 on B.Silkscreen
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(131.7600 mm, 96.5500 mm): Segment of Q16 on B.Silkscreen
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(240.3400 mm, 72.2500 mm): Segment of Q25 on B.Silkscreen
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(242.8800 mm, 72.2500 mm): Segment of Q25 on B.Silkscreen
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(196.7200 mm, 96.5500 mm): Segment of Q24 on B.Silkscreen
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(199.2600 mm, 96.5500 mm): Segment of Q24 on B.Silkscreen
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(147.5500 mm, 90.6500 mm): Segment of R63 on B.Silkscreen
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(147.5500 mm, 90.6500 mm): Segment of R63 on B.Silkscreen
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(157.0500 mm, 90.6500 mm): Segment of R63 on B.Silkscreen
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(157.0500 mm, 90.6500 mm): Segment of R63 on B.Silkscreen
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(170.2200 mm, 96.5500 mm): Segment of Q18 on B.Silkscreen
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(172.7600 mm, 96.5500 mm): Segment of Q18 on B.Silkscreen
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(237.7200 mm, 96.5500 mm): Segment of Q26 on B.Silkscreen
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(240.2600 mm, 96.5500 mm): Segment of Q26 on B.Silkscreen
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(207.4000 mm, 120.9000 mm): PCB text '3V3' on F.Silkscreen
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(207.4000 mm, 121.9000 mm): PCB text 'SIG' on F.Silkscreen
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(207.4000 mm, 122.9000 mm): PCB text 'GND' on F.Silkscreen
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(212.6000 mm, 120.9000 mm): PCB text 'SIG' on F.Silkscreen
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(212.6000 mm, 121.9000 mm): PCB text '5V' on F.Silkscreen
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(212.6000 mm, 122.9000 mm): PCB text 'GND' on F.Silkscreen
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(212.6000 mm, 120.9000 mm): PCB text 'SIG' on F.Silkscreen
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(212.6000 mm, 121.9000 mm): PCB text '5V' on F.Silkscreen
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(212.6000 mm, 122.9000 mm): PCB text 'GND' on F.Silkscreen
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(216.1000 mm, 120.9000 mm): PCB text '5V' on F.Silkscreen
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(216.1000 mm, 123.4000 mm): PCB text '5V' on F.Silkscreen
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(217.1000 mm, 120.9000 mm): PCB text 'TMP' on F.Silkscreen
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(217.1000 mm, 123.4000 mm): PCB text '3V3' on F.Silkscreen
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(218.1000 mm, 120.9000 mm): PCB text 'H_W' on F.Silkscreen
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(218.1000 mm, 123.4000 mm): PCB text 'TX' on F.Silkscreen
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(219.1000 mm, 120.9000 mm): PCB text 'H_V' on F.Silkscreen
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(219.1000 mm, 123.4000 mm): PCB text 'RX' on F.Silkscreen
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(220.1000 mm, 120.9000 mm): PCB text 'H_U' on F.Silkscreen
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(220.1000 mm, 123.4000 mm): PCB text 'GND' on F.Silkscreen
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(221.1000 mm, 120.9000 mm): PCB text 'GND' on F.Silkscreen
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(222.9000 mm, 123.4000 mm): PCB text '5V' on F.Silkscreen
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(223.9000 mm, 123.4000 mm): PCB text 'CAN_H' on F.Silkscreen
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(224.9000 mm, 123.4000 mm): PCB text 'CAN_L' on F.Silkscreen
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(225.9000 mm, 123.4000 mm): PCB text 'GND' on F.Silkscreen
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(121.3000 mm, 107.4000 mm): Reference field of C5
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(117.3000 mm, 107.4000 mm): Reference field of C4
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(89.0500 mm, 107.1500 mm): Reference field of C8
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(156.8000 mm, 107.4000 mm): Reference field of C69
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(224.3000 mm, 107.4000 mm): Reference field of C80
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(86.5500 mm, 110.4000 mm): Reference field of C9
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(156.8000 mm, 109.1500 mm): Reference field of C70
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(224.3000 mm, 108.9000 mm): Reference field of C81
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(80.3700 mm, 108.1000 mm): Reference field of C62
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(147.3000 mm, 108.1500 mm): Reference field of C35
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(214.8000 mm, 108.1500 mm): Reference field of C34
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(159.0500 mm, 109.6500 mm): Reference field of C84
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(166.5500 mm, 109.1500 mm): Reference field of C61
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(160.5500 mm, 109.6500 mm): Reference field of C27
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(163.2625 mm, 109.9700 mm): Reference field of C16
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(166.5500 mm, 110.9000 mm): Reference field of C26
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(156.5500 mm, 123.9000 mm): Reference field of C17
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(172.5500 mm, 104.6500 mm): Reference field of C13
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(172.5500 mm, 105.6500 mm): Reference field of C2
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(172.5500 mm, 103.6500 mm): Reference field of C15
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(107.3000 mm, 112.9000 mm): Reference field of C56
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(153.8000 mm, 125.9000 mm): Reference field of C63
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(102.3000 mm, 112.9000 mm): Reference field of C57
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(139.3000 mm, 114.6500 mm): Reference field of C33
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(137.5500 mm, 114.6500 mm): Reference field of G2_C90
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(135.0500 mm, 120.6500 mm): Reference field of C60
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(197.3700 mm, 125.1500 mm): Reference field of D2
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(200.3700 mm, 125.1500 mm): Reference field of D3
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(203.3700 mm, 125.1500 mm): Reference field of D4
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(83.8000 mm, 110.1500 mm): Reference field of FB1
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(148.3000 mm, 108.1500 mm): Reference field of FB4
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(215.8000 mm, 108.1500 mm): Reference field of FB5
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(172.5500 mm, 102.6500 mm): Reference field of FB2
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(118.3000 mm, 112.9000 mm): Reference field of G2_R1
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(114.3000 mm, 112.9000 mm): Reference field of G2_R2
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(119.3000 mm, 107.1500 mm): Reference field of R9
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(115.3000 mm, 107.1500 mm): Reference field of R8
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(75.6500 mm, 98.9000 mm): Reference field of R17
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(173.6500 mm, 98.9000 mm): Reference field of R69
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(241.1500 mm, 98.9000 mm): Reference field of R86
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(65.1500 mm, 98.9625 mm): Reference field of R14
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(163.1500 mm, 98.9000 mm): Reference field of R62
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(230.6500 mm, 98.9000 mm): Reference field of R79
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(106.1500 mm, 98.9000 mm): Reference field of R15
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(143.1500 mm, 98.9000 mm): Reference field of R65
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(210.6500 mm, 98.9000 mm): Reference field of R82
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(95.6500 mm, 98.9000 mm): Reference field of R16
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(132.6500 mm, 98.9000 mm): Reference field of R67
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(200.1500 mm, 98.9000 mm): Reference field of R84
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(124.3000 mm, 103.9000 mm): Reference field of R19
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(124.3000 mm, 112.4000 mm): Reference field of R20
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(191.8000 mm, 103.9000 mm): Reference field of R70
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(191.8000 mm, 108.1500 mm): Reference field of R71
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(259.5500 mm, 103.6500 mm): Reference field of R87
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(259.5500 mm, 108.4000 mm): Reference field of R88
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(177.3000 mm, 106.6500 mm): Reference field of R21
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(126.8000 mm, 103.9000 mm): Reference field of R22
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(126.8000 mm, 112.4000 mm): Reference field of R23
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(197.3700 mm, 121.6500 mm): Reference field of R25
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(200.3700 mm, 121.4375 mm): Reference field of R26
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(203.3700 mm, 121.6500 mm): Reference field of R27
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(107.3000 mm, 111.9000 mm): Reference field of R44
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(153.8000 mm, 123.9000 mm): Reference field of R55
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(102.3000 mm, 111.9000 mm): Reference field of R45
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(117.3000 mm, 117.4000 mm): Reference field of R47
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(150.8000 mm, 121.9000 mm): Reference field of R56
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(150.8000 mm, 119.4000 mm): Reference field of R57
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(119.5500 mm, 117.4000 mm): Reference field of R48
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(104.8000 mm, 111.9000 mm): Reference field of R46
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(122.0500 mm, 117.4000 mm): Reference field of R49
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(112.8000 mm, 118.4000 mm): Reference field of R50
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(130.3000 mm, 120.9000 mm): Reference field of R53
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(138.0500 mm, 122.1500 mm): Reference field of R54
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(81.5500 mm, 102.4000 mm): Reference field of U6
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(216.5500 mm, 102.6500 mm): Reference field of U15
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(165.8000 mm, 126.8000 mm): Reference field of U1
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(141.8000 mm, 120.6500 mm): Reference field of U12
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(132.8000 mm, 113.9000 mm): Reference field of U4
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(95.0500 mm, 110.9000 mm): Reference field of U10
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(100.3000 mm, 73.9000 mm): Reference field of C110
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(137.0000 mm, 74.0000 mm): Reference field of C109
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(69.5500 mm, 74.4000 mm): Reference field of C111
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(167.8000 mm, 73.9000 mm): Reference field of C108
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(204.5500 mm, 73.9000 mm): Reference field of C107
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(235.0500 mm, 74.1500 mm): Reference field of C106
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(104.8000 mm, 112.9000 mm): Reference field of C58
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(112.8000 mm, 116.6500 mm): Reference field of C59
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(95.0500 mm, 117.9000 mm): Reference field of G2_C103
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(92.0500 mm, 110.1500 mm): Reference field of C23
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(90.3000 mm, 110.1500 mm): Reference field of C22
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(180.7200 mm, 125.4000 mm): Reference field of J17
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(106.5500 mm, 119.6500 mm): Reference field of J3
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(141.0500 mm, 122.6500 mm): Reference field of J1
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(126.3000 mm, 118.6500 mm): Reference field of J16
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(102.5500 mm, 119.6500 mm): Reference field of J5
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(110.9700 mm, 124.9000 mm): Reference field of J6
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(126.9700 mm, 124.9000 mm): Reference field of J18
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(82.5500 mm, 121.9000 mm): Reference field of J2
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(80.8000 mm, 73.6500 mm): Reference field of J9
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(160.0500 mm, 63.4000 mm): Reference field of J10
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(219.8000 mm, 74.4000 mm): Reference field of J7
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(33.3000 mm, 77.4000 mm): Reference field of J13
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(33.3000 mm, 91.4000 mm): Reference field of J14
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(155.8000 mm, 102.6500 mm): Reference field of U13
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(189.3000 mm, 106.9000 mm): Reference field of C64
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(256.8000 mm, 107.1500 mm): Reference field of C74
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(185.3000 mm, 106.9000 mm): Reference field of C66
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(252.8000 mm, 107.1500 mm): Reference field of C76
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(113.3000 mm, 107.1500 mm): Reference field of C3
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(181.3000 mm, 106.6500 mm): Reference field of C68
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(248.8000 mm, 106.9000 mm): Reference field of C78
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(118.3000 mm, 114.9000 mm): Reference field of C72
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(180.3000 mm, 113.9000 mm): Reference field of C73
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(247.8000 mm, 116.5800 mm): Reference field of C79
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(110.3000 mm, 112.9000 mm): Reference field of R131
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(186.3000 mm, 112.6500 mm): Reference field of G2_R4
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(182.3000 mm, 112.6500 mm): Reference field of G2_R5
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(178.3000 mm, 112.6500 mm): Reference field of R132
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(253.8000 mm, 113.1500 mm): Reference field of G2_R7
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(249.8000 mm, 113.1500 mm): Reference field of G2_R8
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(245.8000 mm, 113.1500 mm): Reference field of R133
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(187.3000 mm, 106.6500 mm): Reference field of R58
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(254.8000 mm, 106.9000 mm): Reference field of R74
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(183.3000 mm, 106.6500 mm): Reference field of R59
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(250.8000 mm, 106.9000 mm): Reference field of R76
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(114.3000 mm, 114.9000 mm): Reference field of R72
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(183.5500 mm, 113.9000 mm): Reference field of R73
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(251.7625 mm, 116.5800 mm): Reference field of R75
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(111.3000 mm, 107.1500 mm): Reference field of G2_R22
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(179.3000 mm, 106.6500 mm): Reference field of G2_R23
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(246.8000 mm, 106.9000 mm): Reference field of G2_R24
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(45.0500 mm, 123.4000 mm): Reference field of J8
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(41.8000 mm, 121.6500 mm): Reference field of C38
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(41.8000 mm, 120.4000 mm): Reference field of C39
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(41.8000 mm, 122.9000 mm): Reference field of C40
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(40.5500 mm, 117.4000 mm): Reference field of C36
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(42.4000 mm, 112.6500 mm): Reference field of C54
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(35.8000 mm, 112.4000 mm): Reference field of C43
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(32.8000 mm, 107.1500 mm): Reference field of C44
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(57.5500 mm, 122.6500 mm): Reference field of C85
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(57.5500 mm, 123.9000 mm): Reference field of C89
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(57.5500 mm, 125.1500 mm): Reference field of C93
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(67.8000 mm, 124.9000 mm): Reference field of L1
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(45.0500 mm, 104.6500 mm): Reference field of Q9
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(33.3000 mm, 120.4000 mm): Reference field of R33
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(38.0500 mm, 117.4000 mm): Reference field of R37
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(39.3000 mm, 117.4000 mm): Reference field of R38
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(35.0500 mm, 116.9000 mm): Reference field of R34
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(42.4000 mm, 114.6500 mm): Reference field of R36
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(54.5500 mm, 104.4000 mm): Reference field of Q10
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(176.5500 mm, 114.1500 mm): Reference field of R30
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(179.3000 mm, 118.4000 mm): Reference field of R29
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(179.3000 mm, 121.4000 mm): Reference field of R28
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(179.3000 mm, 116.9000 mm): Reference field of C19
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(179.3000 mm, 119.9000 mm): Reference field of C18
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(179.3000 mm, 122.9000 mm): Reference field of C20
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(91.0500 mm, 117.6500 mm): Reference field of U9
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(33.3000 mm, 112.6500 mm): Reference field of D5
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(32.8000 mm, 110.4000 mm): Reference field of R39
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(57.5500 mm, 121.4000 mm): Reference field of C51
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(175.3000 mm, 106.6500 mm): Reference field of C11
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(42.4000 mm, 113.6500 mm): Reference field of C55
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(98.5500 mm, 119.6500 mm): Reference field of J4
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(121.8000 mm, 100.9000 mm): Reference field of C7
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(113.8000 mm, 96.9000 mm): Reference field of C48
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(111.8000 mm, 100.9000 mm): Reference field of C86
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(57.3000 mm, 84.4000 mm): Reference field of C112
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(258.8000 mm, 84.4000 mm): Reference field of C113
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(192.8000 mm, 84.4000 mm): Reference field of C114
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(160.0500 mm, 123.1500 mm): Reference field of C29
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(171.3000 mm, 123.9000 mm): Reference field of C28
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(165.8000 mm, 124.9000 mm): Reference field of C87
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(160.0500 mm, 126.6500 mm): Reference field of C83
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(170.0500 mm, 122.4000 mm): Reference field of G2_C72
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0,8000 mm; actual 0,7000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(173.2000 mm, 115.8000 mm): Reference field of G2_C73
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'C_0603_1608Metric' does not match copy in library 'Capacitor_SMD'
+    Local override; warning
+    @(121.3000 mm, 110.4000 mm): Footprint C5
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'C_0603_1608Metric' does not match copy in library 'Capacitor_SMD'
+    Local override; warning
+    @(117.3000 mm, 110.4000 mm): Footprint C4
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'C_0603_1608Metric' does not match copy in library 'Capacitor_SMD'
+    Local override; warning
+    @(86.5000 mm, 107.2000 mm): Footprint C8
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'C_0603_1608Metric' does not match copy in library 'Capacitor_SMD'
+    Local override; warning
+    @(154.0500 mm, 107.4000 mm): Footprint C69
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'C_0603_1608Metric' does not match copy in library 'Capacitor_SMD'
+    Local override; warning
+    @(221.5500 mm, 107.4000 mm): Footprint C80
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'C_0603_1608Metric' does not match copy in library 'Capacitor_SMD'
+    Local override; warning
+    @(86.5000 mm, 109.0000 mm): Footprint C9
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'C_0603_1608Metric' does not match copy in library 'Capacitor_SMD'
+    Local override; warning
+    @(154.0500 mm, 109.1500 mm): Footprint C70
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'C_0603_1608Metric' does not match copy in library 'Capacitor_SMD'
+    Local override; warning
+    @(221.5500 mm, 108.9000 mm): Footprint C81
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'C_0603_1608Metric' does not match copy in library 'Capacitor_SMD'
+    Local override; warning
+    @(81.8000 mm, 108.1000 mm): Footprint C62
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'C_0603_1608Metric' does not match copy in library 'Capacitor_SMD'
+    Local override; warning
+    @(149.8000 mm, 108.1500 mm): Footprint C35
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'C_0603_1608Metric' does not match copy in library 'Capacitor_SMD'
+    Local override; warning
+    @(217.3000 mm, 108.1500 mm): Footprint C34
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'C_0603_1608Metric' does not match copy in library 'Capacitor_SMD'
+    Local override; warning
+    @(159.0500 mm, 112.1500 mm): Footprint C84
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'C_0603_1608Metric' does not match copy in library 'Capacitor_SMD'
+    Local override; warning
+    @(169.3000 mm, 109.1500 mm): Footprint C61
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'C_0603_1608Metric' does not match copy in library 'Capacitor_SMD'
+    Local override; warning
+    @(160.5500 mm, 112.1500 mm): Footprint C27
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'C_0603_1608Metric' does not match copy in library 'Capacitor_SMD'
+    Local override; warning
+    @(163.2625 mm, 111.4000 mm): Footprint C16
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'C_0603_1608Metric' does not match copy in library 'Capacitor_SMD'
+    Local override; warning
+    @(169.2625 mm, 110.9000 mm): Footprint C26
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'C_0603_1608Metric' does not match copy in library 'Capacitor_SMD'
+    Local override; warning
+    @(157.8000 mm, 123.9000 mm): Footprint C17
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'C_0603_1608Metric' does not match copy in library 'Capacitor_SMD'
+    Local override; warning
+    @(172.5500 mm, 110.9000 mm): Footprint C13
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'C_0603_1608Metric' does not match copy in library 'Capacitor_SMD'
+    Local override; warning
+    @(172.5500 mm, 112.6500 mm): Footprint C2
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'C_0603_1608Metric' does not match copy in library 'Capacitor_SMD'
+    Local override; warning
+    @(172.5500 mm, 109.1500 mm): Footprint C15
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'C_0603_1608Metric' does not match copy in library 'Capacitor_SMD'
+    Local override; warning
+    @(108.3000 mm, 114.9000 mm): Footprint C56
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'C_0603_1608Metric' does not match copy in library 'Capacitor_SMD'
+    Local override; warning
+    @(151.3000 mm, 125.9000 mm): Footprint C63
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'C_0603_1608Metric' does not match copy in library 'Capacitor_SMD'
+    Local override; warning
+    @(101.3000 mm, 116.9000 mm): Footprint C57
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'C_0603_1608Metric' does not match copy in library 'Capacitor_SMD'
+    Local override; warning
+    @(139.3000 mm, 117.4000 mm): Footprint C33
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'C_0603_1608Metric' does not match copy in library 'Capacitor_SMD'
+    Local override; warning
+    @(137.5500 mm, 117.4000 mm): Footprint G2_C90
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'C_0603_1608Metric' does not match copy in library 'Capacitor_SMD'
+    Local override; warning
+    @(133.0500 mm, 121.4000 mm): Footprint C60
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'LED_0603_1608Metric' does not match copy in library 'LED_SMD'
+    Local override; warning
+    @(198.8000 mm, 125.1500 mm): Footprint D2
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'LED_0603_1608Metric' does not match copy in library 'LED_SMD'
+    Local override; warning
+    @(201.8000 mm, 125.1500 mm): Footprint D3
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'LED_0603_1608Metric' does not match copy in library 'LED_SMD'
+    Local override; warning
+    @(204.8000 mm, 125.1500 mm): Footprint D4
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'L_0603_1608Metric' does not match copy in library 'Inductor_SMD'
+    Local override; warning
+    @(83.7000 mm, 108.1000 mm): Footprint FB1
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'L_0603_1608Metric' does not match copy in library 'Inductor_SMD'
+    Local override; warning
+    @(151.5500 mm, 108.1500 mm): Footprint FB4
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'L_0603_1608Metric' does not match copy in library 'Inductor_SMD'
+    Local override; warning
+    @(219.0500 mm, 108.1500 mm): Footprint FB5
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'L_0603_1608Metric' does not match copy in library 'Inductor_SMD'
+    Local override; warning
+    @(172.5500 mm, 107.4000 mm): Footprint FB2
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_issues]: Footprint 'MountingHole_3.2mm_M3_Pad_Via' not found in library 'MountingHole'
+    Local override; warning
+    @(53.3000 mm, 64.4000 mm): Footprint H1
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_issues]: Footprint 'MountingHole_3.2mm_M3_Pad_Via' not found in library 'MountingHole'
+    Local override; warning
+    @(250.8000 mm, 64.4000 mm): Footprint H3
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_issues]: Footprint 'MountingHole_3.2mm_M3_Pad_Via' not found in library 'MountingHole'
+    Local override; warning
+    @(36.3000 mm, 123.9000 mm): Footprint H7
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_issues]: Footprint 'MountingHole_3.2mm_M3_Pad_Via' not found in library 'MountingHole'
+    Local override; warning
+    @(258.8000 mm, 123.9000 mm): Footprint H9
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'R_0603_1608Metric' does not match copy in library 'Resistor_SMD'
+    Local override; warning
+    @(120.3000 mm, 112.9000 mm): Footprint G2_R1
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'R_0603_1608Metric' does not match copy in library 'Resistor_SMD'
+    Local override; warning
+    @(116.3000 mm, 112.9000 mm): Footprint G2_R2
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'R_0603_1608Metric' does not match copy in library 'Resistor_SMD'
+    Local override; warning
+    @(119.3000 mm, 110.4000 mm): Footprint R9
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'R_0603_1608Metric' does not match copy in library 'Resistor_SMD'
+    Local override; warning
+    @(115.3000 mm, 110.4000 mm): Footprint R8
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'R_0805_2012Metric' does not match copy in library 'Resistor_SMD'
+    Local override; warning
+    @(77.3000 mm, 98.9000 mm): Footprint R17
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'R_0805_2012Metric' does not match copy in library 'Resistor_SMD'
+    Local override; warning
+    @(175.3000 mm, 98.9000 mm): Footprint R69
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'R_0805_2012Metric' does not match copy in library 'Resistor_SMD'
+    Local override; warning
+    @(242.8000 mm, 98.9000 mm): Footprint R86
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'R_0805_2012Metric' does not match copy in library 'Resistor_SMD'
+    Local override; warning
+    @(66.8000 mm, 98.9625 mm): Footprint R14
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'R_0805_2012Metric' does not match copy in library 'Resistor_SMD'
+    Local override; warning
+    @(164.8000 mm, 98.9000 mm): Footprint R62
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'R_0805_2012Metric' does not match copy in library 'Resistor_SMD'
+    Local override; warning
+    @(232.3000 mm, 98.9000 mm): Footprint R79
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'R_0805_2012Metric' does not match copy in library 'Resistor_SMD'
+    Local override; warning
+    @(107.8000 mm, 98.9000 mm): Footprint R15
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'R_0805_2012Metric' does not match copy in library 'Resistor_SMD'
+    Local override; warning
+    @(144.8000 mm, 98.9000 mm): Footprint R65
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'R_0805_2012Metric' does not match copy in library 'Resistor_SMD'
+    Local override; warning
+    @(212.3000 mm, 98.9000 mm): Footprint R82
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'R_0805_2012Metric' does not match copy in library 'Resistor_SMD'
+    Local override; warning
+    @(97.3000 mm, 98.9000 mm): Footprint R16
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'R_0805_2012Metric' does not match copy in library 'Resistor_SMD'
+    Local override; warning
+    @(134.3000 mm, 98.9000 mm): Footprint R67
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'R_0805_2012Metric' does not match copy in library 'Resistor_SMD'
+    Local override; warning
+    @(201.8000 mm, 98.9000 mm): Footprint R84
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'R_0805_2012Metric' does not match copy in library 'Resistor_SMD'
+    Local override; warning
+    @(124.3000 mm, 105.9000 mm): Footprint R19
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'R_0603_1608Metric' does not match copy in library 'Resistor_SMD'
+    Local override; warning
+    @(124.3000 mm, 110.4000 mm): Footprint R20
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'R_0805_2012Metric' does not match copy in library 'Resistor_SMD'
+    Local override; warning
+    @(191.8000 mm, 105.9000 mm): Footprint R70
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'R_0603_1608Metric' does not match copy in library 'Resistor_SMD'
+    Local override; warning
+    @(191.8000 mm, 109.9000 mm): Footprint R71
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'R_0805_2012Metric' does not match copy in library 'Resistor_SMD'
+    Local override; warning
+    @(259.5500 mm, 105.6500 mm): Footprint R87
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'R_0603_1608Metric' does not match copy in library 'Resistor_SMD'
+    Local override; warning
+    @(259.5500 mm, 110.4000 mm): Footprint R88
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'R_0603_1608Metric' does not match copy in library 'Resistor_SMD'
+    Local override; warning
+    @(177.3000 mm, 109.9000 mm): Footprint R21
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'R_0805_2012Metric' does not match copy in library 'Resistor_SMD'
+    Local override; warning
+    @(126.8000 mm, 105.9000 mm): Footprint R22
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'R_0603_1608Metric' does not match copy in library 'Resistor_SMD'
+    Local override; warning
+    @(126.8000 mm, 110.4000 mm): Footprint R23
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'R_0603_1608Metric' does not match copy in library 'Resistor_SMD'
+    Local override; warning
+    @(198.8000 mm, 121.6500 mm): Footprint R25
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'R_0603_1608Metric' does not match copy in library 'Resistor_SMD'
+    Local override; warning
+    @(201.8000 mm, 121.4375 mm): Footprint R26
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'R_0603_1608Metric' does not match copy in library 'Resistor_SMD'
+    Local override; warning
+    @(204.8000 mm, 121.6500 mm): Footprint R27
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'R_0603_1608Metric' does not match copy in library 'Resistor_SMD'
+    Local override; warning
+    @(108.3000 mm, 116.9000 mm): Footprint R44
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'R_0603_1608Metric' does not match copy in library 'Resistor_SMD'
+    Local override; warning
+    @(151.3000 mm, 123.9000 mm): Footprint R55
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'R_0603_1608Metric' does not match copy in library 'Resistor_SMD'
+    Local override; warning
+    @(101.3000 mm, 114.9000 mm): Footprint R45
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'R_0603_1608Metric' does not match copy in library 'Resistor_SMD'
+    Local override; warning
+    @(118.3000 mm, 117.4000 mm): Footprint R47
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'R_0603_1608Metric' does not match copy in library 'Resistor_SMD'
+    Local override; warning
+    @(148.0875 mm, 121.9000 mm): Footprint R56
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'R_0603_1608Metric' does not match copy in library 'Resistor_SMD'
+    Local override; warning
+    @(148.0500 mm, 119.4000 mm): Footprint R57
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'R_0603_1608Metric' does not match copy in library 'Resistor_SMD'
+    Local override; warning
+    @(120.8000 mm, 117.4000 mm): Footprint R48
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'R_0603_1608Metric' does not match copy in library 'Resistor_SMD'
+    Local override; warning
+    @(104.8000 mm, 114.9000 mm): Footprint R46
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'R_0603_1608Metric' does not match copy in library 'Resistor_SMD'
+    Local override; warning
+    @(123.3000 mm, 117.4000 mm): Footprint R49
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'R_0603_1608Metric' does not match copy in library 'Resistor_SMD'
+    Local override; warning
+    @(115.3000 mm, 118.3500 mm): Footprint R50
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'R_0603_1608Metric' does not match copy in library 'Resistor_SMD'
+    Local override; warning
+    @(130.3000 mm, 122.1500 mm): Footprint R53
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'R_0603_1608Metric' does not match copy in library 'Resistor_SMD'
+    Local override; warning
+    @(135.5500 mm, 122.1500 mm): Footprint R54
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'SOIC-8_3.9x4.9mm_P1.27mm' does not match copy in library 'Package_SO'
+    Local override; warning
+    @(84.8000 mm, 102.6000 mm): Footprint U6
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'SOIC-8_3.9x4.9mm_P1.27mm' does not match copy in library 'Package_SO'
+    Local override; warning
+    @(219.8000 mm, 102.6500 mm): Footprint U15
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'LQFP-64_10x10mm_P0.5mm' does not match copy in library 'Package_QFP'
+    Local override; warning
+    @(165.8000 mm, 119.4000 mm): Footprint U1
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'SOT-666' does not match copy in library 'Package_TO_SOT_SMD'
+    Local override; warning
+    @(144.0500 mm, 120.6500 mm): Footprint U12
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'SOIC-8_3.9x4.9mm_P1.27mm' does not match copy in library 'Package_SO'
+    Local override; warning
+    @(132.8000 mm, 117.1500 mm): Footprint U4
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'SOT-23-5' does not match copy in library 'Package_TO_SOT_SMD'
+    Local override; warning
+    @(95.0500 mm, 113.4000 mm): Footprint U10
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'C_Rect_L18.0mm_W11.0mm_P15.00mm_FKS3_FKP3' does not match copy in library 'Capacitor_THT'
+    Local override; warning
+    @(102.3000 mm, 76.9000 mm): Footprint C110
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'C_Rect_L18.0mm_W11.0mm_P15.00mm_FKS3_FKP3' does not match copy in library 'Capacitor_THT'
+    Local override; warning
+    @(135.5500 mm, 76.9000 mm): Footprint C109
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'C_Rect_L18.0mm_W11.0mm_P15.00mm_FKS3_FKP3' does not match copy in library 'Capacitor_THT'
+    Local override; warning
+    @(68.0500 mm, 76.9000 mm): Footprint C111
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'C_Rect_L18.0mm_W11.0mm_P15.00mm_FKS3_FKP3' does not match copy in library 'Capacitor_THT'
+    Local override; warning
+    @(169.8000 mm, 76.9000 mm): Footprint C108
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'C_Rect_L18.0mm_W11.0mm_P15.00mm_FKS3_FKP3' does not match copy in library 'Capacitor_THT'
+    Local override; warning
+    @(203.0500 mm, 76.9000 mm): Footprint C107
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'C_Rect_L18.0mm_W11.0mm_P15.00mm_FKS3_FKP3' does not match copy in library 'Capacitor_THT'
+    Local override; warning
+    @(237.3000 mm, 76.9000 mm): Footprint C106
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'C_0603_1608Metric' does not match copy in library 'Capacitor_SMD'
+    Local override; warning
+    @(104.8000 mm, 116.9000 mm): Footprint C58
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'C_0603_1608Metric' does not match copy in library 'Capacitor_SMD'
+    Local override; warning
+    @(115.3000 mm, 116.6500 mm): Footprint C59
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'C_0603_1608Metric' does not match copy in library 'Capacitor_SMD'
+    Local override; warning
+    @(95.0500 mm, 116.4000 mm): Footprint G2_C103
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'C_0603_1608Metric' does not match copy in library 'Capacitor_SMD'
+    Local override; warning
+    @(92.0500 mm, 113.4000 mm): Footprint C23
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'C_0603_1608Metric' does not match copy in library 'Capacitor_SMD'
+    Local override; warning
+    @(90.3000 mm, 113.4000 mm): Footprint C22
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'PinHeader_1x05_P2.54mm_Vertical' does not match copy in library 'Connector_PinHeader_2.54mm'
+    Local override; warning
+    @(183.0500 mm, 125.4000 mm): Footprint J17
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'PinHeader_1x03_P2.54mm_Vertical' does not match copy in library 'Connector_PinHeader_2.54mm'
+    Local override; warning
+    @(108.8000 mm, 119.9000 mm): Footprint J3
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'USB_Micro-B_Wuerth_614105150721_Vertical_CircularHoles' does not match copy in library 'Connector_USB'
+    Local override; warning
+    @(143.0750 mm, 124.6800 mm): Footprint J1
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'PinHeader_1x06_P2.54mm_Vertical' does not match copy in library 'Connector_PinHeader_2.54mm'
+    Local override; warning
+    @(126.0000 mm, 120.9000 mm): Footprint J16
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'PinHeader_1x03_P2.54mm_Vertical' does not match copy in library 'Connector_PinHeader_2.54mm'
+    Local override; warning
+    @(104.8000 mm, 119.9000 mm): Footprint J5
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'PinHeader_1x05_P2.54mm_Vertical' does not match copy in library 'Connector_PinHeader_2.54mm'
+    Local override; warning
+    @(113.3000 mm, 124.9000 mm): Footprint J6
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'PinHeader_1x04_P2.54mm_Vertical' does not match copy in library 'Connector_PinHeader_2.54mm'
+    Local override; warning
+    @(129.3000 mm, 124.9000 mm): Footprint J18
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_issues]: Footprint 'MountingHole_3.2mm_M3_Pad_Via' not found in library 'MountingHole'
+    Local override; warning
+    @(186.3000 mm, 64.4000 mm): Footprint H2
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_issues]: Footprint 'MountingHole_3.2mm_M3_Pad_Via' not found in library 'MountingHole'
+    Local override; warning
+    @(152.3000 mm, 113.4000 mm): Footprint H6
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_issues]: Footprint 'MountingHole_3.2mm_M3_Pad_Via' not found in library 'MountingHole'
+    Local override; warning
+    @(119.3000 mm, 64.4000 mm): Footprint H4
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_issues]: Footprint 'MountingHole_3.2mm_M3_Pad_Via' not found in library 'MountingHole'
+    Local override; warning
+    @(85.3000 mm, 114.4000 mm): Footprint H8
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'SOIC-8_3.9x4.9mm_P1.27mm' does not match copy in library 'Package_SO'
+    Local override; warning
+    @(152.3000 mm, 102.6500 mm): Footprint U13
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'C_0603_1608Metric' does not match copy in library 'Capacitor_SMD'
+    Local override; warning
+    @(189.3000 mm, 109.9000 mm): Footprint C64
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'C_0603_1608Metric' does not match copy in library 'Capacitor_SMD'
+    Local override; warning
+    @(256.8000 mm, 110.4000 mm): Footprint C74
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'C_0603_1608Metric' does not match copy in library 'Capacitor_SMD'
+    Local override; warning
+    @(185.3000 mm, 109.9000 mm): Footprint C66
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'C_0603_1608Metric' does not match copy in library 'Capacitor_SMD'
+    Local override; warning
+    @(252.8000 mm, 110.4000 mm): Footprint C76
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'C_0603_1608Metric' does not match copy in library 'Capacitor_SMD'
+    Local override; warning
+    @(113.3000 mm, 110.4000 mm): Footprint C3
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'C_0603_1608Metric' does not match copy in library 'Capacitor_SMD'
+    Local override; warning
+    @(181.3000 mm, 109.9000 mm): Footprint C68
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'C_0603_1608Metric' does not match copy in library 'Capacitor_SMD'
+    Local override; warning
+    @(248.8000 mm, 110.4000 mm): Footprint C78
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'C_0603_1608Metric' does not match copy in library 'Capacitor_SMD'
+    Local override; warning
+    @(116.3000 mm, 114.9000 mm): Footprint C72
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'C_0603_1608Metric' does not match copy in library 'Capacitor_SMD'
+    Local override; warning
+    @(180.3000 mm, 114.9000 mm): Footprint C73
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'C_0603_1608Metric' does not match copy in library 'Capacitor_SMD'
+    Local override; warning
+    @(247.8000 mm, 115.1500 mm): Footprint C79
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'R_0603_1608Metric' does not match copy in library 'Resistor_SMD'
+    Local override; warning
+    @(112.3000 mm, 112.9000 mm): Footprint R131
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'R_0603_1608Metric' does not match copy in library 'Resistor_SMD'
+    Local override; warning
+    @(188.3000 mm, 112.6500 mm): Footprint G2_R4
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'R_0603_1608Metric' does not match copy in library 'Resistor_SMD'
+    Local override; warning
+    @(184.3000 mm, 112.6500 mm): Footprint G2_R5
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'R_0603_1608Metric' does not match copy in library 'Resistor_SMD'
+    Local override; warning
+    @(180.3000 mm, 112.6500 mm): Footprint R132
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'R_0603_1608Metric' does not match copy in library 'Resistor_SMD'
+    Local override; warning
+    @(255.8000 mm, 113.1500 mm): Footprint G2_R7
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'R_0603_1608Metric' does not match copy in library 'Resistor_SMD'
+    Local override; warning
+    @(251.8000 mm, 113.1500 mm): Footprint G2_R8
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'R_0603_1608Metric' does not match copy in library 'Resistor_SMD'
+    Local override; warning
+    @(247.8000 mm, 113.1500 mm): Footprint R133
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'R_0603_1608Metric' does not match copy in library 'Resistor_SMD'
+    Local override; warning
+    @(187.3000 mm, 109.9000 mm): Footprint R58
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'R_0603_1608Metric' does not match copy in library 'Resistor_SMD'
+    Local override; warning
+    @(254.8000 mm, 110.4000 mm): Footprint R74
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'R_0603_1608Metric' does not match copy in library 'Resistor_SMD'
+    Local override; warning
+    @(183.3000 mm, 109.9000 mm): Footprint R59
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'R_0603_1608Metric' does not match copy in library 'Resistor_SMD'
+    Local override; warning
+    @(250.8000 mm, 110.4000 mm): Footprint R76
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'R_0603_1608Metric' does not match copy in library 'Resistor_SMD'
+    Local override; warning
+    @(112.3000 mm, 114.9000 mm): Footprint R72
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'R_0603_1608Metric' does not match copy in library 'Resistor_SMD'
+    Local override; warning
+    @(183.5500 mm, 114.9000 mm): Footprint R73
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'R_0603_1608Metric' does not match copy in library 'Resistor_SMD'
+    Local override; warning
+    @(251.7625 mm, 115.1500 mm): Footprint R75
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'R_0603_1608Metric' does not match copy in library 'Resistor_SMD'
+    Local override; warning
+    @(111.3000 mm, 110.4000 mm): Footprint G2_R22
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'R_0603_1608Metric' does not match copy in library 'Resistor_SMD'
+    Local override; warning
+    @(179.3000 mm, 109.9000 mm): Footprint G2_R23
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'R_0603_1608Metric' does not match copy in library 'Resistor_SMD'
+    Local override; warning
+    @(246.8000 mm, 110.4000 mm): Footprint G2_R24
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_issues]: Footprint 'MountingHole_3.2mm_M3_Pad_Via' not found in library 'MountingHole'
+    Local override; warning
+    @(219.8000 mm, 113.4000 mm): Footprint H5
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'PinHeader_1x02_P2.54mm_Vertical' does not match copy in library 'Connector_PinHeader_2.54mm'
+    Local override; warning
+    @(46.3400 mm, 125.7750 mm): Footprint J8
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'C_1210_3225Metric' does not match copy in library 'Capacitor_SMD'
+    Local override; warning
+    @(46.3000 mm, 117.4500 mm): Footprint C38
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'C_1210_3225Metric' does not match copy in library 'Capacitor_SMD'
+    Local override; warning
+    @(46.3000 mm, 114.2500 mm): Footprint C39
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'C_1210_3225Metric' does not match copy in library 'Capacitor_SMD'
+    Local override; warning
+    @(46.3000 mm, 120.6500 mm): Footprint C40
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'C_0603_1608Metric' does not match copy in library 'Capacitor_SMD'
+    Local override; warning
+    @(40.5500 mm, 114.9000 mm): Footprint C36
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'C_0603_1608Metric' does not match copy in library 'Capacitor_SMD'
+    Local override; warning
+    @(41.8000 mm, 106.9000 mm): Footprint C54
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'C_0603_1608Metric' does not match copy in library 'Capacitor_SMD'
+    Local override; warning
+    @(35.8000 mm, 110.1500 mm): Footprint C43
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'C_0603_1608Metric' does not match copy in library 'Capacitor_SMD'
+    Local override; warning
+    @(35.0500 mm, 107.6500 mm): Footprint C44
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'C_1206_3216Metric' does not match copy in library 'Capacitor_SMD'
+    Local override; warning
+    @(52.3000 mm, 116.9000 mm): Footprint C85
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'C_1206_3216Metric' does not match copy in library 'Capacitor_SMD'
+    Local override; warning
+    @(52.3000 mm, 119.6500 mm): Footprint C89
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'C_1206_3216Metric' does not match copy in library 'Capacitor_SMD'
+    Local override; warning
+    @(52.3000 mm, 122.4000 mm): Footprint C93
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'R_0603_1608Metric' does not match copy in library 'Resistor_SMD'
+    Local override; warning
+    @(33.3000 mm, 118.1500 mm): Footprint R33
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'R_0603_1608Metric' does not match copy in library 'Resistor_SMD'
+    Local override; warning
+    @(37.5500 mm, 114.9000 mm): Footprint R37
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'R_0603_1608Metric' does not match copy in library 'Resistor_SMD'
+    Local override; warning
+    @(39.0500 mm, 114.9000 mm): Footprint R38
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'R_0603_1608Metric' does not match copy in library 'Resistor_SMD'
+    Local override; warning
+    @(35.0500 mm, 114.9000 mm): Footprint R34
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'R_0603_1608Metric' does not match copy in library 'Resistor_SMD'
+    Local override; warning
+    @(41.8000 mm, 110.6500 mm): Footprint R36
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'R_0603_1608Metric' does not match copy in library 'Resistor_SMD'
+    Local override; warning
+    @(176.5500 mm, 115.4000 mm): Footprint R30
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'R_0603_1608Metric' does not match copy in library 'Resistor_SMD'
+    Local override; warning
+    @(176.5500 mm, 118.4000 mm): Footprint R29
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'R_0603_1608Metric' does not match copy in library 'Resistor_SMD'
+    Local override; warning
+    @(176.5500 mm, 121.4000 mm): Footprint R28
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'C_0603_1608Metric' does not match copy in library 'Capacitor_SMD'
+    Local override; warning
+    @(176.5500 mm, 116.9000 mm): Footprint C19
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'C_0603_1608Metric' does not match copy in library 'Capacitor_SMD'
+    Local override; warning
+    @(176.5500 mm, 119.9000 mm): Footprint C18
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'C_0603_1608Metric' does not match copy in library 'Capacitor_SMD'
+    Local override; warning
+    @(176.5500 mm, 122.9000 mm): Footprint C20
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'Converter_DCDC_RECOM_R-78E-0.5_THT' does not match copy in library 'Converter_DCDC'
+    Local override; warning
+    @(88.5500 mm, 125.1500 mm): Footprint U9
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'LED_0603_1608Metric' does not match copy in library 'LED_SMD'
+    Local override; warning
+    @(33.3000 mm, 114.9000 mm): Footprint D5
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'R_0603_1608Metric' does not match copy in library 'Resistor_SMD'
+    Local override; warning
+    @(34.0500 mm, 110.1500 mm): Footprint R39
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'C_1206_3216Metric' does not match copy in library 'Capacitor_SMD'
+    Local override; warning
+    @(52.3000 mm, 114.1500 mm): Footprint C51
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'C_0603_1608Metric' does not match copy in library 'Capacitor_SMD'
+    Local override; warning
+    @(175.3000 mm, 109.9000 mm): Footprint C11
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'C_0603_1608Metric' does not match copy in library 'Capacitor_SMD'
+    Local override; warning
+    @(41.8000 mm, 108.4000 mm): Footprint C55
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'Fiducial_0.5mm_Mask1.5mm' does not match copy in library 'Fiducial'
+    Local override; warning
+    @(46.8000 mm, 62.6500 mm): Footprint FID2
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'Fiducial_0.5mm_Mask1.5mm' does not match copy in library 'Fiducial'
+    Local override; warning
+    @(253.3000 mm, 125.6500 mm): Footprint FID4
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'Fiducial_0.5mm_Mask1.5mm' does not match copy in library 'Fiducial'
+    Local override; warning
+    @(259.5500 mm, 64.1500 mm): Footprint FID6
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'PinHeader_1x03_P2.54mm_Vertical' does not match copy in library 'Connector_PinHeader_2.54mm'
+    Local override; warning
+    @(100.8000 mm, 119.9000 mm): Footprint J4
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'C_0603_1608Metric' does not match copy in library 'Capacitor_SMD'
+    Local override; warning
+    @(119.7000 mm, 100.9000 mm): Footprint C7
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'C_1206_3216Metric' does not match copy in library 'Capacitor_SMD'
+    Local override; warning
+    @(113.8000 mm, 98.4000 mm): Footprint C48
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'C_0603_1608Metric' does not match copy in library 'Capacitor_SMD'
+    Local override; warning
+    @(113.8000 mm, 100.9000 mm): Footprint C86
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'C_1206_3216Metric' does not match copy in library 'Capacitor_SMD'
+    Local override; warning
+    @(53.8000 mm, 84.4000 mm): Footprint C112
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'C_1206_3216Metric' does not match copy in library 'Capacitor_SMD'
+    Local override; warning
+    @(255.3000 mm, 84.4000 mm): Footprint C113
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'C_1206_3216Metric' does not match copy in library 'Capacitor_SMD'
+    Local override; warning
+    @(189.3000 mm, 84.4000 mm): Footprint C114
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'C_0603_1608Metric' does not match copy in library 'Capacitor_SMD'
+    Local override; warning
+    @(162.5500 mm, 123.1500 mm): Footprint C29
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'C_0603_1608Metric' does not match copy in library 'Capacitor_SMD'
+    Local override; warning
+    @(171.3200 mm, 125.8900 mm): Footprint C28
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'C_0603_1608Metric' does not match copy in library 'Capacitor_SMD'
+    Local override; warning
+    @(168.3000 mm, 124.9000 mm): Footprint C87
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'C_0603_1608Metric' does not match copy in library 'Capacitor_SMD'
+    Local override; warning
+    @(162.5500 mm, 126.6500 mm): Footprint C83
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'C_0603_1608Metric' does not match copy in library 'Capacitor_SMD'
+    Local override; warning
+    @(170.0500 mm, 121.1500 mm): Footprint G2_C72
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'C_0603_1608Metric' does not match copy in library 'Capacitor_SMD'
+    Local override; warning
+    @(173.2000 mm, 118.3000 mm): Footprint G2_C73
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'C_0603_1608Metric' does not match copy in library 'Capacitor_SMD'
+    Local override; warning
+    @(176.4300 mm, 119.6500 mm): Footprint C12
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'C_0603_1608Metric' does not match copy in library 'Capacitor_SMD'
+    Local override; warning
+    @(162.5500 mm, 124.9000 mm): Footprint C25
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'C_0603_1608Metric' does not match copy in library 'Capacitor_SMD'
+    Local override; warning
+    @(168.3000 mm, 126.6500 mm): Footprint C24
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'D_SMA' does not match copy in library 'Diode_SMD'
+    Local override; warning
+    @(124.3000 mm, 100.9000 mm): Footprint D1
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'L_0603_1608Metric' does not match copy in library 'Inductor_SMD'
+    Local override; warning
+    @(82.0500 mm, 124.4000 mm): Footprint FB3
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'R_1206_3216Metric' does not match copy in library 'Resistor_SMD'
+    Local override; warning
+    @(124.3000 mm, 107.9000 mm): Footprint R122
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'R_0805_2012Metric' does not match copy in library 'Resistor_SMD'
+    Local override; warning
+    @(100.3000 mm, 72.4625 mm): Footprint R10
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'R_0805_2012Metric' does not match copy in library 'Resistor_SMD'
+    Local override; warning
+    @(126.8000 mm, 72.4000 mm): Footprint R61
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'R_0805_2012Metric' does not match copy in library 'Resistor_SMD'
+    Local override; warning
+    @(194.3000 mm, 72.4000 mm): Footprint R78
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'R_0805_2012Metric' does not match copy in library 'Resistor_SMD'
+    Local override; warning
+    @(90.3000 mm, 72.4000 mm): Footprint R11
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'R_0805_2012Metric' does not match copy in library 'Resistor_SMD'
+    Local override; warning
+    @(137.3000 mm, 72.4000 mm): Footprint R64
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'R_0805_2012Metric' does not match copy in library 'Resistor_SMD'
+    Local override; warning
+    @(204.8000 mm, 72.4625 mm): Footprint R81
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'R_0805_2012Metric' does not match copy in library 'Resistor_SMD'
+    Local override; warning
+    @(69.8000 mm, 72.4000 mm): Footprint R12
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'R_0805_2012Metric' does not match copy in library 'Resistor_SMD'
+    Local override; warning
+    @(157.8000 mm, 72.4625 mm): Footprint R66
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'R_0805_2012Metric' does not match copy in library 'Resistor_SMD'
+    Local override; warning
+    @(225.3000 mm, 72.4000 mm): Footprint R83
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'R_0805_2012Metric' does not match copy in library 'Resistor_SMD'
+    Local override; warning
+    @(59.3000 mm, 72.4000 mm): Footprint R13
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'R_0805_2012Metric' does not match copy in library 'Resistor_SMD'
+    Local override; warning
+    @(167.5500 mm, 72.4625 mm): Footprint R68
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'R_0805_2012Metric' does not match copy in library 'Resistor_SMD'
+    Local override; warning
+    @(235.0500 mm, 72.4625 mm): Footprint R85
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'R_0603_1608Metric' does not match copy in library 'Resistor_SMD'
+    Local override; warning
+    @(174.8000 mm, 119.6500 mm): Footprint R24
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'R_0603_1608Metric' does not match copy in library 'Resistor_SMD'
+    Local override; warning
+    @(193.0500 mm, 94.4000 mm): Footprint TH1
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'Crystal_SMD_5032-4Pin_5.0x3.2mm' does not match copy in library 'Crystal'
+    Local override; warning
+    @(169.5500 mm, 118.4000 mm): Footprint Y3
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'CP_EIA-6032-28_Kemet-C' does not match copy in library 'Capacitor_Tantalum_SMD'
+    Local override; warning
+    @(85.3000 mm, 122.1500 mm): Footprint C31
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'C_1206_3216Metric' does not match copy in library 'Capacitor_SMD'
+    Local override; warning
+    @(89.6750 mm, 122.4000 mm): Footprint C32
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'C_1206_3216Metric' does not match copy in library 'Capacitor_SMD'
+    Local override; warning
+    @(121.5500 mm, 84.4000 mm): Footprint C115
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'C_1206_3216Metric' does not match copy in library 'Capacitor_SMD'
+    Local override; warning
+    @(119.8000 mm, 98.4000 mm): Footprint C6
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'C_0805_2012Metric' does not match copy in library 'Capacitor_SMD'
+    Local override; warning
+    @(118.0500 mm, 117.6500 mm): Footprint C30
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'C_0805_2012Metric' does not match copy in library 'Capacitor_SMD'
+    Local override; warning
+    @(185.5500 mm, 117.1500 mm): Footprint C71
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'C_0805_2012Metric' does not match copy in library 'Capacitor_SMD'
+    Local override; warning
+    @(253.0500 mm, 117.9000 mm): Footprint C82
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'C_0603_1608Metric' does not match copy in library 'Capacitor_SMD'
+    Local override; warning
+    @(118.0500 mm, 115.1500 mm): Footprint C88
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[lib_footprint_mismatch]: Footprint 'C_0603_1608Metric' does not match copy in library 'Capacitor_SMD'
+    Local override; warning
+    @(185.5500 mm, 114.9000 mm): Footprint C92
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(33.8000 mm, 60.9000 mm): Segment on Edge.Cuts
+    @(100.2500 mm, 69.7100 mm): Segment of Q1 on B.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(33.8000 mm, 60.9000 mm): Segment on Edge.Cuts
+    @(110.4900 mm, 69.7100 mm): Segment of Q1 on B.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(33.8000 mm, 60.9000 mm): Segment on Edge.Cuts
+    @(126.7200 mm, 69.7100 mm): Segment of Q11 on B.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(33.8000 mm, 60.9000 mm): Segment on Edge.Cuts
+    @(136.9600 mm, 69.7100 mm): Segment of Q11 on B.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(33.8000 mm, 60.9000 mm): Segment on Edge.Cuts
+    @(194.1400 mm, 69.7100 mm): Segment of Q19 on B.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(33.8000 mm, 60.9000 mm): Segment on Edge.Cuts
+    @(204.3800 mm, 69.7100 mm): Segment of Q19 on B.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(33.8000 mm, 60.9000 mm): Segment on Edge.Cuts
+    @(89.7200 mm, 69.7100 mm): Segment of Q2 on B.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(33.8000 mm, 60.9000 mm): Segment on Edge.Cuts
+    @(99.9600 mm, 69.7100 mm): Segment of Q2 on B.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(33.8000 mm, 60.9000 mm): Segment on Edge.Cuts
+    @(137.2200 mm, 69.7100 mm): Segment of Q13 on B.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(33.8000 mm, 60.9000 mm): Segment on Edge.Cuts
+    @(147.4600 mm, 69.7100 mm): Segment of Q13 on B.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(33.8000 mm, 60.9000 mm): Segment on Edge.Cuts
+    @(204.7200 mm, 69.7100 mm): Segment of Q21 on B.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(33.8000 mm, 60.9000 mm): Segment on Edge.Cuts
+    @(214.9600 mm, 69.7100 mm): Segment of Q21 on B.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(33.8000 mm, 60.9000 mm): Segment on Edge.Cuts
+    @(69.7200 mm, 69.7100 mm): Segment of Q3 on B.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(33.8000 mm, 60.9000 mm): Segment on Edge.Cuts
+    @(79.9600 mm, 69.7100 mm): Segment of Q3 on B.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(33.8000 mm, 60.9000 mm): Segment on Edge.Cuts
+    @(157.2200 mm, 69.7100 mm): Segment of Q15 on B.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(33.8000 mm, 60.9000 mm): Segment on Edge.Cuts
+    @(167.4600 mm, 69.7100 mm): Segment of Q15 on B.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(33.8000 mm, 60.9000 mm): Segment on Edge.Cuts
+    @(224.6400 mm, 69.7100 mm): Segment of Q23 on B.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(33.8000 mm, 60.9000 mm): Segment on Edge.Cuts
+    @(234.8800 mm, 69.7100 mm): Segment of Q23 on B.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(33.8000 mm, 60.9000 mm): Segment on Edge.Cuts
+    @(59.2200 mm, 69.7100 mm): Segment of Q4 on B.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(33.8000 mm, 60.9000 mm): Segment on Edge.Cuts
+    @(69.4600 mm, 69.7100 mm): Segment of Q4 on B.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(33.8000 mm, 60.9000 mm): Segment on Edge.Cuts
+    @(167.7200 mm, 69.7100 mm): Segment of Q17 on B.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(33.8000 mm, 60.9000 mm): Segment on Edge.Cuts
+    @(177.9600 mm, 69.7100 mm): Segment of Q17 on B.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(33.8000 mm, 60.9000 mm): Segment on Edge.Cuts
+    @(235.2200 mm, 69.7100 mm): Segment of Q25 on B.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(33.8000 mm, 60.9000 mm): Segment on Edge.Cuts
+    @(245.4600 mm, 69.7100 mm): Segment of Q25 on B.Silkscreen
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(173.8800 mm, 117.6300 mm): Track [GND] on F.Cu, length 0.0283 mm
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(108.3000 mm, 69.9000 mm): Track [Net-(R25-Pad1)] on B.Cu, length 1.0000 mm
+    @(44.3000 mm, 112.9000 mm): Rule Area on In2.Cu
+
+** Found 3 unconnected pads **
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(86.7050 mm, 105.3000 mm): Track [Net-(Q5-S)] on F.Cu, length 1.3550 mm
+    @(87.4875 mm, 104.3000 mm): Pad 1 [Net-(Q5-S)] of R18 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(222.4875 mm, 104.3000 mm): Pad 1 [Net-(Q20-S)] of R80 on B.Cu
+    @(221.7050 mm, 105.3500 mm): Track [Net-(Q20-S)] on F.Cu, length 1.0450 mm
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(154.2050 mm, 105.3500 mm): Track [Net-(Q12-S)] on F.Cu, length 2.0450 mm
+    @(154.9875 mm, 104.3000 mm): Pad 1 [Net-(Q12-S)] of R63 on B.Cu
+
+** Found 0 Footprint errors **
+
+** Ignored checks **
+    - Footprint has no courtyard defined
+    - Track endpoint not centered on via
+    - Tuning profile track geometries
+    - Footprint doesn't match symbol's footprint filters
+    - Footprint component type doesn't match footprint pads
+
+** End of Report **

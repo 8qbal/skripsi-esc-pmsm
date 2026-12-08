@@ -1,0 +1,18 @@
+{
+    "latex-workshop.latex.rootFile.useSubFile": false,
+    "latex-workshop.latex.search.rootFiles.include": ["thesis.tex"],
+    "[latex]": {
+        "editor.formatOnSave": false,
+        "editor.wordWrap": "on"
+    },
+    "files.exclude": {
+        "**/*.aux": true, "**/*.bbl": true, "**/*.bcf": true, "**/*.blg": true,
+        "**/*.fdb_latexmk": true, "**/*.fls": true, "**/*.log": true,
+        "**/*.out": true, "**/*.run.xml": true, "**/*.toc": true,
+        "**/*.lof": true, "**/*.lot": true, "**/*.lotr": true, "**/*.lol": true,
+        "**/*.acn": true, "**/*.acr": true, "**/*.alg": true,
+        "**/*.glg": true, "**/*.glo": true, "**/*.gls": true, "**/*.ist": true,
+        "**/*.slg": true, "**/*.slo": true, "**/*.sls": true,
+        "**/*.synctex.gz": true, "**/*.xdv": true
+    }
+}

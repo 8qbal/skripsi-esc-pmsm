@@ -1,0 +1,5 @@
+(sym_lib_table
+	(version 7)
+	(lib (name "EasyEDA") (type "KiCad") (uri "${KIPRJMOD}/Lib/EasyEDA.kicad_sym") (options "") (descr ""))
+	(lib (name "BESC") (type "KiCad") (uri "${KIPRJMOD}/Lib/BESC.kicad_sym") (options "") (descr "Project symbols: Q_NMOS_GDS, UCC21520DW_HS"))
+)

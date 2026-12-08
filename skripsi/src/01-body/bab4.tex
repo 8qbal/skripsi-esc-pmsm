@@ -1,0 +1,256 @@
+%-----------------------------------------------------------------------------%
+\chapter{\babEmpat}
+\label{bab:4}
+%-----------------------------------------------------------------------------%
+Bab ini menjelaskan tentang struktur dari \f{template} tugas akhir ini.
+Dengan memahami struktur \f{template}, pengerjaan laporan menjadi lebih terarah karena setiap bagian memiliki lokasi yang jelas.
+
+\todo{
+	Sejatinya bab ini digunakan untuk membahas inti penelitian.
+	Sesuaikan dengan kebutuhan, misalnya bab empat digunakan untuk penjelasan implementasi sistem.
+}
+
+
+%-----------------------------------------------------------------------------%
+\section{\code{thesis.tex}}
+\label{sec:thesis-tex}
+%-----------------------------------------------------------------------------%
+Berkas \code{thesis.tex} adalah berkas utama yang dibaca \gls{latex}.
+Dari berkas ini seluruh bagian laporan dirangkai menjadi satu dokumen.
+
+Sejak \f{template} versi 3.0.0, \code{thesis.tex} hanya perlu memuat empat hal.
+Pertama, deklarasi \f{document class} \code{uithesis} beserta opsinya:
+\begin{lstlisting}[language={[LaTeX]TeX}]
+\documentclass[format=monograph, type=Skripsi, jenjang=Sarjana, lang=indonesian]{uithesis}
+\end{lstlisting}
+\begin{itemize}
+	\item Opsi \code{format} menentukan tata letak (\code{monograph} atau \code{journal}).
+	\item Opsi \code{type} menentukan jenis laporan.
+	\item Opsi \code{jenjang} menentukan tingkatan studi.
+	\item Opsi \code{lang} menentukan bahasa yang digunakan untuk teks-teks institusional yang dihasilkan \f{document class}.
+	\item Opsi \code{columns} (nilai \code{1} atau \code{2}, \f{default} \code{1}) mengaktifkan tata letak dua kolom untuk konten.
+    	Opsi ini hanya berlaku pada \code{format=journal}.
+\end{itemize}
+Untuk variasi penggunaan lebih lanjut, lihat \bab~\ref{bab:5}.
+
+Kedua, pemuatan berkas konfigurasi:
+\begin{lstlisting}[language={[LaTeX]TeX}]
+\input{config/settings}
+\input{config/glossary}
+\bibliography{config/references}
+\end{lstlisting}
+Baris \code{\bslash{}bibliography\{config/references\}} mendeklarasikan berkas \code{config/references.bib} sebagai sumber sitasi.
+Nama berkas ditulis tanpa ekstensi \code{.bib}.
+Untuk menggunakan lebih dari satu berkas, pisahkan dengan koma: \code{\bslash{}bibliography\{file1,file2\}}.
+
+Ketiga, pengisian isi halaman-halaman wajib melalui \f{environment} \LaTeX.
+Bagian ini ditulis sebelum \code{\textbackslash{}begin\{document\}}:
+\begin{lstlisting}[language={[LaTeX]TeX}]
+\begin{abstrakID}
+Tulis abstrak berbahasa Indonesia di sini.
+\end{abstrakID}
+
+\begin{abstractEN}
+Write the English abstract here.
+\end{abstractEN}
+
+\begin{kataPengantar}
+Tulis kata pengantar di sini.
+\end{kataPengantar}
+\end{lstlisting}
+\f{Environment} lain yang tersedia adalah \code{pernyataanOrisinalitas}, \code{persetujuanPublikasi}, dan \code{pernyataanAI}.
+Jika \f{environment} tersebut tidak diisi, kelas akan menghasilkan isi bawaan berdasarkan variabel di \code{settings.tex}.
+
+Keempat, isi dokumen di dalam \code{\textbackslash{}begin\{document\}}:
+\begin{lstlisting}[language={[LaTeX]TeX}]
+\begin{document}
+  \makefrontmatter
+
+	\include{src/01-body/bab1}
+	\include{src/01-body/bab2}
+  ...
+
+  \bibliography{config/references}
+
+  \appendix
+  \include{src/99-backMatter/lampiran}
+\end{document}
+\end{lstlisting}
+Perintah \code{\bslash{}bibliography\{config/references\}} mencetak daftar referensi beserta entri daftar isi yang sesuai.
+Perintah \code{\bslash{}appendix} menandai awal lampiran;
+pada format monograf, kelas secara otomatis menyisipkan halaman pemisah \textbf{LAMPIRAN} sebelum konten lampiran.
+Perintah \code{\bslash{}makefrontmatter} merangkai semua halaman depan secara otomatis sesuai opsi kelas yang dipilih.
+Gunakan \code{\bslash{}include\{\f{path}\}} untuk menyertakan berkas bab.
+Pada format monograf, pemanggilan \code{\bslash{}chapter} otomatis menerapkan aturan pemisah bab internal.
+
+Pengelolaan huruf kapital di daftar isi (\f{all caps} untuk referensi dan glosarium, normal untuk lampiran) diurus otomatis oleh kelas.
+Jika diperlukan, \code{\bslash{}CAPinToC} dan \code{\bslash{}noCAPinToC} masih bisa dipanggil secara eksplisit untuk mengatur perilaku ini pada bagian lain dokumen.
+
+%-----------------------------------------------------------------------------%
+\section{Direktori \code{config}}
+\label{sec:config-dir}
+%-----------------------------------------------------------------------------%
+Direktori \code{config} berisi berkas-berkas yang menyimpan konfigurasi variabel dan istilah-istilah yang bisa dimodifikasi sesuai dengan kebutuhan tugas akhir.
+
+%-----------------------------------------------------------------------------%
+\subsection{\code{settings.tex}}
+\label{sec:settings-tex}
+%-----------------------------------------------------------------------------%
+Berkas \code{settings.tex} berguna untuk mempermudah pembuatan beberapa template standar.
+Di berkas ini diisi judul laporan, nama, NPM, dan metadata lain yang dibutuhkan.
+
+%-----------------------------------------------------------------------------%
+\subsection{Menggunakan Variabel dari \code{settings.tex} di Isi Dokumen}
+\label{sec:settings-read}
+%-----------------------------------------------------------------------------%
+Seluruh data yang diisi di \code{config/settings.tex} tersedia sebagai perintah \gls{latex}~yang bisa dipakai di mana saja dalam isi dokumen, mulai dari \code{\textbackslash{}begin\{document\}}.
+
+Berikut ini adalah daftar perintah yang tersedia beserta maknanya:
+\begin{itemize}
+	\item \code{\bslash{}judul}: Judul laporan dalam bahasa Indonesia, sesuai yang diisi di \code{\bslash{}judul\{...\}}.
+	\item \code{\bslash{}judulInggris}: Judul laporan dalam bahasa Inggris.
+	\item \code{\bslash{}fakultas}: Nama fakultas/sekolah (gunakan \code{\bslash{}fakultas\{Fakultas Indonesia\}\{Faculty English\}} untuk versi bilingual).
+	\item \code{\bslash{}bulanTahun}: Bulan dan tahun publikasi.
+	\item \code{\bslash{}tanggalSiapSidang}: Tanggal laporan diserahkan ke penguji.
+	\item \code{\bslash{}tanggalLulus}: Tanggal kelulusan sidang.
+	\item \code{\bslash{}kota}: Kota yang tertera di halaman sampul dan pengesahan.
+	\item \code{\bslash{}penulisSatu}, \code{\bslash{}penulisDua}, \code{\bslash{}penulisTiga}: Nama penulis pertama, kedua, dan ketiga.
+	\item \code{\bslash{}npmSatu}, \code{\bslash{}npmDua}, \code{\bslash{}npmTiga}: NPM penulis pertama, kedua, dan ketiga.
+	\item \code{\bslash{}programSatu}, \code{\bslash{}programDua}, \code{\bslash{}programTiga}: Program studi (bahasa Indonesia) penulis pertama, kedua, dan ketiga. Diatur menggunakan: \code{\bslash{}programStudi\{Studi Indonesia\}\{Study English\}}, \code{\bslash{}programDua\{\ldots\}\{\ldots\}}, \code{\bslash{}programTiga\{\ldots\}\{\ldots\}}.
+	\item \code{\bslash{}studyProgramSatu}, \code{\bslash{}studyProgramDua}, \code{\bslash{}studyProgramTiga}: Program studi (bahasa Inggris) penulis pertama, kedua, dan ketiga. Diatur dengan perintah yang sama seperti di atas.
+	\item \code{\bslash{}pembimbingSatu}, \code{\bslash{}pembimbingDua}, \code{\bslash{}pembimbingTiga}: Nama dosen pembimbing pertama, kedua, dan ketiga.
+	\item \code{\bslash{}pengujiSatu} hingga \code{\bslash{}pengujiEnam}: Nama dosen penguji.
+\end{itemize}
+
+Selain itu, terdapat beberapa alias yang berguna:
+\begin{itemize}
+	\item \code{\bslash{}penulis}: alias untuk \code{\bslash{}penulisSatu} (nama penulis pertama).
+	\item \code{\bslash{}program}: alias untuk \code{\bslash{}programSatu}.
+\end{itemize}
+
+Untuk kustomisasi nama jenis laporan, gunakan perintah berikut di \code{config/settings.tex}:
+\begin{itemize}
+	\item \code{\bslash{}namaTipeTesis\{English Type\}\{Indonesian Type\}}: Mengubah nama jenis laporan menjadi nama kustom (misalnya dari "Final Project" menjadi "Capstone Project", atau dari "Tugas Akhir" menjadi "Proyek Akhir"). Perintah ini hanya perlu dipanggil jika dibutuhkan nama yang berbeda dari default.
+\end{itemize}
+
+Contoh penggunaan di dalam isi bab:
+\begin{lstlisting}[language={[LaTeX]TeX}]
+Penelitian ini dilakukan oleh \penulisSatu~(\npmSatu)
+di bawah bimbingan \pembimbingSatu.
+
+Penelitian dilaksanakan di kota \kota~pada bulan \bulanTahun.
+\end{lstlisting}
+
+Untuk laporan dengan lebih dari satu penulis, cukup gunakan perintah yang sesuai, misalnya \code{\bslash{}penulisDua} untuk nama penulis kedua.
+Jika penulis kedua tidak ada (laporan individu), \code{\bslash{}penulisDua} akan menghasilkan teks kosong.
+Hal ini tidak menimbulkan error, namun hindari penyisipan spasi atau tanda baca yang tidak perlu di sekitar perintah tersebut.
+
+%-----------------------------------------------------------------------------%
+\subsection{\code{glossary.tex}}
+\label{sec:istilah-tex}
+%-----------------------------------------------------------------------------%
+Berkas \code{glossary.tex} digunakan untuk mencatat istilah-istilah yang digunakan.
+Fungsinya hanya untuk memudahkan penulisan.
+Pada beberapa kasus, ada kata-kata yang harus selalu muncul dengan tercetak miring atau tercetak tebal.
+Berkas ini juga dapat digunakan untuk mencatat istilah atau akronim khusus yang perlu dimunculkan di Daftar Istilah.
+Penggunaan lebih lanjut terkait berkas \code{config/glossary.tex} untuk menyimpan istilah atau akronim ada di \sect~\ref{sec:glossary}.
+Dengan menjadikan kata-kata tersebut sebagai sebuah perintah \gls{latex}~tentu akan mempercepat dan mempermudah pengerjaan laporan.
+
+%-----------------------------------------------------------------------------%
+\subsection{\code{references.bib}}
+\label{sec:references-bib}
+%-----------------------------------------------------------------------------%
+Berkas \code{references.bib} berisi seluruh daftar referensi yang digunakan dalam
+laporan.
+Untuk menambahkan referensi, isi berkas \code{references.bib} sesuai format BibTeX/biblatex.
+Untuk merujuk pada salah satu referensi yang ada, gunakan perintah \code{\bslash{}cite},
+e.g. \code{\bslash{}cite\{book:sample\}} yang akan akan memunculkan \cite{book:sample}.
+Informasi lebih lanjut mengenai referensi dan format tanggal yang disarankan bisa dilihat di \sect~\ref{sec:bibtex}.
+Untuk mempelajari \code{biblatex} lebih lanjut, silakan buka \url{https://ctan.org/pkg/biblatex}.
+
+Berkas ini tidak perlu dimuat secara eksplisit di \code{thesis.tex} menggunakan \code{\bslash{}input} atau \code{\bslash{}include}.
+Cukup deklarasikan namanya di preamble \code{thesis.tex} menggunakan:
+\begin{lstlisting}[language={[LaTeX]TeX}]
+\bibliography{config/references}
+\end{lstlisting}
+Dan panggil perintah yang sama di dalam \code{\bslash{}begin\{document\}} di posisi di mana daftar referensi ingin dicetak:
+\begin{lstlisting}[language={[LaTeX]TeX}]
+\bibliography{config/references}
+\end{lstlisting}
+Kelas akan menangani judul, format, dan posisi daftar isi secara otomatis.
+
+
+%-----------------------------------------------------------------------------%
+\section{Berkas Kelas dan Konfigurasi Tambahan}
+\label{sec:internals}
+%-----------------------------------------------------------------------------%
+Pada paket \f{template} mahasiswa (direktori \code{example/}), tidak ada direktori \code{\_internals}.
+Berkas yang umum disesuaikan untuk penggunaan lanjutan adalah \code{uithesis.cls} dan berkas konfigurasi di direktori \code{config}.
+
+%-----------------------------------------------------------------------------%
+\subsection{\code{config/hyphenation.tex}}
+\label{sec:hype-indonesia-tex}
+%-----------------------------------------------------------------------------%
+Berkas \code{config/hyphenation.tex} dapat digunakan untuk mendaftarkan pemenggalan kustom kata-kata bahasa Indonesia yang belum ditangani secara otomatis.
+
+Sejak versi 3.0.0, \f{template} ini memuat paket \code{babel-indonesian} yang menyertakan kamus pemenggalan bahasa Indonesia dari proyek \code{hyph-utf8}.
+Dengan demikian, pemenggalan bahasa Indonesia sudah berjalan otomatis tanpa perlu berkas tambahan.
+Berkas \code{config/hyphenation.tex} bersifat opsional dan hanya perlu dimuat secara eksplisit jika ada kata tertentu yang tetap perlu ditentukan pemenggalannya secara manual.
+
+%-----------------------------------------------------------------------------%
+\subsection{\code{uithesis.cls}}
+\label{sec:uithesis.cls}
+%-----------------------------------------------------------------------------%
+Berkas \code{uithesis.cls} adalah berkas kelas \LaTeX~utama dari \f{template} ini.
+Berkas ini memuat seluruh definisi kelas: pemrosesan opsi, pemuatan paket, konfigurasi tata letak, definisi \f{environment}, penyusun halaman depan, dan perintah-perintah bantu.
+
+Untuk penggunaan normal, berkas ini tidak perlu diubah.
+Jika diperlukan penyesuaian lanjutan, seperti mendefinisikan daftar konten baru (lihat \sect~\ref{sec:addCustomContentList}) atau mengganti format sitasi (lihat \sect~\ref{sec:bibtexChangeFormat}), perubahan dapat dilakukan langsung pada \code{uithesis.cls}.
+
+Jika terdapat masukan atau kontribusi terhadap perbaikan tata letak, ajukan \f{Merge Request} di repositori.
+Informasi lebih lanjut tentang cara berkontribusi tersedia di berkas \code{README.md} dan \code{CONTRIBUTING}.
+
+
+%-----------------------------------------------------------------------------%
+\section{Front Matter dan Back Matter}
+\label{sec:frontMatter-backMatter-tex}
+%-----------------------------------------------------------------------------%
+Sejak \f{template} versi 3.0.0, halaman-halaman \f{front matter} tidak lagi dikelola melalui direktori \code{src/00-frontMatter}.
+Seluruh halaman administratif (orisinalitas, pengesahan, kata pengantar, persetujuan publikasi, dan abstrak) dibuat secara otomatis oleh kelas \code{uithesis} berdasarkan variabel di \code{config/settings.tex} dan opsi kelas yang dipilih.
+
+Isi teks yang perlu ditulis pengguna, seperti abstrak dan kata pengantar, dimasukkan melalui \f{environment} di \code{thesis.tex} sebelum \code{\textbackslash{}begin\{document\}}:
+\begin{lstlisting}[language={[LaTeX]TeX}]
+\begin{abstrakID}
+Tulis abstrak berbahasa Indonesia di sini.
+\end{abstrakID}
+
+\begin{abstractEN}
+Write the English abstract here.
+\end{abstractEN}
+
+\begin{kataPengantar}
+Tulis kata pengantar di sini.
+\end{kataPengantar}
+\end{lstlisting}
+
+Untuk kasus di mana isi default dari halaman orisinalitas atau persetujuan publikasi perlu diubah, \f{environment} \code{pernyataanOrisinalitas} dan \code{persetujuanPublikasi} tersedia dengan cara yang sama.
+Jika \f{environment} tersebut tidak diisi, kelas menggunakan teks bawaan sesuai dengan format Peraturan Rektor UI.
+
+Direktori \code{src/99-backMatter} tetap berisi berkas lampiran (\code{lampiran.tex}) yang perlu diisi secara manual.
+
+
+%-----------------------------------------------------------------------------%
+\section{Direktori \code{src/01-body}}
+\label{sec:bab-tex}
+%-----------------------------------------------------------------------------%
+Direktori ini berisi isi laporan.
+Setiap berkas, misalnya \code{bab1.tex}, merepresentasikan satu bab dalam laporan.
+Sebagai contoh, tulisan pada bagian ini berada dalam berkas \code{bab4.tex}.
+Tersedia lima berkas bab dan satu berkas kesimpulan sebagai titik awal.
+
+Untuk menyertakan sebuah berkas bab ke dalam laporan, gunakan perintah \code{\textbackslash{}include}:
+\begin{lstlisting}[language={[LaTeX]TeX}]
+\include{src/01-body/bab1}
+\include{src/01-body/bab2}
+\end{lstlisting}
+Jika tidak membutuhkan semua berkas yang tersedia, hapus atau komentari baris \code{\textbackslash{}include} yang tidak diperlukan di \code{thesis.tex}.

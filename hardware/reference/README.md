@@ -26,3 +26,12 @@ Langkah:
 4. PCB Editor: abaikan warning zone fill legacy, tekan `B` untuk refill zone.
 
 Kalau mau dipakai sebagai basis desain sendiri, copy folder `design/` ke `../design/` lalu edit di sana.
+
+## galpavlin-BESC-G2 (BESC second generation)
+Sumber: https://github.com/galpavlin/BESC-G2 (submodule, hanya referensi – jangan diedit langsung).
+Desain ESC generasi kedua (KiCad: `besc g2.pro`, sheet `io`, `mcu`, `power`, `pwr mng`), lengkap dengan
+`firmware/`, `gerber/`, `datasheet/`, `documentation/`, dan `3d/`.
+
+## Desain final
+`hardware/design/` = **BESC-Revised R1.1** (turunan BESC-G2, bus 120 V, KiCad 10). Alt 1 (VESC 4.12 rework)
+dan Alt 2 (salinan BESC-G2) sudah dihapus; riwayatnya tetap ada di git.

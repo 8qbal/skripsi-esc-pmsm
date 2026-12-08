@@ -1,0 +1,108 @@
+% !BIB program = biber
+%
+% Template laporan tugas akhir Universitas Indonesia.
+% Nama file ini bebas; tidak harus thesis.tex.
+% Kompilasi yang direkomendasikan: latexmk -pdf -interaction=nonstopmode <nama-file-utama>.tex
+%
+% @author  Ichlasul Affan, Azhar Kurnia, et al.
+% @version 3.0.0
+%
+% Opsi utama kelas (case-sensitive):
+% format=monograph|journal,
+% type=Skripsi|Tesis|Disertasi|{Laporan Kerja Praktik}|{Kampus Merdeka},
+% jenjang=Sarjana|Magister|Doktor, lang=indonesian|english,
+% columns=1|2 (journal), print=twoside|oneside (monograph),
+% citation=apa|ieee|acm|vancouver|mla|harvard|chicago|
+%          turabian|acs|nature|science|aip|oscola|custom,
+% spacing=calibrated (1.4)|semantic (1.5),
+% paragraph=noindent|indent, plagiarismcheck=false|true
+%
+\documentclass[monograph, print=twoside, type=Skripsi, jenjang=Sarjana, lang=indonesian, citation=ieee]{uithesis}
+\UseRawInputEncoding
+
+% Muat metadata dan konfigurasi kelas (judul, penulis, pembimbing, dll.).
+\input{config/settings}
+
+% Muat entri glossary/akronim (opsional).
+\input{config/glossary}
+
+% Nama berkas .bib tanpa ekstensi. Bisa lebih dari satu: {refs-a,refs-b}
+\bibliography{config/references}
+
+% Contoh daftar konten kustom; hapus jika tidak diperlukan.
+\newUIlist{lotr}{transformationrule}{Aturan Transformasi}
+          {Daftar Aturan Transformasi}
+
+
+% Mulai dokumen.
+
+\begin{document}
+
+% Abstrak Indonesia (wajib).
+\begin{abstrakID}
+Isi abstrak Bahasa Indonesia.
+\end{abstrakID}
+\katakunci{kata kunci satu, kata kunci dua}
+
+
+% Abstract English (wajib).
+\begin{abstractEN}
+Abstract content in English.
+\end{abstractEN}
+\keywords{keyword one, keyword two}
+
+
+% Kata pengantar (opsional; untuk monograf non-KP/MBKM).
+\begin{kataPengantar}
+Template ini disediakan untuk orang-orang yang berencana menggunakan \latex~untuk membuat dokumen tugas akhir.
+
+\todo{Silakan ganti pesan ini dengan pendahuluan kata pengantar Anda.}
+
+Ucapan Terima Kasih:
+\begin{enumerate}[topsep=0pt,itemsep=-1ex,partopsep=1ex,parsep=1ex]
+	\item Pembimbing.
+	\item Dosen.
+	\item Instansi.
+	\item Orang tua.
+	\item Sahabat.
+	\item Teman.
+\end{enumerate}
+\end{kataPengantar}
+
+% Halaman pernyataan AI (opsional, override isi default).
+% \begin{pernyataanAI}
+% Isi kustom halaman pernyataan penggunaan AI.
+% \end{pernyataanAI}
+
+% Surat pernyataan (opsional, override isi default).
+% \begin{suratPernyataan}
+% Isi kustom surat pernyataan.
+% \end{suratPernyataan}
+
+
+% Front matter otomatis: sampul, judul dalam, pengesahan, abstrak, daftar isi, dll.
+\makefrontmatter
+
+
+% Isi bab.
+\include{src/01-body/bab1}
+\include{src/01-body/bab2}
+\include{src/01-body/bab3}
+\include{src/01-body/bab4}
+\include{src/01-body/bab5}
+\include{src/01-body/kesimpulan}
+
+
+% Daftar pustaka.
+\makebibliography
+
+
+% Daftar istilah (opsional; relevan untuk monograf).
+\makeglossarypage
+
+
+% Lampiran (opsional).
+\appendix
+\include{src/99-backMatter/lampiran}
+
+\end{document}

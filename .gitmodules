@@ -4,3 +4,6 @@
 [submodule "software/reference/skadimoe9-Skripsi-BLDC-Motor-Control"]
 	path = software/reference/skadimoe9-Skripsi-BLDC-Motor-Control
 	url = https://github.com/skadimoe9/Skripsi-BLDC-Motor-Control.git
+[submodule "hardware/reference/galpavlin-BESC-G2"]
+	path = hardware/reference/galpavlin-BESC-G2
+	url = https://github.com/galpavlin/BESC-G2.git

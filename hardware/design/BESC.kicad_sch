@@ -1,0 +1,220 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "ad45290f-9651-411e-8ad5-6c8a95055301")
+	(paper "A4")
+	(lib_symbols)
+	(text_box "Revision History:\n\n1. Initial Design\n2. Revision schematic (Rebuild)\n"
+		(exclude_from_sim no)
+		(at 207.01 20.32 0)
+		(size 73.66 140.97)
+		(margins 0.9525 0.9525 0.9525 0.9525)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill
+			(type none)
+		)
+		(effects
+			(font
+				(size 2.54 2.54)
+				(thickness 0.508)
+				(bold yes)
+			)
+			(justify left top)
+		)
+		(uuid "2be3d375-909d-4631-ae5f-8ba45e0009c4")
+	)
+	(sheet
+		(at 87.63 92.71)
+		(size 49.53 74.93)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "14ce52c0-e5c4-4726-8fce-9519c6b64c21")
+		(property "Sheetname" "mcu"
+			(at 87.63 91.9984 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "mcu.kicad_sch"
+			(at 87.63 168.2246 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "BESC"
+				(path "/ad45290f-9651-411e-8ad5-6c8a95055301"
+					(page "4")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 22.86 93.98)
+		(size 48.26 33.02)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "250dd56c-9852-47b6-9d3d-08400ab1d854")
+		(property "Sheetname" "power_stage"
+			(at 22.86 93.2684 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "power_stage.kicad_sch"
+			(at 22.86 127.5846 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "BESC"
+				(path "/ad45290f-9651-411e-8ad5-6c8a95055301"
+					(page "3")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 73.66 33.02)
+		(size 52.07 25.4)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "99881350-9247-4747-b14d-644fbd0af0d4")
+		(property "Sheetname" "power_mng"
+			(at 73.66 32.3084 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "power_mng.kicad_sch"
+			(at 73.66 59.0046 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "BESC"
+				(path "/ad45290f-9651-411e-8ad5-6c8a95055301"
+					(page "2")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 146.05 93.98)
+		(size 53.34 64.77)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "e9e50e26-23b4-4535-b9d5-6fdf00befac1")
+		(property "Sheetname" "ext_conn"
+			(at 146.05 93.2684 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "ext_conn.kicad_sch"
+			(at 146.05 159.3346 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "BESC"
+				(path "/ad45290f-9651-411e-8ad5-6c8a95055301"
+					(page "5")
+				)
+			)
+		)
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+	(embedded_fonts no)
+)

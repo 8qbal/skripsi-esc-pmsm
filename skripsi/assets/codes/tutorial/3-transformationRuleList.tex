@@ -1,0 +1,31 @@
+% Contoh penggunaan \newUIlist untuk mendefinisikan Daftar Aturan Transformasi.
+% Letakkan di preamble thesis.tex atau config/settings.tex.
+%
+% \newUIlist{ext}{commandbase}{singularlabel}{listname}
+%   ext          : ekstensi berkas auxiliary (unik, 3--5 huruf)
+%   commandbase  : basis nama perintah LaTeX (huruf kecil, tanpa spasi)
+%   singularlabel: teks nama satu objek
+%   listname     : judul halaman daftar
+\newUIlist{lotr}{transformationrule}{Aturan Transformasi}
+          {Daftar Aturan Transformasi}
+
+% Setelah \newUIlist dipanggil, perintah-perintah berikut tersedia secara otomatis:
+%   \transformationrule                       : teks "Aturan Transformasi"
+%   \captiontransformationrule{judul}         : caption + daftarkan ke Daftar
+%   \captionsourcetransformationrule{j}{s}    : sama, disertai keterangan sumber
+%   \captiontransformationrulecont{j}         : caption sambungan lintas halaman
+%   \captionsourcetransformationrulecont{j}{s}: caption sambungan dengan sumber
+
+% Halaman Daftar Aturan Transformasi akan dicetak otomatis oleh \makefrontmatter.
+
+% Contoh penggunaan caption dalam figure:
+%
+% \begin{figure}[htbp]
+%   \centering
+%   \includegraphics{assets/pics/contoh-aturan.pdf}
+%   \captiontransformationrule{Aturan transformasi A ke B}
+%   \label{trfrule:namaaturan}
+% \end{figure}
+%
+% Referensi dalam teks:
+%   Seperti terlihat pada \transformationrule~\ref{trfrule:namaaturan}, ...

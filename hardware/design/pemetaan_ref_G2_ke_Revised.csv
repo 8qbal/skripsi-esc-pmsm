@@ -1,0 +1,356 @@
+Ref_G2,Ref_Revised,Footprint_G2,Footprint_Revised,Value_G2,Value_Revised,Status
+C40,C100,C_Radial_D18.0mm_H25mm_P7.50mm,C_Radial_D18.0mm_H25mm_P7.50mm,B41858D9337M000,330u 100V,dipetakan
+C43,C101,C_Radial_D18.0mm_H25mm_P7.50mm,C_Radial_D18.0mm_H25mm_P7.50mm,B41858D9337M000,330u 100V,dipetakan
+C46,C102,C_Radial_D18.0mm_H25mm_P7.50mm,C_Radial_D18.0mm_H25mm_P7.50mm,B41858D9337M000,330u 100V,dipetakan
+C49,C103,C_Radial_D18.0mm_H25mm_P7.50mm,C_Radial_D18.0mm_H25mm_P7.50mm,B41858D9337M000,330u 100V,dipetakan
+C52,C104,C_Radial_D18.0mm_H25mm_P7.50mm,C_Radial_D18.0mm_H25mm_P7.50mm,B41858D9337M000,330u 100V,dipetakan
+C56,C105,C_Radial_D18.0mm_H25mm_P7.50mm,C_Radial_D18.0mm_H25mm_P7.50mm,B41858D9337M000,330u 100V,dipetakan
+C55,C106,C_Rect_L18.0mm_W11.0mm_P15.00mm_FKS3_FKP3,C_Rect_L18.0mm_W11.0mm_P15.00mm_FKS3_FKP3,F611BY685K100A,6.8u 100V,dipetakan
+C53,C107,C_Rect_L18.0mm_W11.0mm_P15.00mm_FKS3_FKP3,C_Rect_L18.0mm_W11.0mm_P15.00mm_FKS3_FKP3,F611BY685K100A,6.8u 100V,dipetakan
+C50,C108,C_Rect_L18.0mm_W11.0mm_P15.00mm_FKS3_FKP3,C_Rect_L18.0mm_W11.0mm_P15.00mm_FKS3_FKP3,F611BY685K100A,6.8u 100V,dipetakan
+C47,C109,C_Rect_L18.0mm_W11.0mm_P15.00mm_FKS3_FKP3,C_Rect_L18.0mm_W11.0mm_P15.00mm_FKS3_FKP3,F611BY685K100A,6.8u 100V,dipetakan
+C54,C11,C_0603_1608Metric,C_0603_1608Metric,2.2u,100n,dipetakan
+C44,C110,C_Rect_L18.0mm_W11.0mm_P15.00mm_FKS3_FKP3,C_Rect_L18.0mm_W11.0mm_P15.00mm_FKS3_FKP3,F611BY685K100A,6.8u 100V,dipetakan
+C41,C111,C_Rect_L18.0mm_W11.0mm_P15.00mm_FKS3_FKP3,C_Rect_L18.0mm_W11.0mm_P15.00mm_FKS3_FKP3,F611BY685K100A,6.8u 100V,dipetakan
+C42,C112,C_1206_3216Metric,C_1206_3216Metric,C1206C105K1RACTU,1u,dipetakan
+C45,C113,C_1206_3216Metric,C_1206_3216Metric,C1206C105K1RACTU,1u,dipetakan
+C48,C114,C_1206_3216Metric,C_1206_3216Metric,C1206C105K1RACTU,1u,dipetakan
+C51,C115,C_1206_3216Metric,C_1206_3216Metric,C1206C105K1RACTU,1u,dipetakan
+C74,C12,C_0603_1608Metric,C_0603_1608Metric,100n,100n,dipetakan
+C81,C13,C_0603_1608Metric,C_0603_1608Metric,10n,10n,dipetakan
+C83,C15,C_0603_1608Metric,C_0603_1608Metric,2.2u,2.2u,dipetakan
+C76,C16,C_0603_1608Metric,C_0603_1608Metric,2.2u,2.2u,dipetakan manual
+C78,C17,C_0603_1608Metric,C_0603_1608Metric,2.2u,2.2u,dipetakan manual
+C66,C18,C_0603_1608Metric,C_0603_1608Metric,270p,270p,dipetakan
+C67,C19,C_0603_1608Metric,C_0603_1608Metric,270p,270p,dipetakan
+C82,C2,C_0603_1608Metric,C_0603_1608Metric,100n,100n,dipetakan
+C65,C20,C_0603_1608Metric,C_0603_1608Metric,270p,270p,dipetakan
+C109,C22,C_0603_1608Metric,C_0603_1608Metric,2.2u,100n,dipetakan
+C106,C23,C_0603_1608Metric,C_0603_1608Metric,2.2u,100n,dipetakan
+C80,C24,C_0603_1608Metric,C_0603_1608Metric,10n,100n,dipetakan
+C79,C25,C_0603_1608Metric,C_0603_1608Metric,10n,100n,dipetakan
+C77,C26,C_0603_1608Metric,C_0603_1608Metric,10n,100n,dipetakan
+C75,C27,C_0603_1608Metric,C_0603_1608Metric,10n,100n,dipetakan
+C64,C28,C_0603_1608Metric,C_0603_1608Metric,2.2u,100n,dipetakan
+C62,C29,C_0603_1608Metric,C_0603_1608Metric,2.2u,100n,dipetakan
+C13,C3,C_0603_1608Metric,C_0603_1608Metric,270p,270p,dipetakan
+C1,C30,C_0805_2012Metric,C_0805_2012Metric,2.2u 35V,4.7u,dipetakan
+C97,C31,CP_EIA-6032-28_Kemet-C,C_1210_3225Metric,100u,10u,dipetakan | footprint akan diganti
+C100,C32,C_1206_3216Metric,C_1206_3216Metric,4.7u 25V,4.7u,dipetakan
+C89,C33,C_0603_1608Metric,C_0805_2012Metric,2.2u,10u,dipetakan | footprint akan diganti
+C39,C34,C_0603_1608Metric,C_0603_1608Metric,2.2u,1u,dipetakan
+C38,C35,C_0603_1608Metric,C_0603_1608Metric,2.2u,100n,dipetakan
+C96,C36,C_0603_1608Metric,C_0603_1608Metric,100n,100n,dipetakan
+C101,C37,C_0603_1608Metric,C_0603_1608Metric,100n,100n,dipetakan
+C92,C38,C_1210_3225Metric,C_1210_3225Metric,0.47u 200V,470n,dipetakan
+C93,C39,C_1210_3225Metric,C_1210_3225Metric,0.47u 200V,470n,dipetakan
+C7,C4,C_0603_1608Metric,C_0603_1608Metric,270p,270p,dipetakan
+C94,C40,C_1210_3225Metric,C_1210_3225Metric,0.47u 200V,470n,dipetakan
+C98,C41,C_1210_3225Metric,C_1210_3225Metric,0.47u 200V,470n,dipetakan
+C102,C42,C_0603_1608Metric,C_0603_1608Metric,2.2u,2.2u,dipetakan
+C104,C43,C_0603_1608Metric,C_0603_1608Metric,270p,270p,dipetakan
+C105,C44,C_0603_1608Metric,C_0603_1608Metric,130p,130p,BUKTI LEMAH - cek manual
+C115,C45,CP_EIA-7343-31_Kemet-D,CP_EIA-7343-31_Kemet-D,TR3D157K016C0075,150u,dipetakan
+C116,C46,CP_EIA-7343-31_Kemet-D,CP_EIA-7343-31_Kemet-D,TR3D157K016C0075,150u,dipetakan
+C117,C47,CP_EIA-7343-31_Kemet-D,CP_EIA-7343-31_Kemet-D,TR3D157K016C0075,150u,dipetakan
+C22,C48,C_1206_3216Metric,C_1206_3216Metric,4.7u 25V,4.7u,dipetakan
+C23,C49,C_1206_3216Metric,C_1206_3216Metric,4.7u 25V,4.7u,dipetakan
+C4,C5,C_0603_1608Metric,C_0603_1608Metric,270p,270p,dipetakan
+C24,C50,C_1206_3216Metric,C_1206_3216Metric,4.7u 25V,4.7u,dipetakan
+C110,C51,C_1206_3216Metric,C_1206_3216Metric,4.7u 25V,4.7u,dipetakan
+C107,C52,C_0603_1608Metric,C_0603_1608Metric,47n,47n,dipetakan
+C108,C53,C_0603_1608Metric,C_0603_1608Metric,10p,10p,dipetakan
+C99,C54,C_0603_1608Metric,C_0805_2012Metric,2.2u,2.2u,dipetakan | footprint akan diganti
+C95,C55,C_0603_1608Metric,C_0805_2012Metric,2.2u,2.2u,dipetakan | footprint akan diganti
+C84,C56,C_0603_1608Metric,C_0603_1608Metric,100n,100n,dipetakan
+C86,C57,C_0603_1608Metric,C_0603_1608Metric,100n,100n,dipetakan
+C87,C58,C_0603_1608Metric,C_0603_1608Metric,100n,100n,dipetakan
+C88,C59,C_0603_1608Metric,C_0603_1608Metric,100n,100n,dipetakan
+C19,C6,C_1206_3216Metric,C_1206_3216Metric,4.7u 25V,4.7u,dipetakan
+C91,C60,C_0603_1608Metric,C_0603_1608Metric,10n,10n,dipetakan manual
+C71,C61,C_0603_1608Metric,C_0603_1608Metric,100n,100n,dipetakan
+C37,C62,C_0603_1608Metric,C_0603_1608Metric,2.2u,1u,dipetakan
+C85,C63,C_0603_1608Metric,C_0603_1608Metric,10n,4.7n,dipetakan manual
+C5,C64,C_0603_1608Metric,C_0603_1608Metric,270p,270p,dipetakan
+C20,C65,C_1206_3216Metric,C_1206_3216Metric,4.7u 25V,4.7u,dipetakan
+C8,C66,C_0603_1608Metric,C_0603_1608Metric,270p,270p,dipetakan
+C26,C67,C_0603_1608Metric,C_0603_1608Metric,10n,10n,dipetakan
+C14,C68,C_0603_1608Metric,C_0603_1608Metric,270p,270p,dipetakan
+C32,C69,C_0603_1608Metric,C_0603_1608Metric,100n,100n,dipetakan
+C25,C7,C_0603_1608Metric,C_0603_1608Metric,10n,10n,dipetakan
+C35,C70,C_0603_1608Metric,C_0603_1608Metric,2.2u,2.2u,dipetakan
+C2,C71,C_0805_2012Metric,C_0805_2012Metric,2.2u 35V,2.2u,dipetakan
+C16,C72,C_0603_1608Metric,C_0603_1608Metric,100n,100n,dipetakan
+C17,C73,C_0603_1608Metric,C_0603_1608Metric,100n,100n,dipetakan
+C6,C74,C_0603_1608Metric,C_0603_1608Metric,270p,270p,dipetakan
+C21,C75,C_1206_3216Metric,C_1206_3216Metric,4.7u 25V,4.7u,dipetakan
+C9,C76,C_0603_1608Metric,C_0603_1608Metric,270p,270p,dipetakan
+C27,C77,C_0603_1608Metric,C_0603_1608Metric,10n,10n,dipetakan
+C15,C78,C_0603_1608Metric,C_0603_1608Metric,270p,270p,dipetakan
+C18,C79,C_0603_1608Metric,C_0603_1608Metric,100n,100n,dipetakan
+C31,C8,C_0603_1608Metric,C_0603_1608Metric,100n,100n,dipetakan
+C33,C80,C_0603_1608Metric,C_0603_1608Metric,100n,100n,dipetakan
+C36,C81,C_0603_1608Metric,C_0603_1608Metric,2.2u,2.2u,dipetakan
+C3,C82,C_0805_2012Metric,C_0805_2012Metric,2.2u 35V,2.2u,dipetakan
+C70,C83,C_0603_1608Metric,C_0603_1608Metric,100n,100n,dipetakan
+C69,C84,C_0603_1608Metric,C_0603_1608Metric,100n,100n,dipetakan
+C111,C85,C_1206_3216Metric,C_1206_3216Metric,4.7u 25V,4.7u,dipetakan
+C28,C86,C_0603_1608Metric,C_0603_1608Metric,10n,100n,dipetakan
+C68,C87,C_0603_1608Metric,C_0603_1608Metric,100n,100n,dipetakan
+C10,C88,C_0603_1608Metric,C_0603_1608Metric,100n,100n,dipetakan
+C112,C89,C_1206_3216Metric,C_1206_3216Metric,4.7u 25V,4.7u,dipetakan
+C34,C9,C_0603_1608Metric,C_0603_1608Metric,2.2u,2.2u,dipetakan
+C29,C90,C_0603_1608Metric,C_0603_1608Metric,10n,100n,dipetakan
+C12,C91,C_0603_1608Metric,C_0603_1608Metric,100n,100n,dipetakan
+C11,C92,C_0603_1608Metric,C_0603_1608Metric,100n,100n,dipetakan
+C114,C93,C_1206_3216Metric,C_1206_3216Metric,4.7u 25V,4.7u,dipetakan
+C30,C94,C_0603_1608Metric,C_0603_1608Metric,10n,100n,dipetakan
+C57,C95,C_Radial_D18.0mm_H25mm_P7.50mm,C_Radial_D18.0mm_H25mm_P7.50mm,B41858D9337M000,330u 100V,dipetakan
+C58,C96,C_Radial_D18.0mm_H25mm_P7.50mm,C_Radial_D18.0mm_H25mm_P7.50mm,B41858D9337M000,330u 100V,dipetakan
+C59,C97,C_Radial_D18.0mm_H25mm_P7.50mm,C_Radial_D18.0mm_H25mm_P7.50mm,B41858D9337M000,330u 100V,dipetakan
+C60,C98,C_Radial_D18.0mm_H25mm_P7.50mm,C_Radial_D18.0mm_H25mm_P7.50mm,B41858D9337M000,330u 100V,dipetakan
+C61,C99,C_Radial_D18.0mm_H25mm_P7.50mm,C_Radial_D18.0mm_H25mm_P7.50mm,B41858D9337M000,330u 100V,dipetakan
+D1,D1,D_SMA,D_SMA,SS115+,SS1150,BUKTI LEMAH - cek manual
+D4,D2,LED_0603_1608Metric,LED_0603_1608Metric,RED,RED,BUKTI LEMAH - cek manual
+D5,D3,LED_0603_1608Metric,LED_0603_1608Metric,GREEN,GREEN,BUKTI LEMAH - cek manual
+D6,D4,LED_0603_1608Metric,LED_0603_1608Metric,BLUE,BLUE,BUKTI LEMAH - cek manual
+D8,D5,LED_0603_1608Metric,LED_0603_1608Metric,LED,GREEN,dipetakan
+D9,D6,D_SMA,D_SMA,12.7V,SMAJ12A,dipetakan
+D7,D7,D_SOD-123,D_SOD-123,MMSZ5231BT1G,MMSZ5231B,dipetakan
+D2,D8,D_SMA,D_SMA,SS115+,SS1150,BUKTI LEMAH - cek manual
+D3,D9,D_SMA,D_SMA,SS115+,SS1150,BUKTI LEMAH - cek manual
+FB1,FB1,L_0603_1608Metric,L_0603_1608Metric,BLM18AG102SN1D,BLM18AG102SN1D,dipetakan
+FB7,FB2,L_0603_1608Metric,L_0603_1608Metric,BLM18AG102SN1D,BLM18AG102SN1D,BUKTI LEMAH - cek manual
+FB8,FB3,L_0603_1608Metric,L_0603_1608Metric,BLM18AG102SN1D,BLM18AG102SN1D,dipetakan
+FB2,FB4,L_0603_1608Metric,L_0603_1608Metric,BLM18AG102SN1D,BLM18AG102SN1D,dipetakan
+FB3,FB5,L_0603_1608Metric,L_0603_1608Metric,BLM18AG102SN1D,BLM18AG102SN1D,dipetakan
+FID1,FID1,Fiducial_0.5mm_Mask1.5mm,,Fiducial,,"hanya di PCB (lubang/fiducial), dipertahankan"
+FID2,FID2,Fiducial_0.5mm_Mask1.5mm,,Fiducial,,"hanya di PCB (lubang/fiducial), dipertahankan"
+FID3,FID3,Fiducial_0.5mm_Mask1.5mm,,Fiducial,,"hanya di PCB (lubang/fiducial), dipertahankan"
+FID4,FID4,Fiducial_0.5mm_Mask1.5mm,,Fiducial,,"hanya di PCB (lubang/fiducial), dipertahankan"
+FID5,FID5,Fiducial_0.5mm_Mask1.5mm,,Fiducial,,"hanya di PCB (lubang/fiducial), dipertahankan"
+FID6,FID6,Fiducial_0.5mm_Mask1.5mm,,Fiducial,,"hanya di PCB (lubang/fiducial), dipertahankan"
+C103,G2_C103,C_0603_1608Metric,,2.2u,,"tidak ada padanan di Revised, beri prefix G2_"
+C72,G2_C72,C_0603_1608Metric,,15p,,"tidak ada padanan di Revised, beri prefix G2_"
+C73,G2_C73,C_0603_1608Metric,,15p,,"tidak ada padanan di Revised, beri prefix G2_"
+C90,G2_C90,C_0603_1608Metric,,100n,,"tidak ada padanan di Revised, beri prefix G2_"
+R1,G2_R1,R_0603_1608Metric,,60R4,,"tidak ada padanan di Revised, beri prefix G2_"
+R2,G2_R2,R_0603_1608Metric,,60R4,,"tidak ada padanan di Revised, beri prefix G2_"
+R22,G2_R22,R_0603_1608Metric,,2k2,,"tidak ada padanan di Revised, beri prefix G2_"
+R23,G2_R23,R_0603_1608Metric,,2k2,,"tidak ada padanan di Revised, beri prefix G2_"
+R24,G2_R24,R_0603_1608Metric,,2k2,,"tidak ada padanan di Revised, beri prefix G2_"
+R4,G2_R4,R_0603_1608Metric,,60R4,,"tidak ada padanan di Revised, beri prefix G2_"
+R5,G2_R5,R_0603_1608Metric,,60R4,,"tidak ada padanan di Revised, beri prefix G2_"
+R7,G2_R7,R_0603_1608Metric,,60R4,,"tidak ada padanan di Revised, beri prefix G2_"
+R8,G2_R8,R_0603_1608Metric,,60R4,,"tidak ada padanan di Revised, beri prefix G2_"
+H1,H1,MountingHole_3.2mm_M3_Pad_Via,,M3,,"hanya di PCB (lubang/fiducial), dipertahankan"
+H2,H2,MountingHole_3.2mm_M3_Pad_Via,,M3,,"hanya di PCB (lubang/fiducial), dipertahankan"
+H3,H3,MountingHole_3.2mm_M3_Pad_Via,,M3,,"hanya di PCB (lubang/fiducial), dipertahankan"
+H4,H4,MountingHole_3.2mm_M3_Pad_Via,,M3,,"hanya di PCB (lubang/fiducial), dipertahankan"
+H5,H5,MountingHole_3.2mm_M3_Pad_Via,,M3,,"hanya di PCB (lubang/fiducial), dipertahankan"
+H6,H6,MountingHole_3.2mm_M3_Pad_Via,,M3,,"hanya di PCB (lubang/fiducial), dipertahankan"
+H7,H7,MountingHole_3.2mm_M3_Pad_Via,,M3,,"hanya di PCB (lubang/fiducial), dipertahankan"
+H8,H8,MountingHole_3.2mm_M3_Pad_Via,,M3,,"hanya di PCB (lubang/fiducial), dipertahankan"
+H9,H9,MountingHole_3.2mm_M3_Pad_Via,,M3,,"hanya di PCB (lubang/fiducial), dipertahankan"
+J10,J1,USB_Micro-B_Wuerth_614105150721_Vertical_CircularHoles,USB_A_CNCTech_1001-011-01101_Horizontal,614105150721,USB_A,dipetakan manual | footprint akan diganti
+J2,J10,8awg_wirepad,8awg_wirepad,PHASE WIRE,PHASE_V,dipetakan
+J4,J11,busbar1,8awg_wirepad,BUSBAR,+72V,dipetakan | footprint akan diganti
+J5,J12,busbar1,8awg_wirepad,BUSBAR,GND,dipetakan | footprint akan diganti
+J6,J13,8awg_wirepad,8awg_wirepad,IN+,+72V,dipetakan
+J7,J14,8awg_wirepad,8awg_wirepad,IN-,GND,dipetakan
+J12,J16,PinHeader_1x06_P2.54mm_Vertical,PinHeader_1x06_P2.54mm_Vertical,MOTOR SENSOR,MOTOR_SENSOR,dipetakan manual
+J8,J17,PinHeader_1x05_P2.54mm_Vertical,PinHeader_1x05_P2.54mm_Vertical,SWD,SWD,dipetakan
+J16,J18,PinHeader_1x04_P2.54mm_Vertical,Hirose_DF63M-4P-3.96DSA_1x04_P3.96mm_Vertical,CAN,CAN,BUKTI LEMAH - cek manual | footprint akan diganti
+J17,J2,AMASS_XT30U-M_1x02_P5.0mm_Vertical,AMASS_XT30U-M_1x02_P5.0mm_Vertical,12V OUT,12V OUT,dipetakan
+J9,J3,PinHeader_1x03_P2.54mm_Vertical,PinHeader_1x03_P2.54mm_Vertical,RC PWM,RC_PWM,BUKTI LEMAH - cek manual
+J11,J4,PinHeader_1x03_P2.54mm_Vertical,PinHeader_1x03_P2.54mm_Vertical,THROTTLE,THROTTLE,BUKTI LEMAH - cek manual
+J13,J5,PinHeader_1x03_P2.54mm_Vertical,PinHeader_1x03_P2.54mm_Vertical,THROTTLE 2 (BRAKE),THROTTLE2_BRAKE,BUKTI LEMAH - cek manual
+J14,J6,PinHeader_1x05_P2.54mm_Vertical,PinHeader_1x05_P2.54mm_Vertical,SERIAL,UART,dipetakan
+J3,J7,8awg_wirepad,8awg_wirepad,PHASE WIRE,PHASE_W,dipetakan
+J15,J8,PinHeader_1x02_P2.54mm_Vertical,PinHeader_1x02_P2.54mm_Vertical,IGNITION,IGNITION,BUKTI LEMAH - cek manual
+J1,J9,8awg_wirepad,8awg_wirepad,PHASE WIRE,PHASE_U,dipetakan
+L1,L1,WE-HCF-2013,WE-HCF-2013,7443633300,33u,dipetakan manual
+Q1,Q1,TO-220-3_hor_tabup,TO-220-3_hor_tabup,IRF135B203,AOT2500L,BUKTI LEMAH - cek manual
+Q26,Q10,TDSON-8-MOS,TDSON-8-MOS,BSC110N15NS5,BSC110N15NS5,dipetakan manual
+Q3,Q11,TO-220-3_hor_tabup,TO-220-3_hor_tabup,IRF135B203,AOT2500L,BUKTI LEMAH - cek manual
+Q10,Q12,TO-220-3_hor_tabup,TO-220-3_hor_tabup,IRF135B203,AOT2500L,BUKTI LEMAH - cek manual
+Q9,Q13,TO-220-3_hor_tabup,TO-220-3_hor_tabup,IRF135B203,AOT2500L,BUKTI LEMAH - cek manual
+Q16,Q14,TO-220-3_hor_tabup,TO-220-3_hor_tabup,IRF135B203,AOT2500L,BUKTI LEMAH - cek manual
+Q15,Q15,TO-220-3_hor_tabup,TO-220-3_hor_tabup,IRF135B203,AOT2500L,BUKTI LEMAH - cek manual
+Q22,Q16,TO-220-3_hor_tabup,TO-220-3_hor_tabup,IRF135B203,AOT2500L,BUKTI LEMAH - cek manual
+Q21,Q17,TO-220-3_hor_tabup,TO-220-3_hor_tabup,IRF135B203,AOT2500L,BUKTI LEMAH - cek manual
+Q4,Q18,TO-220-3_hor_tabup,TO-220-3_hor_tabup,IRF135B203,AOT2500L,BUKTI LEMAH - cek manual
+Q5,Q19,TO-220-3_hor_tabup,TO-220-3_hor_tabup,IRF135B203,AOT2500L,BUKTI LEMAH - cek manual
+Q7,Q2,TO-220-3_hor_tabup,TO-220-3_hor_tabup,IRF135B203,AOT2500L,BUKTI LEMAH - cek manual
+Q12,Q20,TO-220-3_hor_tabup,TO-220-3_hor_tabup,IRF135B203,AOT2500L,BUKTI LEMAH - cek manual
+Q11,Q21,TO-220-3_hor_tabup,TO-220-3_hor_tabup,IRF135B203,AOT2500L,BUKTI LEMAH - cek manual
+Q18,Q22,TO-220-3_hor_tabup,TO-220-3_hor_tabup,IRF135B203,AOT2500L,BUKTI LEMAH - cek manual
+Q17,Q23,TO-220-3_hor_tabup,TO-220-3_hor_tabup,IRF135B203,AOT2500L,BUKTI LEMAH - cek manual
+Q24,Q24,TO-220-3_hor_tabup,TO-220-3_hor_tabup,IRF135B203,AOT2500L,BUKTI LEMAH - cek manual
+Q23,Q25,TO-220-3_hor_tabup,TO-220-3_hor_tabup,IRF135B203,AOT2500L,BUKTI LEMAH - cek manual
+Q6,Q26,TO-220-3_hor_tabup,TO-220-3_hor_tabup,IRF135B203,AOT2500L,BUKTI LEMAH - cek manual
+Q13,Q3,TO-220-3_hor_tabup,TO-220-3_hor_tabup,IRF135B203,AOT2500L,BUKTI LEMAH - cek manual
+Q19,Q4,TO-220-3_hor_tabup,TO-220-3_hor_tabup,IRF135B203,AOT2500L,BUKTI LEMAH - cek manual
+Q8,Q5,TO-220-3_hor_tabup,TO-220-3_hor_tabup,IRF135B203,AOT2500L,BUKTI LEMAH - cek manual
+Q14,Q6,TO-220-3_hor_tabup,TO-220-3_hor_tabup,IRF135B203,AOT2500L,BUKTI LEMAH - cek manual
+Q20,Q7,TO-220-3_hor_tabup,TO-220-3_hor_tabup,IRF135B203,AOT2500L,BUKTI LEMAH - cek manual
+Q2,Q8,TO-220-3_hor_tabup,TO-220-3_hor_tabup,IRF135B203,AOT2500L,BUKTI LEMAH - cek manual
+Q25,Q9,TDSON-8-MOS,TDSON-8-MOS,FDMS86252L,FDMS86252L,dipetakan manual
+R25,R10,R_0805_2012Metric,R_0805_2012Metric,10R,10R,dipetakan
+R34,R11,R_0805_2012Metric,R_0805_2012Metric,10R,10R,dipetakan
+R40,R12,R_0805_2012Metric,R_0805_2012Metric,10R,10R,dipetakan
+R10,R122,R_1206_3216Metric,R_1206_3216Metric,2.2R,2R2,dipetakan
+R11,R123,R_1206_3216Metric,R_1206_3216Metric,2.2R,2R2,dipetakan
+R12,R124,R_1206_3216Metric,R_1206_3216Metric,2.2R,2R2,dipetakan
+R46,R13,R_0805_2012Metric,R_0805_2012Metric,10R,10R,dipetakan
+R3,R131,R_0603_1608Metric,R_0603_1608Metric,60R4,60R4,dipetakan
+R6,R132,R_0603_1608Metric,R_0603_1608Metric,60R4,60R4,dipetakan
+R9,R133,R_0603_1608Metric,R_0603_1608Metric,60R4,60R4,dipetakan
+R35,R14,R_0805_2012Metric,R_0805_2012Metric,10R,10R,dipetakan
+R41,R15,R_0805_2012Metric,R_0805_2012Metric,10R,10R,dipetakan
+R47,R16,R_0805_2012Metric,R_0805_2012Metric,10R,10R,dipetakan
+R28,R17,R_0805_2012Metric,R_0805_2012Metric,10R,10R,BUKTI LEMAH - cek manual
+R31,R18,LRMAP5930x,R_3920_Shunt,200u,0.2mR,dipetakan manual | footprint akan diganti
+R52,R19,R_0805_2012Metric,R_0805_2012Metric,150k,150k,dipetakan
+R53,R20,R_0603_1608Metric,R_0603_1608Metric,3k24,3k24,dipetakan
+R60,R21,R_0603_1608Metric,R_0603_1608Metric,10k,10k,dipetakan
+R63,R22,R_0805_2012Metric,R_0805_2012Metric,150k,150k,dipetakan
+R64,R23,R_0603_1608Metric,R_0603_1608Metric,3k24,3k24,dipetakan
+R69,R24,R_0603_1608Metric,R_0603_1608Metric,2k2,10k,dipetakan
+R70,R25,R_0603_1608Metric,R_0603_1608Metric,2k2,1k,BUKTI LEMAH - cek manual
+R71,R26,R_0603_1608Metric,R_0603_1608Metric,2k2,1k,BUKTI LEMAH - cek manual
+R72,R27,R_0603_1608Metric,R_0603_1608Metric,2k2,1k,dipetakan
+R66,R28,R_0603_1608Metric,R_0603_1608Metric,2k2,2k2,dipetakan
+R67,R29,R_0603_1608Metric,R_0603_1608Metric,2k2,2k2,dipetakan
+R68,R30,R_0603_1608Metric,R_0603_1608Metric,2k2,2k2,dipetakan
+R91,R31,R_0603_1608Metric,R_0603_1608Metric,80k6,80k6,dipetakan
+R94,R32,R_0603_1608Metric,R_0603_1608Metric,30k1,30k1,dipetakan
+R87,R33,R_0603_1608Metric,R_0603_1608Metric,330R,330R,BUKTI LEMAH - cek manual
+R90,R34,R_0603_1608Metric,R_0603_1608Metric,80k6,80k6,dipetakan
+R93,R35,R_0805_2012Metric,R_0805_2012Metric,10R,10R,dipetakan
+R92,R36,R_0603_1608Metric,R_0603_1608Metric,10k,10k,dipetakan
+R88,R37,R_0603_1608Metric,R_0805_2012Metric,1M,1M,dipetakan | footprint akan diganti
+R89,R38,R_0603_1608Metric,R_0603_1608Metric,9k1,9k1,dipetakan
+R95,R39,R_0603_1608Metric,R_0603_1608Metric,71.5k,71k5,dipetakan
+R97,R40,R_0603_1608Metric,R_0603_1608Metric,255k,255k,dipetakan
+R96,R41,R_0603_1608Metric,R_0603_1608Metric,80k6,80k6,dipetakan
+R98,R42,R_0603_1608Metric,R_0603_1608Metric,60k4,60k4,dipetakan
+R99,R43,R_0603_1608Metric,R_0603_1608Metric,4k32,4k32,dipetakan
+R73,R44,R_0603_1608Metric,R_0603_1608Metric,2k2,2k2,dipetakan
+R75,R45,R_0603_1608Metric,R_0603_1608Metric,2k2,2k2,dipetakan
+R80,R46,R_0603_1608Metric,R_0603_1608Metric,2k2,2k2,dipetakan
+R76,R47,R_0603_1608Metric,R_0603_1608Metric,2k2,4k7,dipetakan
+R79,R48,R_0603_1608Metric,R_0603_1608Metric,2k2,4k7,dipetakan
+R81,R49,R_0603_1608Metric,R_0603_1608Metric,2k2,4k7,dipetakan
+R82,R50,R_0603_1608Metric,R_0603_1608Metric,2k2,0R,dipetakan manual
+R84,R51,R_0603_1608Metric,R_0805_2012Metric,30k1,30k1,dipetakan | footprint akan diganti
+R85,R52,R_0603_1608Metric,R_0805_2012Metric,30k1,30k1,BUKTI LEMAH - cek manual | footprint akan diganti
+R83,R53,R_0603_1608Metric,R_0603_1608Metric,60R4,60R4,BUKTI LEMAH - cek manual
+R86,R54,R_0603_1608Metric,R_0603_1608Metric,60R4,60R4,dipetakan
+R74,R55,R_0603_1608Metric,R_0603_1608Metric,330R,1M,dipetakan manual
+R77,R56,R_0603_1608Metric,R_0603_1608Metric,24R,24R,BUKTI LEMAH - cek manual
+R78,R57,R_0603_1608Metric,R_0603_1608Metric,24R,24R,dipetakan
+R14,R58,R_0603_1608Metric,R_0603_1608Metric,2k2,2k2,dipetakan
+R17,R59,R_0603_1608Metric,R_0603_1608Metric,2k2,2k2,dipetakan
+R26,R61,R_0805_2012Metric,R_0805_2012Metric,10R,10R,dipetakan
+R37,R62,R_0805_2012Metric,R_0805_2012Metric,10R,10R,dipetakan
+R32,R63,LRMAP5930x,R_3920_Shunt,200u,0.2mR,dipetakan manual | footprint akan diganti
+R36,R64,R_0805_2012Metric,R_0805_2012Metric,10R,10R,dipetakan
+R43,R65,R_0805_2012Metric,R_0805_2012Metric,10R,10R,dipetakan
+R42,R66,R_0805_2012Metric,R_0805_2012Metric,10R,10R,dipetakan
+R49,R67,R_0805_2012Metric,R_0805_2012Metric,10R,10R,dipetakan
+R48,R68,R_0805_2012Metric,R_0805_2012Metric,10R,10R,dipetakan
+R29,R69,R_0805_2012Metric,R_0805_2012Metric,10R,10R,BUKTI LEMAH - cek manual
+R54,R70,R_0805_2012Metric,R_0805_2012Metric,150k,150k,dipetakan
+R55,R71,R_0603_1608Metric,R_0603_1608Metric,3k24,3k24,dipetakan
+R19,R72,R_0603_1608Metric,R_0603_1608Metric,10k,10k,dipetakan
+R20,R73,R_0603_1608Metric,R_0603_1608Metric,10k,10k,dipetakan
+R15,R74,R_0603_1608Metric,R_0603_1608Metric,2k2,2k2,dipetakan
+R21,R75,R_0603_1608Metric,R_0603_1608Metric,10k,10k,dipetakan
+R18,R76,R_0603_1608Metric,R_0603_1608Metric,2k2,2k2,dipetakan
+R27,R78,R_0805_2012Metric,R_0805_2012Metric,10R,10R,dipetakan
+R39,R79,R_0805_2012Metric,R_0805_2012Metric,10R,10R,dipetakan
+R16,R8,R_0603_1608Metric,R_0603_1608Metric,2k2,2k2,dipetakan
+R33,R80,LRMAP5930x,R_3920_Shunt,200u,0.2mR,dipetakan manual | footprint akan diganti
+R38,R81,R_0805_2012Metric,R_0805_2012Metric,10R,10R,dipetakan
+R45,R82,R_0805_2012Metric,R_0805_2012Metric,10R,10R,dipetakan
+R44,R83,R_0805_2012Metric,R_0805_2012Metric,10R,10R,dipetakan
+R51,R84,R_0805_2012Metric,R_0805_2012Metric,10R,10R,dipetakan
+R50,R85,R_0805_2012Metric,R_0805_2012Metric,10R,10R,dipetakan
+R30,R86,R_0805_2012Metric,R_0805_2012Metric,10R,10R,BUKTI LEMAH - cek manual
+R56,R87,R_0805_2012Metric,R_0805_2012Metric,150k,150k,dipetakan
+R57,R88,R_0603_1608Metric,R_0603_1608Metric,3k24,3k24,dipetakan
+R58,R89,R_1206_3216Metric,R_1206_3216Metric,1R,1R,BUKTI LEMAH - cek manual
+R13,R9,R_0603_1608Metric,R_0603_1608Metric,2k2,2k2,dipetakan
+R59,R90,R_1206_3216Metric,R_1206_3216Metric,1R,1R,BUKTI LEMAH - cek manual
+R61,R91,R_1206_3216Metric,R_1206_3216Metric,1R,1R,BUKTI LEMAH - cek manual
+R62,R92,R_1206_3216Metric,R_1206_3216Metric,1R,1R,BUKTI LEMAH - cek manual
+TH1,TH1,R_0603_1608Metric,R_0603_1608Metric,10k,10k NTC,dipetakan
+U8,U1,LQFP-64_10x10mm_P0.5mm,LQFP-64_10x10mm_P0.5mm,STM32F405RGTx,STM32F405RGT6,dipetakan manual
+U12,U10,SOT-23-5,SOT-23-5,LP5907MFX-3.3,LP5907MFX-3.3,dipetakan manual
+U9,U12,SOT-666,SOT-23-6,USBLC6-2SC6,USBLC6-2SC6,BUKTI LEMAH - cek manual | footprint akan diganti
+U5,U13,SOIC-8_3.9x4.9mm_P1.27mm,SOIC-8_3.9x4.9mm_P1.27mm,INA240A1D,INA240A1D,BUKTI LEMAH - cek manual
+U3,U14,SOIC-16W_7.5x10.3mm_P1.27mm,SOIC-16W_7.5x10.3mm_P1.27mm,UCC21520DW,UCC21520DW,BUKTI LEMAH - cek manual
+U6,U15,SOIC-8_3.9x4.9mm_P1.27mm,SOIC-8_3.9x4.9mm_P1.27mm,INA240A1D,INA240A1D,BUKTI LEMAH - cek manual
+IC1,U2,QFN-24-1EP_4x5mm_P0.5mm_EP2.65x3.65mm,QFN-24-1EP_4x5mm_P0.5mm_EP2.65x3.65mm,LTC7801,LTC7801EUFD#PBF,BUKTI LEMAH - cek manual
+U1,U3,SOIC-16W_7.5x10.3mm_P1.27mm,SOIC-16W_7.5x10.3mm_P1.27mm,UCC21520DW,UCC21520DW,BUKTI LEMAH - cek manual
+U10,U4,SOIC-8_3.9x4.9mm_P1.27mm,SOIC-8_3.9x4.9mm_P1.27mm,TJA1051T-3,TCAN332G,dipetakan manual
+U2,U5,SOIC-16W_7.5x10.3mm_P1.27mm,SOIC-16W_7.5x10.3mm_P1.27mm,UCC21520DW,UCC21520DW,BUKTI LEMAH - cek manual
+U4,U6,SOIC-8_3.9x4.9mm_P1.27mm,SOIC-8_3.9x4.9mm_P1.27mm,INA240A1D,INA240A1D,BUKTI LEMAH - cek manual
+U11,U9,Converter_DCDC_RECOM_R-78E-0.5_THT,Converter_DCDC_RECOM_R-78E-0.5_THT,R-78E5.0-0.5,R-78E5.0-0.5,BUKTI LEMAH - cek manual
+Y1,Y3,Crystal_SMD_5032-4Pin_5.0x3.2mm,Oscillator_SMD_Abracon_ASE-4Pin_3.2x2.5mm,MCSJK-7I-8.00-18-10-60-B-10,8MHz,dipetakan manual | footprint akan diganti
+,C1,,C_0603_1608Metric,,100n,"BARU di Revised - belum ada posisi, perlu ditempatkan"
+,C10,,C_0805_2012Metric,,2.2u,"BARU di Revised - belum ada posisi, perlu ditempatkan"
+,C116,,C_0603_1608Metric,,1n,"BARU di Revised - belum ada posisi, perlu ditempatkan"
+,C117,,C_0603_1608Metric,,1n,"BARU di Revised - belum ada posisi, perlu ditempatkan"
+,C118,,C_0603_1608Metric,,1n,"BARU di Revised - belum ada posisi, perlu ditempatkan"
+,C14,,C_0603_1608Metric,,100n,"BARU di Revised - belum ada posisi, perlu ditempatkan"
+,C21,,C_0603_1608Metric,,100n,"BARU di Revised - belum ada posisi, perlu ditempatkan"
+,NT1,,NetTie-2_SMD_Pad0.5mm,,NetTie_2,"BARU di Revised - belum ada posisi, perlu ditempatkan"
+,NT2,,NetTie-2_SMD_Pad0.5mm,,NetTie_2,"BARU di Revised - belum ada posisi, perlu ditempatkan"
+,NT3,,NetTie-2_SMD_Pad0.5mm,,NetTie_2,"BARU di Revised - belum ada posisi, perlu ditempatkan"
+,R1,,R_0603_1608Metric,,33R,"BARU di Revised - belum ada posisi, perlu ditempatkan"
+,R100,,R_0603_1608Metric,,10k,"BARU di Revised - belum ada posisi, perlu ditempatkan"
+,R101,,R_0603_1608Metric,,10k,"BARU di Revised - belum ada posisi, perlu ditempatkan"
+,R102,,R_0603_1608Metric,,10k,"BARU di Revised - belum ada posisi, perlu ditempatkan"
+,R103,,R_0603_1608Metric,,10k,"BARU di Revised - belum ada posisi, perlu ditempatkan"
+,R104,,R_0603_1608Metric,,10k,"BARU di Revised - belum ada posisi, perlu ditempatkan"
+,R105,,R_0603_1608Metric,,10k,"BARU di Revised - belum ada posisi, perlu ditempatkan"
+,R106,,R_0603_1608Metric,,10k,"BARU di Revised - belum ada posisi, perlu ditempatkan"
+,R107,,R_0603_1608Metric,,10k,"BARU di Revised - belum ada posisi, perlu ditempatkan"
+,R108,,R_0603_1608Metric,,10k,"BARU di Revised - belum ada posisi, perlu ditempatkan"
+,R109,,R_0603_1608Metric,,10k,"BARU di Revised - belum ada posisi, perlu ditempatkan"
+,R110,,R_0603_1608Metric,,10k,"BARU di Revised - belum ada posisi, perlu ditempatkan"
+,R111,,R_0603_1608Metric,,10k,"BARU di Revised - belum ada posisi, perlu ditempatkan"
+,R112,,R_0603_1608Metric,,10k,"BARU di Revised - belum ada posisi, perlu ditempatkan"
+,R113,,R_0603_1608Metric,,10k,"BARU di Revised - belum ada posisi, perlu ditempatkan"
+,R114,,R_0603_1608Metric,,10k,"BARU di Revised - belum ada posisi, perlu ditempatkan"
+,R115,,R_0603_1608Metric,,10k,"BARU di Revised - belum ada posisi, perlu ditempatkan"
+,R116,,R_0603_1608Metric,,10k,"BARU di Revised - belum ada posisi, perlu ditempatkan"
+,R117,,R_0603_1608Metric,,10k,"BARU di Revised - belum ada posisi, perlu ditempatkan"
+,R118,,R_0603_1608Metric,,10k,"BARU di Revised - belum ada posisi, perlu ditempatkan"
+,R119,,R_0603_1608Metric,,1k,"BARU di Revised - belum ada posisi, perlu ditempatkan"
+,R120,,R_0603_1608Metric,,1k,"BARU di Revised - belum ada posisi, perlu ditempatkan"
+,R121,,R_0603_1608Metric,,1k,"BARU di Revised - belum ada posisi, perlu ditempatkan"
+,R125,,R_0603_1608Metric,,60R4,"BARU di Revised - belum ada posisi, perlu ditempatkan"
+,R126,,R_0603_1608Metric,,60R4,"BARU di Revised - belum ada posisi, perlu ditempatkan"
+,R127,,R_0603_1608Metric,,60R4,"BARU di Revised - belum ada posisi, perlu ditempatkan"
+,R128,,R_0603_1608Metric,,60R4,"BARU di Revised - belum ada posisi, perlu ditempatkan"
+,R129,,R_0603_1608Metric,,60R4,"BARU di Revised - belum ada posisi, perlu ditempatkan"
+,R130,,R_0603_1608Metric,,60R4,"BARU di Revised - belum ada posisi, perlu ditempatkan"
+,R2,,R_0603_1608Metric,,10k,"BARU di Revised - belum ada posisi, perlu ditempatkan"
+,R3,,R_0603_1608Metric,,33R,"BARU di Revised - belum ada posisi, perlu ditempatkan"
+,R4,,R_0603_1608Metric,,10k,"BARU di Revised - belum ada posisi, perlu ditempatkan"
+,R5,,R_0603_1608Metric,,10k,"BARU di Revised - belum ada posisi, perlu ditempatkan"
+,R6,,R_0603_1608Metric,,10k,"BARU di Revised - belum ada posisi, perlu ditempatkan"
+,R60,,R_0603_1608Metric,,10k,"BARU di Revised - belum ada posisi, perlu ditempatkan"
+,R7,,R_0603_1608Metric,,10k,"BARU di Revised - belum ada posisi, perlu ditempatkan"
+,R77,,R_0603_1608Metric,,10k,"BARU di Revised - belum ada posisi, perlu ditempatkan"
+,R93,,R_0603_1608Metric,,10k,"BARU di Revised - belum ada posisi, perlu ditempatkan"
+,R94,,R_0603_1608Metric,,10k,"BARU di Revised - belum ada posisi, perlu ditempatkan"
+,R95,,R_0603_1608Metric,,10k,"BARU di Revised - belum ada posisi, perlu ditempatkan"
+,R96,,R_0603_1608Metric,,10k,"BARU di Revised - belum ada posisi, perlu ditempatkan"
+,R97,,R_0603_1608Metric,,10k,"BARU di Revised - belum ada posisi, perlu ditempatkan"
+,R98,,R_0603_1608Metric,,10k,"BARU di Revised - belum ada posisi, perlu ditempatkan"
+,R99,,R_0603_1608Metric,,10k,"BARU di Revised - belum ada posisi, perlu ditempatkan"
+,Y2,,Oscillator_SMD_Abracon_ASE-4Pin_3.2x2.5mm,,32.768kHz,"BARU di Revised - belum ada posisi, perlu ditempatkan"

@@ -1,0 +1,171 @@
+(footprint "R_3920_Shunt"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(property "Reference" "REF**"
+		(at 0 -4.3 0)
+		(layer "F.SilkS")
+		(uuid "9901a404-e737-4da5-af58-a19e5961ce46")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "R_3920_Shunt"
+		(at 0 4.4 0)
+		(layer "F.Fab")
+		(uuid "948abaf0-4abc-433d-8ef3-2fd315d6b000")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" "https://www.bourns.com/data/global/pdfs/CSS2H-3920.pdf"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "ebd6fed1-6878-4162-8965-5f4e7b1722ed")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" "Bourns CSS2H-3920 2-terminal shunt, pad 2.70x6.20 mm, span 11.00 mm. Kelvin sense from inner pad edge."
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "de5045ad-8771-4996-a586-e5b0930a0965")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(fp_rect
+		(start -5.0 -2.6)
+		(end 5.0 2.6)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "e7a493ee-6785-46d5-9d67-91cb9d940811")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "8e7650c9-63cd-4212-bdda-963d19d43cec")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.1)
+			)
+		)
+	)
+	(fp_line
+		(start -2.5500000000000003 -3.25)
+		(end 2.5500000000000003 -3.25)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "b28d7ebb-1836-4d83-810a-2e39f312c957")
+	)
+	(fp_line
+		(start -2.5500000000000003 3.25)
+		(end 2.5500000000000003 3.25)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "5a3bafaf-286c-4c4f-956b-7ae50bbbf2e0")
+	)
+	(fp_line
+		(start -5.5 -3.45)
+		(end -2.8 -3.45)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "7f79745b-bb8a-4e04-a341-8a981054d97a")
+	)
+	(fp_rect
+		(start -5.75 -3.35)
+		(end 5.75 3.35)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "36353212-72b1-493e-a956-4f4883c4001a")
+	)
+	(fp_line
+		(start -2.8 0.6)
+		(end -2.2 0.6)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "b7aa08f6-7470-489c-b72e-59cdc193436f")
+	)
+	(fp_line
+		(start 2.2 0.6)
+		(end 2.8 0.6)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "5b6263e3-068c-44b2-a7fd-052ff5d83b4b")
+	)
+	(fp_text user "SENSE"
+		(at -1.5 1.4 0)
+		(layer "F.Fab")
+		(uuid "86a9da28-7b97-45c3-b89e-77b1debc03d3")
+		(effects
+			(font
+				(size 0.5 0.5)
+				(thickness 0.1)
+			)
+		)
+	)
+	(fp_text user "SENSE"
+		(at 1.5 1.4 0)
+		(layer "F.Fab")
+		(uuid "04632440-cd1b-43bb-8990-bf867b4442b2")
+		(effects
+			(font
+				(size 0.5 0.5)
+				(thickness 0.1)
+			)
+		)
+	)
+	(pad "1" smd rect
+		(at -4.15 0)
+		(size 2.7 6.2)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "b1a38d44-1e56-4b51-b0bc-f9e05bc801cc")
+	)
+	(pad "2" smd rect
+		(at 4.15 0)
+		(size 2.7 6.2)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "d7e15497-d5a0-469b-903b-4cb8e013d0c2")
+	)
+	(embedded_fonts no)
+)
