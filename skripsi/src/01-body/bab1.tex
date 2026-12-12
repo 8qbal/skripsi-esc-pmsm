@@ -2,141 +2,162 @@
 \chapter{\babSatu}
 \label{bab:1}
 %-----------------------------------------------------------------------------%
-Pada bab ini, akan dijelaskan tentang latar belakang dan permasalahan yang diselesaikan pada penelitian ini.
+Bab ini menjelaskan latar belakang, permasalahan, tujuan, dan manfaat penelitian perancangan dan implementasi pengendali motor \gls{bldc} berdaya 5 kW pada tegangan bus 72 V.
+Bab ini juga memaparkan posisi penelitian terhadap pengendali sejenis, langkah penelitian, dan sistematika penulisan laporan.
 
 
 %-----------------------------------------------------------------------------%
 \section{Latar Belakang}
 \label{sec:latarBelakang}
 %-----------------------------------------------------------------------------%
-\todo{Tentukan latar belakang dari penelitian Anda di sini (\f{background}).}
+Motor \gls{bldc} banyak digunakan pada kendaraan listrik ringan, penggerak industri, dan aktuator karena efisiensinya tinggi, rasio torsi terhadap bobotnya baik, dan tidak memerlukan sikat sehingga perawatannya rendah \cite{book:krishnan2010,article:pillay1989}.
+Berbeda dengan motor arus searah berkomutator, motor \gls{bldc} tidak dapat berputar hanya dengan menghubungkannya ke sumber tegangan.
+Arus pada belitan stator harus dikomutasi secara elektronik sesuai posisi rotor, sehingga motor selalu membutuhkan pengendali yang terdiri atas inverter tiga fasa, rangkaian penggerak gerbang (\f{gate driver}), pengukuran arus dan tegangan, serta mikrokontroler yang menjalankan algoritma kendali \cite{book:krause2013,book:mohan2003}.
 
-Tugas Akhir merupakan salah satu kegiatan yang menjadi "penentu nasib" atas lulusnya seorang mahasiswa dari suatu universitas.
-Umumnya, mahasiswa yang mengerjakan Tugas Akhir diwajibkan untuk menuliskan sebuah laporan dengan tata bahasa ilmiah dan dengan ketentuan \f{format} tertentu.
-Laporan tersebut, memiliki struktur yang kurang lebih mirip, dari manapun fakultas asal seorang mahasiswa.
+Salah satu platform pengendali sumber terbuka yang paling banyak dirujuk adalah VESC \cite{online:vesc}.
+Desain perangkat keras dan perangkat lunak VESC tersedia terbuka \cite{online:vesc_hardware,online:vesc_firmware}, dan telah melahirkan berbagai turunan, antara lain BESC-G2 \cite{online:besc_g2}.
+Namun, VESC 4.12 dirancang untuk daya menengah.
+Analisis awal penulis terhadap rancangan VESC 4.12 menunjukkan bahwa resistor \f{shunt} 1~m$\Omega$ berdaya 7~W membatasi arus kontinu per fasa pada sekitar 50--65 A.
+Pada baterai 6S sampai 12S, batas ini setara dengan daya kontinu sekitar 1,5--2,5 kW.
+Selain itu, tegangan operasi maksimum MOSFET dan \f{gate driver} pada rancangan tersebut hanya sekitar 60 V.
+Kebutuhan penggerak berdaya 5 kW, misalnya untuk kendaraan listrik roda dua atau tiga, tidak dapat dipenuhi tanpa perubahan pada perangkat kerasnya.
 
-Umumnya, mahasiswa Universitas Indonesia menggunakan Microsoft Word, OpenOffice, atau \f{rich-text editor} lainnya untuk menyusun laporan Tugas Akhir mereka.
-Akan tetapi, terkadang \f{template} yang dibuat untuk Microsoft Word memiliki beberapa keterbatasan dan inkonsistensi dalam pengaturan tata letak.
-Selain itu, terdapat beberapa hal yang sulit untuk diotomatisasi, contohnya adalah penggunaan sitasi dan pengaturan nomor halaman.
-Oleh karena itu, diperlukan alternatif lain untuk menyusun Tugas Akhir yang lebih nyaman.
+Pada daya yang sama, menaikkan tegangan bus akan menurunkan arus yang harus ditangani.
+Dengan efisiensi inverter 97\%, daya 5 kW membutuhkan arus bus sekitar 86 A pada 60 V, sekitar 72 A pada 72 V, dan sekitar 59 A pada 87,6 V.
+Arus yang lebih rendah menurunkan rugi konduksi ($I^2R$), memperkecil tegangan jatuh pada konektor dan \f{busbar}, serta meringankan beban termal MOSFET dan \f{shunt}.
+Baterai \gls{lfp} 24 sel seri (24S) memiliki tegangan nominal 76,8 V dan tegangan maksimum 87,6 V saat terisi penuh, sehingga masuk akal dipakai sebagai sumber daya kelas 72 V.
+Tegangan ini membutuhkan MOSFET dengan rating 150 V, \f{gate driver} terisolasi, dan kapasitor \f{DC-link} berating 100 V atau lebih.
 
-Beberapa mahasiswa Fakultas Ilmu Komputer Universitas Indonesia (Fasilkom UI) di tahun 2010-an mulai menggunakan \gls{latex} untuk menyusun Tugas Akhir.
-Sifat \gls{latex} yang berupa \f{mark up language}, memiliki cara pemakaian yang jauh berbeda dibandingkan \f{rich-text editor} seperti Microsoft Word.
-Awalnya, menyusun tata letak yang sesuai dengan persyaratan Tugas Akhir di UI cukup sulit, karena artinya harus membaca dokumentasi.
-Akan tetapi, dengan kemahiran mereka dalam menyusun kode yang mudah dibaca dan terstruktur, struktur yang mereka buat dapat dijadikan sebuah \f{template} yang konsisten tata letaknya hingga bertahun-tahun berikutnya.
-Dengan menggunakan sebuah \f{template}, mahasiswa cukup mengetikkan isi dari Tugas Akhir mereka tanpa harus repot mengatur ulang tata letak secara manual.
-Mahasiswa bisa menggunakan \f{macro} atau perintab yang sudah disediakan untuk \f{template}.
+Penulis merancang pengendali BESC-Revised R1.1 sebagai turunan BESC-G2 dengan komponen daya yang disesuaikan untuk 5 kW pada kelas tegangan 72 V.
+Tahap daya menggunakan MOSFET 150 V yang diparalel empat buah per saklar (total 24 MOSFET), \f{gate driver} terisolasi UCC21520 \cite{online:ucc21520}, pengukur arus tiga fasa dengan INA240 \cite{online:ina240} dan \f{shunt} 0,2~m$\Omega$, serta kapasitor \f{DC-link} 100 V.
+Mikrokontroler yang dipakai adalah STM32F405 \cite{online:stm32f405}.
+\todo{Lengkapi dengan tabel perbedaan BESC-Revised R1.1 terhadap BESC-G2 (komponen, nilai, rating), setelah repositori BESC-G2 di-\f{clone}.}
 
-Adanya perubahan pada peraturan Tugas Akhir yang ditentukan oleh \cite{manual:pedoman_ta_ui_2017}, memunculkan kebutuhan untuk perubahan \f{template} \gls{latex} ini secara signifikan.
-Perubahan pada \f{template} ini dilakukan pertama kali pada semester gasal tahun ajaran 2019/2020.
-Perubahan dilakukan mengingat adanya kebutuhan dari mahasiswa Lab \f{Reliable Software Engineering} (RSE), Fasilkom UI untuk menyusun Tugas Akhir menggunakan \gls{latex}.
-\f{Template} ini kemudian di-\f{maintain} secara berkala, mengikuti umpan balik dan pendapat pengguna \f{template} ini, tidak hanya dari Fasilkom UI, namun juga dari berbagai fakultas lain di UI.
-Dengan mulai meluasnya penggunaan \f{template} Tugas Akhir UI ini, diperlukan sebuah contoh penggunaan untuk memudahkan mahasiswa yang baru mulai melaksanakan Tugas Akhir mereka.
+Perangkat keras ini sebenarnya dapat menjalankan firmware VESC dengan penyesuaian parameter.
+Akan tetapi, firmware VESC berukuran besar dan mencakup banyak fitur yang tidak semuanya diperlukan, sehingga sulit dipahami dan dimodifikasi secara menyeluruh.
+Penulis menulis firmware kendali sendiri berbasis \gls{foc} dengan sensor Hall, sehingga seluruh alur kendali (pembacaan sensor, estimasi sudut, loop arus, \gls{svpwm}, dan proteksi) dapat dipahami dan dikontrol penuh.
+Karena perangkat kerasnya sama, firmware VESC dapat berfungsi sebagai pembanding (\f{baseline}) yang objektif bagi firmware buatan penulis.
 
-Adanya perubahan kembali pada peraturan Tugas Akhir yang ditentukan oleh \cite{manual:pedoman_ta_ui_2025}, memunculkan kebutuhan perubahan \f{template} \gls{latex} ini secara signifikan.
-Pada aturan Tugas Akhir UI 2025 ini, ada tiga format tugas akhir berbeda: monograf, jurnal satu kolom, dan jurnal dua kolom.
-Variasi ini menambah kompleksitas dari variasi kebutuhan yang sudah ada, seperti kebutuhan mencetak Skripsi individu atau kelompok, dan kebutuhan multi-bahasa seperti Skripsi berbahasa Inggris.
-Kompleksitas ini, jika dibiarkan terbuka pada berkas-berkas \glo{latex} seperti \f{template} sebelumnya, akan mengganggu pengguna \f{template}.
-Oleh karena itu, mulai tahun 2026, \f{template} dibersihkan dari segala \f{boilerplate} seperti formatting dan urusan halaman depan, yang kemudian dipindahkan ke sebuah \f{document class}.
-
-Dengan perubahan terbaru, berkas yang ada di tangan pengguna diharapkan lebih fokus pada konten Tugas Akhir mereka dan beberapa konfigurasi/kustomisasi penting.
-Dokumen dan repositori ini, diharapkan selain menjadi repositori kode \f{document class}, juga bisa menjadi repositori kode \f{template} dan contoh penggunaan \f{template} dan panduan penggunaan \f{template}.
-\f{Document class} \code{uithesis} pada repositori ini juga diharapkan akan bisa dipublikasi ke CTAN\footnote{\url{https://ctan.org/pkg/uithesis}} untuk penggunaan yang lebih luas.
+Dengan demikian, penelitian ini memiliki dua sisi.
+Sisi pertama adalah perangkat keras: apakah rancangan BESC-Revised R1.1 benar-benar mampu menangani daya 5 kW pada tegangan bus 72 V, dan di mana batas kemampuannya.
+Sisi kedua adalah kendali: bagaimana kinerja firmware \gls{foc} berbasis sensor Hall yang ditulis sendiri dibandingkan dengan firmware VESC pada perangkat keras, motor, dan baterai yang sama.
 
 
 %-----------------------------------------------------------------------------%
 \section{Permasalahan}
-\label{sec:masalah}
+\label{sec:permasalahan}
 %-----------------------------------------------------------------------------%
-\todo{Sebutkan permasalahan penelitian Anda dari latar belakang tersebut.}
-
-Latar belakang yang telah dijelaskan pada \sect~\ref{sec:latarBelakang}, menjelaskan bahwa diperlukan sebuah \f{template}~\gls{latex} Tugas Akhir UI yang konsisten dan bisa disesuaikan dengan peraturan terbaru dari universitas.
-Selain itu, diperlukan juga sebuah \f{tutorial} (panduan penggunaan) yang memudahkan pengguna \f{template} di masa yang akan datang.
 
 %-----------------------------------------------------------------------------%
 \subsection{Definisi Permasalahan}
-\label{sec:definisiMasalah}
+\label{sec:definisiPermasalahan}
 %-----------------------------------------------------------------------------%
-Berikut ini adalah rumusan permasalahan dari penelitian yang dilakukan:
+Berdasarkan latar belakang di atas, permasalahan yang diselesaikan dalam penelitian ini dirumuskan sebagai berikut:
 \begin{enumerate}
-	\item Bagaimana cara menyusun \f{template}~\gls{latex} Tugas Akhir di Universitas Indonesia?
-	\item Bagaimana cara mengajarkan penggunaan \f{template} dan bahasa \gls{latex} secara umum ke mahasiswa yang akan menjalani Tugas Akhir?
+	\item Bagaimana merancang tahap daya, \f{gate driver}, pengukuran arus dan tegangan, serta pembagian arus pada \f{busbar} dan \gls{pcb} agar pengendali mampu menyalurkan daya 5 kW pada tegangan bus kelas 72 V?
+	\item Apakah perangkat keras hasil rancangan memenuhi target kemampuan (arus, daya, suhu, \f{ripple} tegangan bus, dan efisiensi) ketika diuji, dan di mana batas kemampuannya?
+	\item Bagaimana merancang dan mengimplementasikan algoritma \gls{foc} berbasis sensor Hall, termasuk estimasi sudut rotor di antara transisi sensor Hall, pada \gls{mcu} STM32F405?
+	\item Bagaimana kinerja firmware buatan penulis dibandingkan dengan firmware VESC pada perangkat keras, motor, dan baterai yang sama, ditinjau dari respons loop arus, riak kecepatan pada putaran rendah, efisiensi, dan beban komputasi?
 \end{enumerate}
-\todo{Tuliskan permasalahan yang ingin diselesaikan. Bisa juga berbentuk pertanyaan}
 
 %-----------------------------------------------------------------------------%
 \subsection{Batasan Permasalahan}
-\label{sec:batasanMasalah}
+\label{sec:batasanPermasalahan}
 %-----------------------------------------------------------------------------%
-Berikut ini adalah asumsi yang digunakan sebagai batasan penelitian ini:
+Agar penelitian terarah, ruang lingkup dibatasi sebagai berikut:
 \begin{enumerate}
-	\item Salah satu batasannya adalah, ini hanya \f{template}.
+	\item Perangkat keras yang diteliti adalah BESC-Revised R1.1 yang telah dirancang penulis. Penelitian tidak membahas perancangan ulang dari awal.
+	\item Sumber daya adalah baterai \gls{lfp} 24S dengan tegangan nominal 76,8 V. Rentang kerja yang diuji adalah 60--87,6 V, dengan batas atas ditentukan oleh rating kapasitor \f{DC-link} (100 V).
+	\item Daya target 5 kW adalah daya listrik yang dikirim inverter ke motor, secara kontinu pada suhu terkontrol, dengan pendinginan yang tersedia pada prototipe.
+	\item Motor yang digunakan adalah motor \gls{bldc} berpenguat magnet permanen dengan tiga sensor Hall. Kendali tanpa sensor (\f{sensorless}) tidak dibahas.
+	\item Metode kendali yang diimplementasikan adalah \gls{foc} dengan loop arus (sumbu $d$ dan $q$). Loop kecepatan bersifat pelengkap. Pelemahan medan (\f{field weakening}) dan pengereman regeneratif tidak dibahas.
+	\item Pembanding kinerja kendali hanya firmware VESC yang dijalankan pada perangkat keras yang sama. Penelitian tidak membandingkan dengan pengendali komersial lain.
+	\item Pengujian dilakukan di laboratorium dengan beban bertahap dan pemantauan suhu. Uji ketahanan jangka panjang dan uji lingkungan (getaran, kelembapan) tidak dilakukan.
+	\item \todo{Tegaskan batasan implementasi firmware: tahap yang sudah selesai pada saat laporan ini ditulis dan tahap yang menyusul (mis.\ pengujian penuh \gls{foc} menyusul setelah firmware selesai).}
 \end{enumerate}
-
-\todo{Umumnya ada asumsi atau batasan yang digunakan untuk menjawab pertanyaan-pertanyaan penelitian diatas.}
 
 
 %-----------------------------------------------------------------------------%
 \section{Tujuan Penelitian}
-\label{sec:tujuan}
+\label{sec:tujuanPenelitian}
 %-----------------------------------------------------------------------------%
-Berikut ini adalah tujuan penelitian yang dilakukan:
+Tujuan penelitian ini adalah:
 \begin{enumerate}
-	\item Untuk memberikan \f{template} yang dapat mempermudah skripsi orang lain.
+	\item Menghasilkan rancangan dan perhitungan perangkat keras pengendali motor \gls{bldc} 5 kW untuk tegangan bus kelas 72 V, yang mencakup tahap daya, \f{gate driver}, pengukuran arus dan tegangan, \f{DC-link}, serta \f{busbar}.
+	\item Memverifikasi kemampuan perangkat keras terhadap target spesifikasi melalui pengukuran arus fasa, suhu, \f{ripple} tegangan bus, dan efisiensi, serta membandingkannya dengan perhitungan teoretis.
+	\item Merancang dan mengimplementasikan firmware \gls{foc} berbasis sensor Hall pada STM32F405 dengan estimasi sudut rotor menggunakan interpolasi di antara transisi sensor Hall.
+	\item Membandingkan kinerja firmware buatan penulis dengan firmware VESC pada perangkat keras yang sama secara kuantitatif.
 \end{enumerate}
-
-\todo{Tuliskan tujuan penelitian Anda di bagian ini.}
 
 
 %-----------------------------------------------------------------------------%
 \section{Manfaat Penelitian}
-\label{sec:manfaat}
+\label{sec:manfaatPenelitian}
 %-----------------------------------------------------------------------------%
-Berikut ini adalah manfaat penelitian yang dilakukan:
+Manfaat penelitian ini adalah sebagai berikut:
 \begin{enumerate}
-	\item Penelitian ini memberikan \f{template} yang harapannya dapat mempermudah skripsi orang lain.
+	\item Manfaat akademis: dokumentasi terukur mengenai batas kemampuan pengendali \gls{bldc} sumber terbuka yang dinaikkan ke kelas 5 kW/72 V, serta data perbandingan firmware sendiri dengan firmware VESC. Data ini dapat menjadi rujukan bagi pengembang pengendali sejenis.
+	\item Manfaat praktis: prototipe pengendali 5 kW yang dapat dipakai sebagai dasar penggerak kendaraan listrik ringan, dengan firmware yang dipahami dan dapat dimodifikasi penuh.
+	\item Manfaat bagi penulis: pemahaman menyeluruh tentang rantai perancangan pengendali motor, dari perhitungan komponen daya sampai algoritma kendali.
 \end{enumerate}
-
-\todo{Tuliskan tujuan penelitian Anda di bagian ini.}
 
 
 %-----------------------------------------------------------------------------%
 \section{Posisi Penelitian}
 \label{sec:posisiPenelitian}
 %-----------------------------------------------------------------------------%
-\todo{
-	Sebutkan posisi penelitian Anda. Ada baiknya jika Anda menggunakan gambar atau diagram.
-	Template ini telah menyediakan contoh cara memasukkan gambar.
-}
+\tab~\ref{tab:posisiPenelitian} membandingkan penelitian ini dengan pengendali sumber terbuka yang menjadi acuan.
+VESC 4.12 \cite{online:vesc_hardware} adalah titik awal analisis, BESC-G2 \cite{online:besc_g2} adalah desain yang diturunkan, dan BESC-Revised R1.1 adalah perangkat keras yang diteliti.
+Nilai untuk VESC 4.12 diambil dari desainnya dan dari analisis awal penulis.
+Nilai BESC-G2 belum diisi karena membutuhkan pembacaan repositorinya.
 
-\begin{figure}
+\begin{table}
 	\centering
-	\includegraphics[width=0.4\linewidth]{uithesis-makara.png}
-	\caption{Penjelasan singkat terkait gambar.}
-	\label{fig:research_position}
-\end{figure}
+	\caption{Posisi penelitian terhadap pengendali sumber terbuka acuan}
+	\label{tab:posisiPenelitian}
+	\begin{tabular}{| p{3.2cm} | p{3.4cm} | p{2.6cm} | p{3.6cm} |}
+		\hline
+		\bo{Aspek} & \bo{VESC 4.12} & \bo{BESC-G2} & \bo{Penelitian ini (R1.1)} \\
+		\hline
+		Tegangan kerja & Sampai sekitar 60 V & \f{[isi]} & 60--87,6 V (baterai 24S \gls{lfp}) \\
+		\hline
+		\f{Gate driver} & DRV8302 (tidak terisolasi) & \f{[isi]} & UCC21520 (terisolasi), 3 buah \\
+		\hline
+		MOSFET & 1 per saklar, 60 V & \f{[isi]} & 4 paralel per saklar, 150 V (24 buah) \\
+		\hline
+		Pengukuran arus & \f{Shunt} 1~m$\Omega$ & \f{[isi]} & \f{Shunt} 0,2~m$\Omega$ per fasa, INA240 \\
+		\hline
+		Daya kontinu & Sekitar 1,5--2,5 kW & \f{[isi]} & Target 5 kW \\
+		\hline
+		Firmware & VESC & VESC & Ditulis sendiri (\gls{foc}, sensor Hall), dibandingkan dengan VESC \\
+		\hline
+	\end{tabular}
+\end{table}
 
-\todo{
-	Jelaskan \pic~\ref{fig:research_position} di sini.
-	Setiap gambar yang dimasukkan ke tugas akhir \bo{WAJIB} untuk dijelaskan oleh minimal satu paragraf.
-}
+Perbedaan utama penelitian ini terletak pada dua hal.
+Pertama, penelitian ini memverifikasi secara terukur kemampuan perangkat keras pada 5 kW/72 V terhadap perhitungan teoretis.
+Kedua, firmware kendali ditulis sendiri dan dibandingkan secara langsung dengan firmware VESC pada perangkat keras yang sama.
+Karena perangkat keras dan kondisi uji sama, selisih kinerja yang terukur dapat dikaitkan dengan firmware.
 
 
 %-----------------------------------------------------------------------------%
 \section{Langkah Penelitian}
 \label{sec:langkahPenelitian}
 %-----------------------------------------------------------------------------%
-\todo{
-	Subbab ini umumnya menjelaskan metode penelitian, jika metode yang digunakan cukup sederhana.
-	Jika metode yang digunakan cukup kompleks atau ada kewajiban dari fakultas Anda untuk menjelaskan metode secara rinci, gunakan Bab 3 untuk menjelaskan Metodologi Penelitian.
-}
-Berikut ini adalah langkah penelitian yang telah dilakukan:
+Berikut ini adalah langkah penelitian yang dilakukan. Rincian masukan, proses, dan keluaran tiap langkah dijelaskan pada Bab~\ref{bab:3}.
 \begin{enumerate}
 	\item Tinjauan literatur \\
-	Pada tahap ini, dipelajari teori-teori yang terkait dengan penelitian ini untuk mendapatkan konsep dasar yang dibutuhkan dalam mencapai tujuan penelitian.
-	\item Analisis implementasi dan kesimpulan \\
-	Pada tahap ini, digunakan studi kasus untuk analisis terkait kegunaan \f{template}.
-	Setelah melakukan analisis tersebut, ditarik kesimpulan keseluruhan dari penelitian ini.
+	Pada tahap ini, dipelajari teori motor \gls{bldc}, metode kendali, inverter tiga fasa, \f{gate driver}, pengukuran arus, dan perancangan \gls{pcb} arus tinggi.
+	\item Penentuan spesifikasi dan asumsi \\
+	Target daya, rentang tegangan, arus fasa, dan batas suhu ditetapkan sebagai dasar perancangan dan kriteria lulus pengujian.
+	\item Perhitungan dan perancangan perangkat keras \\
+	Arus fasa, rugi MOSFET, \f{shunt}, penguatan INA240, pembagi tegangan, \f{dead time}, \f{DC-link}, dan \f{busbar} dihitung, lalu dituangkan ke skematik dan \gls{pcb} BESC-Revised R1.1.
+	\item Perancangan kendali dan firmware \\
+	Model motor, struktur \gls{foc}, desain pengendali \gls{pi}, pengaturan waktu pengambilan sampel \gls{adc}, dan proteksi dirancang, lalu divalidasi melalui simulasi sebelum diimplementasikan pada firmware.
+	\item Implementasi dan pengujian \\
+	Perangkat keras dirakit dan diuji bertahap. Firmware buatan penulis dan firmware VESC diuji pada kondisi yang sama.
+	\item Analisis dan kesimpulan \\
+	Hasil pengukuran dibandingkan dengan perhitungan teoretis dan antar firmware, lalu ditarik kesimpulan beserta saran.
 \end{enumerate}
 
 
@@ -147,21 +168,15 @@ Berikut ini adalah langkah penelitian yang telah dilakukan:
 Sistematika penulisan laporan adalah sebagai berikut:
 \begin{itemize}
 	\item Bab 1 \babSatu \\
-	    Bab ini mencakup latar belakang, cakupan penelitian, dan pendefinisian masalah.
+		Bab ini mencakup latar belakang, permasalahan, tujuan, manfaat, posisi, dan langkah penelitian.
 	\item Bab 2 \babDua \\
-	    \todo{Seharusnya, bab ini mencakup pemaparan terminologi dan teori yang terkait dengan penelitian berdasarkan hasil tinjauan pustaka yang telah digunakan, sekaligus memperlihatkan kaitan teori dengan penelitian.}
-	    Bab ini mencakup pemaparan penggunaan dasar \glo{latex}, seperti \f{formatting} teks, gambar, tabel, dan persamaan.
+		Bab ini mencakup teori motor \gls{bldc}, metode kendali, inverter tiga fasa, \f{gate driver}, pengukuran arus, kapasitor \f{DC-link}, perancangan \gls{pcb} arus tinggi, mikrokontroler STM32F405, dan penelitian terkait.
 	\item Bab 3 \babTiga \\
-	    \todo{Seharusnya, bab ini mencakup pemaparan metodologi penelitian, beserta rincian terstruktur terkait masukan, proses, dan keluaran untuk setiap langkah penelitian.}
-	   	Bab ini mencakup pemaparan penggunaan lanjutan dari template \glo{latex} Tugas Akhir UI, seperti sitasi, penggunaan kode, impor PDF, dan sebagainya.
+		Bab ini mencakup alur penelitian, spesifikasi, perhitungan dan perancangan perangkat keras, perancangan kendali dan firmware, rencana pengujian, serta alat ukur yang digunakan.
 	\item Bab 4 \babEmpat \\
-		\todo{Seharusnya, bab ini mencakup pembahasan proses desain dan implementasi, serta proses lain yang terlibat hingga menuju akhir penelitian.}
-		Bab ini mencakup pemaparan struktur berkas \f{template} \glo{latex} Tugas Akhir UI, dan cara melakukan konfigurasi pada \f{template}.
+		Bab ini mencakup pembahasan implementasi perangkat keras dan firmware.
 	\item Bab 5 \babLima \\
-	    \todo{Seharusnya, bab ini mencakup pembahasan proses pengujian, pemaparan hasil, analisis terhadap hasil, dan tindak lanjut perbaikan berdasarkan analisis hasil tersebut.}
-	    Bab ini mencakup pemaparan kasus-kasus khusus, menjelaskan variasi konfigurasi yang bisa dilakukan, seperti tipe karya tulis, bahasa utama karya tulis, dan format jurnal atau monograf.
+		Bab ini mencakup hasil pengujian, analisis hasil, dan perbandingan dengan perhitungan teoretis serta firmware VESC.
 	\item Bab 6 \kesimpulan \\
-	    Bab ini mencakup kesimpulan akhir penelitian dan saran untuk pengembangan berikutnya.
+		Bab ini mencakup kesimpulan akhir penelitian dan saran untuk pengembangan berikutnya.
 \end{itemize}
-
-\todo{Anda bisa mengubah atau menambahkan penjelasan singkat mengenai isi masing-masing bab. Setiap tugas akhir pasti ada yang berbeda pada bagian ini.}

@@ -2,640 +2,607 @@
 \chapter{\babTiga}
 \label{bab:3}
 %-----------------------------------------------------------------------------%
-Bab ini menjelaskan tentang hal-hal \f{advanced} dalam \gls{latex}.
-Hal ini mencakup bagaimana cara menulis persamaan matematis di \gls{latex}, menambahkan daftar isi, catatan, \acrshort{pdf}, menambahkan kode, bahkan menambahkan perintah baru.
-
-\todo{
-	Sejatinya bab ini digunakan untuk membahas inti dari penelitian Anda.
-	Sesuaikan saja dengan kebutuhkan Anda: misalkan bab tiga Anda adalah penjelasan terkait desain sistem.
-}
+Bab ini menjelaskan metodologi penelitian dan rancangan sistem.
+Bab ini memaparkan alur penelitian, spesifikasi dan asumsi, perhitungan perangkat keras, perancangan kendali dan firmware, rencana pengujian, serta alat ukur yang dipakai.
+Angka yang diberi tanda catatan (\f{todo}) menunggu data dari motor, \f{datasheet}, atau hasil pengukuran.
 
 
 %-----------------------------------------------------------------------------%
-\section{Melakukan \f{Cross-Reference} ke Suatu Bagian dalam Laporan}
-\label{sec:crossReference}
+\section{Pendekatan dan Alur Penelitian}
+\label{sec:alurPenelitian}
 %-----------------------------------------------------------------------------%
-Dengan menggunakan \gls{latex}, referensi ke suatu bagian atau objek dalam laporan tidak perlu lagi dilakukan secara manual.
-Referensi ke bagian/gambar/kode/persamaan cukup dilakukan dengan perintah \code{\bslash{}ref}.
-Referensi tidak perlu diubah secara manual setiap kali ada perubahan letak pada bagian tersebut, karena \gls{latex}~akan melakukannya secara otomatis.
-Selain itu, pada berkas \acrfull{pdf} yang dihasilkan oleh \gls{latex}, referensi tersebut akan memiliki \f{link} yang langsung mengarahkan pembaca ke posisi objek atau bagian yang direferensikan.
-Untuk melakukan \f{cross-reference}, pertama-tama tandai bagian yang ingin direferensikan dengan menggunakan suatu label, melalui perintah \code{\bslash{}label\{prefix:namaLabel\}}.
-Label tidak boleh mengandung spasi. Berikut ini adalah konvensi penamaan label dan cara melakukan referensi yang digunakan dalam \f{template} ini:
-\begin{itemize}
-	\item \code{\bslash{}label\{bab:[nomorBab]\}} untuk sebuah bab. \\
-	Contoh: \code{\bslash{}label\{bab:3\}} \\
-	Cara referensi: \code{\bslash{}bab\~\bslash{}ref\{bab:3\}} \\
-	Hasil referensi: \bab~\ref{bab:3}.
-	\item \code{\bslash{}label\{sec:[....]\}} untuk sebuah subbab. \\
-	Contoh: \code{\bslash{}label\{sec:crossReference\}} \\
-	Cara referensi: \code{\bslash{}sect\~\bslash{}ref\{sec:crossReference\}} \\
-	Hasil referensi: \sect~\ref{sec:crossReference}.
-	\item \code{\bslash{}label\{appendix:[....]\}} untuk sebuah bab/subbab lampiran. \\
-	Contoh: \code{\bslash{}label\{appendix:changelog\}} \\
-	Cara referensi: \code{\bslash{}apdx\~\bslash{}ref\{appendix:changelog\}} \\	Hasil referensi: \apdx~\ref{appendix:changelog}.
-	\item \code{\bslash{}label\{equ:[....]\}} untuk sebuah persamaan matematis. \\
-	Contoh: \code{\bslash{}label\{equ:matriks\}} \\
-	Cara referensi: \code{\bslash{}equ\~\bslash{}ref\{equ:matriks\}} \\
-	Hasil referensi: \equ~\ref{equ:matriks}.
-	\item \code{\bslash{}label\{fig:[....]\}} untuk sebuah gambar. \\
-	Contoh: \code{\bslash{}label\{fig:testGambar\}} \\
-	Cara referensi: \code{\bslash{}pic\~\bslash{}ref\{fig:testGambar\}} \\
-	Hasil referensi: \pic~\ref{fig:testGambar}.
-	\item \code{\bslash{}label\{tab:[....]\}} untuk sebuah tabel. \\
-	Contoh: \code{\bslash{}label\{tab:\tab1\}} \\
-	Cara referensi: \code{\bslash{}tab\~\bslash{}ref\{tab:tab1\}} \\
-	Hasil referensi: \tab~\ref{tab:long}.
-	\item Untuk sebuah kode sumber, label diletakkan sebagai argumen dari \code{\bslash{}lstinputlisting} seperti: \code{\bslash{}lstinputlisting[..., label=code:...]}. \\
-	Contoh: \code{\bslash{}lstinputlisting[language=Java, caption=Kode sampel Java, label=code:java]} \\
-	Cara referensi: \code{\bslash{}lst\~\bslash{}ref\{code:java\}} \\
-	Hasil referensi: \lst~\ref{code:java}.
-\end{itemize}
+Penelitian ini adalah penelitian rancang bangun yang bersifat eksperimental.
+Pendekatannya terdiri atas tiga bagian.
+Bagian pertama adalah perancangan berbasis perhitungan: spesifikasi diturunkan dari target daya dan tegangan, lalu komponen daya diperiksa terhadap arus dan rugi yang dihitung.
+Bagian kedua adalah verifikasi eksperimental perangkat keras: hasil pengukuran dibandingkan dengan perhitungan dan target.
+Bagian ketiga adalah perbandingan terkendali (uji A/B) antara firmware buatan penulis dan firmware VESC pada perangkat keras, motor, dan baterai yang sama.
 
+\pic~\ref{fig:alurPenelitian} menunjukkan alur penelitian.
+Perancangan kendali dan simulasi berjalan paralel dengan perancangan perangkat keras.
+Pengujian perangkat keras dapat dimulai dengan firmware minimal (\f{open-loop}) sehingga tidak menunggu firmware \gls{foc} selesai.
 
-%-----------------------------------------------------------------------------%
-\section{Menggunakan Biber dan BibTeX}
-\label{sec:bibtex}
-% Diperbarui di template 3.0.0 (biblatex + biber)
-%-----------------------------------------------------------------------------%
-Biber adalah program \f{bibliografi} yang bekerja bersama paket \code{biblatex} untuk mengelola daftar referensi.
-Sejak versi 3.0.0, \f{template} ini menggunakan \code{biblatex} dengan \f{backend} Biber.
-Dengan kombinasi ini, format penulisan referensi atau sitasi tidak perlu dipikirkan secara manual karena \f{formatting} dilakukan secara otomatis sesuai dengan format sitasi yang digunakan.
-Secara \f{default}, \f{template} ini menggunakan format sitasi APA.
-Format tersebut dapat diubah sesuai dengan peraturan yang dimiliki oleh fakultas atau dosen pembimbing/penguji (lihat \sect~\ref{sec:bibtexChangeFormat}).
-
-%-----------------------------------------------------------------------------%
-\subsection{Menambahkan Referensi}
-\label{sec:bibtexAddRef}
-%-----------------------------------------------------------------------------%
-Bahan bacaan yang ingin dijadikan referensi bisa ditambahkan ke dalam berkas \code{references.bib}.
-Contoh isi kode \f{references.bib} saat ini dapat dilihat di \lst~\ref{code:references}.
-\lstinputlisting[language=TeX, caption=Daftar referensi di \code{references.bib}, label=code:references, linerange={1-12}]{config/references.bib}
-
-Format suatu objek referensi pada BibTex adalah sebagai berikut: \\
-\code{@[tipe-referensi]\{[kode-untuk-sitasi]}\\
-\code{\indent\hspace{5ex}title~~~~=~\{Judul Buku\},}\\
-\code{\indent\hspace{5ex}....}\\
-\code{\}}\\
-Kode untuk sitasi dapat berisi karakter non-spasi yang bisa digunakan untuk melakukan sitasi di dalam konten laporan.
-Terdapat empat belas tipe referensi yang bisa digunakan pada BibTeX:
-\begin{itemize}
-	\item \code{article}: Digunakan untuk merujuk ke sebuah artikel dalam suatu majalah, buku, atau koleksi artikel lainnya.
-	\item \code{book}: Digunakan untuk merujuk ke sebuah buku.
-	\item \code{booklet}: Digunakan untuk merujuk ke sebuah buku saku.
-	\item \code{inbook}: Digunakan untuk merujuk ke sebuah bab atau subbab dalam suatu buku.
-	\item \code{incollection}: Digunakan untuk merujuk ke sebuah bab atau subbab dalam suatu koleksi atau seri buku.
-	\item \code{mastersthesis}: Digunakan untuk merujuk ke sebuah tesis karya mahasiswa magister (S2).
-	\item \code{manual}: Digunakan untuk merujuk ke suatu buku manual.
-	\item \code{phdthesis}: Digunakan untuk merujuk ke sebuah tesis karya mahasiswa doktoral (S3).
-	\item \code{proceedings}: Digunakan untuk merujuk ke sebuah \f{paper} ilmiah yang dipublikasikan dalam suatu \f{conference} atau prosiding.
-	\item \code{techreport}: Digunakan untuk merujuk ke suatu laporan teknis (misal: draf konvensi teknologi terbaru).
-	\item \code{unpublished}: Digunakan untuk merujuk ke suatu hal yang tidak dipublikasikan.
-	\item \code{misc}: Digunakan untuk merujuk ke hal-hal lain yang tidak masuk ke kategori-kategori yang telah disebutkan.
-\end{itemize}
-
-Selain tipe-tipe di atas, \code{biblatex} juga mendukung tipe \code{online} (untuk sumber web) dan \code{inproceedings} (untuk artikel prosiding) yang tidak ada dalam BibTeX biasa.
-
-Untuk tanggal publikasi, gunakan bidang \code{date} dengan format ISO 8601 (\code{YYYY-MM-DD}).
-Misalnya, \code{date = \{2024-09-23\}} untuk tanggal 23 September 2024.
-Untuk tanggal akses URL, gunakan bidang \code{urldate} dengan format yang sama.
-Berkas \code{config/references.bib} yang disertakan dalam \f{template} ini sudah menggunakan format tersebut sebagai contoh.
-
-%-----------------------------------------------------------------------------%
-\subsection{Melakukan Sitasi pada Konten Tugas Akhir}
-\label{sec:bibtexAddCite}
-%-----------------------------------------------------------------------------%
-Berikut ini adalah contoh kalimat yang menggunakan sitasi: \\
-"Kalimat menurut \cite{book:sample} terdiri dari subjek, predikat, dan objek \citep{book:sample}."
-
-Berikut adalah kode yang digunakan untuk melakukan sitasi pada kalimat tersebut:
-\begin{lstlisting}[language={[latex]tex}]
-	"Kalimat menurut \cite{book:sample} terdiri dari subjek, predikat, dan objek \citep{book:sample}."
-\end{lstlisting}
-
-Ada format sitasi yang memiliki cara penulisan yang berbeda berdasarkan posisi sitasi, ada juga yang tidak.
-Format sitasi APA membedakan penulisan sitasi pada isi kalimat dengan akhir kalimat, sedangkan format sitasi IEEE tidak.
-\f{Template} ini menggunakan format sitasi APA secara \f{default}, sehingga diperlukan pembeda berdasarkan posisi sitasi.
-Untuk melakukan sitasi pada isi kalimat, di mana sitasi tersebut umumnya sebagai subjek, objek, atau keterangan pada kalimat, gunakan perintah \code{\bslash{}citep}.
-Sedangkan untuk melakukan sitasi pada akhir kalimat, di mana sitasi tersebut umumnya sebagai rujukan suatu gagasan, gunakan perintah \code{\bslash{}cite}.
-
-Perlu diperhatikan bahwa \code{\bslash{}citep} hanya bisa digunakan untuk format sitasi yang butuh membedakan posisi sitasi.
-Penggunaan \code{\bslash{}citep} pada format sitasi seperti IEEE akan menimbulkan error.
-Jika format yang digunakan tidak membedakan posisi, cukup gunakan \code{\bslash{}cite} di semua posisi sitasi.
-
-%-----------------------------------------------------------------------------%
-\subsection{Mengubah Format Referensi/Sitasi}
-\label{sec:bibtexChangeFormat}
-% Diperbarui di template 3.0.0 (biblatex)
-%-----------------------------------------------------------------------------%
-Sejak versi \f{template} 3.0.0, format sitasi tidak lagi diubah dengan menyunting bagian \code{\bslash{}RequirePackage\{biblatex\}} di \code{uithesis.cls}.
-Pengaturan sitasi kini dilakukan melalui argumen kelas pada \code{\bslash{}documentclass}.
-Secara \f{default}, \f{template} tetap menggunakan APA.
-Jika fakultas atau dosen pembimbing/penguji meminta format lain, lakukan langkah berikut:
-\begin{enumerate}
-	\item Buka baris \code{\bslash{}documentclass} di \code{thesis.tex}, lalu tambahkan atau ubah argumen \code{citation=...}. Contoh:
-\begin{lstlisting}[language={[LaTeX]TeX}]
-\documentclass[
-  format=monograph,
-  type=Skripsi,
-  jenjang=Sarjana,
-  lang=indonesian,
-  citation=ieee
-]{uithesis}
-\end{lstlisting}
-	\item Pilih profil sitasi yang tersedia di kelas:
-	\begin{itemize}
-		\item \code{apa}: APA (\f{default} \f{template} ini)
-		\item \code{ieee}: IEEE
-		\item \code{acm}: ACM (fallback ke numeric-comp/numeric jika paket ACM belum terpasang)
-		\item \code{vancouver}: Vancouver (numeric compressed)
-		\item \code{mla}: MLA (fallback ke authortitle jika paket MLA belum terpasang)
-		\item \code{harvard}: Harvard (\f{author-year})
-		\item \code{chicago}: Chicago (\f{author-year})
-		\item \code{turabian}: Turabian (\f{notes-bibliography} bila gaya Chicago Notes tersedia)
-		\item \code{acs}: American Chemical Society
-		\item \code{nature}: Nature
-		\item \code{science}: Science
-		\item \code{aip}: American Institute of Physics (menggunakan gaya \code{phys})
-		\item \code{oscola}: OSCOLA (umum pada bidang hukum)
-		\item \code{custom}: gunakan jika ingin mengatur \code{biblatex} secara manual
-	\end{itemize}
-	Jika preset yang tersedia belum cukup, pengaturan lanjutan bisa ditambahkan di preamble dokumen (misalnya di berkas konfigurasi yang di-\f{input} dari dokumen utama). Contoh:
-\begin{lstlisting}[language={[LaTeX]TeX}]
-\setuicitestyle{authoryear}
-\setuibibstyle{chicago-authordate}
-\setuicitationmapping{british}
-\setuibiblatexoptions{sorting=nyt}
-\end{lstlisting}
-	Perintah yang tersedia adalah \code{\bslash{}setuicitationpreset}, \code{\bslash{}setuicitestyle}, \code{\bslash{}setuibibstyle}, \code{\bslash{}setuicitationmapping}, \code{\bslash{}setuibiblatexstyle}, dan \code{\bslash{}setuibiblatexoptions}.
-	Untuk gaya tambahan dari CTAN yang belum disediakan sebagai preset, pasang paket \code{biblatex} terkait lalu atur \code{citestyle} dan \code{bibstyle} lewat perintah-perintah tersebut.
-	Daftar lengkap gaya yang didukung \code{biblatex} tersedia di CTAN (\url{https://ctan.org/pkg/biblatex}).
-	\item Tidak semua format sitasi membedakan posisi sitasi di awal/tengah kalimat dengan akhir kalimat.
-	Format APA dan MLA membedakan keduanya; format IEEE dan ACM tidak.
-	\begin{itemize}
-		\item Jika format yang digunakan membedakan posisi sitasi, gunakan \code{\bslash{}cite} untuk sitasi dalam kalimat dan \code{\bslash{}citep} untuk sitasi dengan kurung di akhir kalimat.
-		\item Jika format yang digunakan tidak membedakan posisi sitasi, cukup gunakan \code{\bslash{}cite} di semua posisi.
-	\end{itemize}
-\end{enumerate}
-
-
-%-----------------------------------------------------------------------------%
-\section{Membuat Daftar Istilah (Glosarium)}
-\label{sec:glossary}
-% Hal baru di template 2017
-%-----------------------------------------------------------------------------%
-Daftar istilah atau glosarium adalah daftar kata atau frasa yang digunakan dalam dokumen beserta definisinya.
-Daftar frasa tersebut bisa berupa istilah, atau berupa singkatan/akronim.
-Template ini sudah menggunakan \f{library} \code{glossaries}.
-Berikut adalah langkah-langkah untuk mendefinisikan istilah baru atau singkatan/akronim baru dan menggunakannya dalam dokumen.
-
-\subsection{Menambahkan Istilah atau Akronim Baru}
-Untuk menambahkan istilah atau akronim baru, buka berkas \code{config/glossary.tex}
-dan tambahkan definisi istilah atau akronim baru menggunakan perintah \code{\bslash{}newglossaryentry} atau \code{\bslash{}newacronym}.
-
-\begin{lstlisting}[language={[latex]tex}, caption=Contoh definisi istilah baru, label=code:newTerm]
-\newglossaryentry{latex}{
-	name={\LaTeX},
-	description={A document preparation system for high-quality typesetting}
-}
-\end{lstlisting}
-
-Pada \lst~\ref{code:newTerm}, ditunjukkan bahwa \code{\bslash{}newglossaryentry} memiliki 3 argumen, yaitu:
-\begin{itemize}
-	\item Argumen \f{positional} pertama: Merupakan kode panggilan untuk istilah tersebut.
-		Kode tersebut yang nanti akan digunakan untuk memanggil istilah tersebut dalam dokumen.
-	\item Argumen \f{keyword} \code{name}: Merupakan istilah yang akan dicetak ke dalam dokumen jika definisi ini dipanggil.
-		Contoh: Jika \code{\bslash{}gls\{latex\}} dipanggil, maka yang akan dicetak adalah \gls{latex}.
-	\item Argumen \f{keyword} \code{description}: Definisi (deskripsi) dari istilah tersebut.
-		Deskripsi tersebut nantinya akan muncul di halaman Daftar Istilah.
-\end{itemize}
-
-\begin{lstlisting}[language={[latex]tex}, caption=Contoh definisi singkatan/akronim baru, label=code:newAcronym]
-\newacronym{pdf}{PDF}{Portable Document Format}
-\end{lstlisting}
-
-Pada \lst~\ref{code:newAcronym}, ditunjukkan bahwa \code{\bslash{}newacronym} memiliki 3 argumen, yaitu:
-\begin{itemize}
-	\item Argumen pertama: Merupakan kode panggilan untuk akronim tersebut.
-	\item Argumen kedua:
-		Merupakan akronim (dalam bentuk singkatan) yang akan dicetak ke dalam dokumen jika definisi ini dipanggil menggunakan \code{\bslash{}acrshort}.
-		Contoh: Jika \code{\bslash{}acrshort\{pdf\}} dipanggil, maka yang akan dicetak adalah \acrshort{pdf}.
-	\item Argumen ketiga:
-		Kepanjangan dari akronim tersebut.
-		Kepanjangan ini akan dicetak ke dalam dokumen jika definisi ini dipanggil menggunakan \code{\bslash{}acrlong} atau \code{\bslash{}acrfull}.
-		Contoh:
-		\begin{itemize}
-			\item \code{\bslash{}acrlong\{pdf\}} akan mencetak \acrlong{pdf}.
-			\item \code{\bslash{}acrfull\{pdf\}} akan mencetak \acrfull{pdf}.
-		\end{itemize}
-\end{itemize}
-
-\subsection{Menggunakan Istilah atau Akronim dalam Dokumen}
-Setelah mendefinisikan istilah atau akronim, gunakan perintah \code{\bslash{}gls}, \code{\bslash{}glspl}, \code{\bslash{}acrshort}, \code{\bslash{}acrlong}, atau \code{\bslash{}acrfull} untuk menggunakannya di dalam dokumen. Contoh:
-
-\begin{lstlisting}[language={[latex]tex}, caption=Contoh penggunaan istilah atau akronim dalam dokumen, label=code:useTerm]
-\gls{latex} adalah sistem persiapan dokumen untuk pengetikan berkualitas tinggi.
-\acrfull{pdf} adalah format berkas yang digunakan untuk representasi dokumen dua dimensi.
-\acrlong{pdf} merupakan format berkas yang dibuat oleh Adobe.
-\acrshort{pdf} dapat di-\f{edit} menggunakan Adobe Acrobat.
-\end{lstlisting}
-
-\lst~\ref{code:useTerm} akan menghasilkan kalimat berikut:
-
-\begin{tabular}{| p{\linewidth} |}
-	\hline
-	\gls{latex} adalah sistem persiapan dokumen untuk pengetikan berkualitas tinggi.
-	\acrfull{pdf} adalah format berkas yang digunakan untuk representasi dokumen dua dimensi.
-	\acrlong{pdf} merupakan format berkas yang dibuat oleh Adobe.
-	\acrshort{pdf} dapat di-\f{edit} menggunakan Adobe Acrobat. \\
-	\hline
-\end{tabular}
-\vspace{0.2cm}
-
-
-%-----------------------------------------------------------------------------%
-\section{Memasukan Berkas PDF}
-\label{sec:pdf}
-%-----------------------------------------------------------------------------%
-Untuk memasukan berkas \acrfull{pdf} dapat menggunakan perintah \code{\bslash{}inpdf} yang menerima satu buah argumen.
-Argumen ini berisi nama berkas yang akan digabungkan dalam laporan.
-\acrshort{pdf} yang dimasukan dengan cara ini akan memiliki header dan footer seperti pada halaman lainnya.
-
-\inpdf{assets/pdfs/include}
-
-Cara lain untuk memasukan \acrshort{pdf} adalah dengan menggunakan perintah \code{\bslash{}putpdf} dengan satu argumen yang berisi nama berkas pdf.
-Berbeda dengan perintah sebelumnya, \acrshort{pdf} yang dimasukan dengan cara ini tidak akan memiliki footer atau header seperti pada halaman lainnya.
-
-\putpdf{assets/pdfs/include}
-
-
-%-----------------------------------------------------------------------------%
-\section{Memberikan Catatan}
-\label{sec:note}
-%-----------------------------------------------------------------------------%
-Ada dua perintah untuk memberikan catatan penulisan dalam dokumen yang sedang dikerjakan, yaitu:
-\begin{itemize}
-	\item \code{\bslash{}todo} \\
-	Contoh: \\
-	\noindent\hspace{-1em}\todo{Contoh bentuk todo.}
-	\item \code{\bslash{}todoCite} \\
-	Contoh: \todoCite
-\end{itemize}
-
-
-%-----------------------------------------------------------------------------%
-\section{\f{Layoutting} Tingkat Lanjut}
-\label{sec:advancedLayoutting}
-% Hal baru di template 2017
-%-----------------------------------------------------------------------------%
-
-%-----------------------------------------------------------------------------%
-\subsection{Menambahkan Tabel/Gambar Panjang secara Lanskap}
-\label{sec:landscape}
-% Hal baru di template 2017
-%-----------------------------------------------------------------------------%
-Untuk memasukkan tabel atau gambar yang ukurannya cukup panjang ke samping, konten tersebut bisa disajikan dengan orientasi \f{landscape}.
-Caranya cukup mudah, yaitu dengan menambahkan \code{\bslash{}begin\{UIlandscape\}} di sebelum konten dan \code{\bslash{}end\{UIlandscape\}} di setelah konten.
-Format ini kompatibel juga dengan \code{longtable} untuk tabel yang panjang dan lebar. Contoh penggunaannya adalah pada \tab~\ref{tab:longTableLandscape}.
-
-\begin{UIlandscape}
-\begingroup
-\setlength{\tabcolsep}{2pt}
-\scriptsize
-\begin{longtable}{ | l | l | l | l | l | l | l | l | l | l | l | l | l | l | }
-	\captionsource{Contoh Tabel: Data Kasus COVID-19 di Asia, 14 September 2020}{\url{https://worldometers.info/coronavirus}}
-	\label{tab:longTableLandscape} \\
-	\hline
-	\multirow{2}{*}{\#} & \multirow{2}{*}{Country, Other} & \multicolumn{2}{|c}{Cases} & \multicolumn{2}{|c}{Deaths} & \multicolumn{2}{|c|}{Recovered} & \multirow{2}{*}{Active} & \multirow{2}{*}{Critical} & \multicolumn{3}{|c|}{.../1M pop} & \multirow{2}{*}{Population} \\
-	& & Total & New & Total & New & Total & New & & & Tot Cases & Deaths & Tests & \\ \hline
-	\endfirsthead % batas akhir header yang akan muncul di halaman pertama
-	\captionsourcecont{Contoh Tabel: Data Kasus COVID-19 di Asia, 14 September 2020}{\url{https://worldometers.info/coronavirus}} \\
-	\hline
-	\multirow{2}{*}{\#} & \multirow{2}{*}{Country, Other} & \multicolumn{2}{|c}{Cases} & \multicolumn{2}{|c}{Deaths} & \multicolumn{2}{|c|}{Recovered} & \multirow{2}{*}{Active} & \multirow{2}{*}{Critical} & \multicolumn{3}{|c|}{.../1M pop} & \multirow{2}{*}{Population} \\
-	& & Total & New & Total & New & Total & New & & & Tot Cases & Deaths & Tests & \\ \hline
-	\endhead % batas akhir header yang akan muncul di halaman berikutnya
-	1 & India & 4850887 & 5884 & 79784 & 30 & 3780107 & 3063 & 990996 & 8944 & 3508 & 58 & 41395 & 1382752528 \\ \hline
-	2 & Iran & 404648 & 2619 & 23313 & 156 & 348013 & 1771 & 33322 & 3798 & 4805 & 277 & 42594 & 84209239 \\ \hline
-	3 & Bangladesh & 339332 & 1812 & 4759 & 26 & 243155 & 2512 & 91418 &  & 2056 & 29 & 10560 & 165021623 \\ \hline
-	4 & Saudi Arabia & 325651 &  & 4268 &  & 302870 &  & 18513 & 1326 & 9325 & 122 & 163863 & 34922248 \\ \hline
-	5 & Pakistan & 302020 & 539 & 6383 & 4 & 289806 & 377 & 5831 & 551 & 1362 & 29 & 13388 & 221741906 \\ \hline
-	6 & Turkey & 291162 &  & 7056 &  & 258833 &  & 25273 & 1267 & 3445 & 83 & 100796 & 84522503 \\ \hline
-	7 & Iraq & 290309 &  & 8014 &  & 224705 &  & 57590 & 546 & 7186 & 198 & 46610 & 40399964 \\ \hline
-	8 & Philippines & 265888 & 4699 & 4630 & 259 & 207504 & 249 & 53754 & 1048 & 2420 & 42 & 28018 & 109874163 \\ \hline
-	9 & Indonesia & 221523 & 3141 & 8841 & 118 & 158405 & 3395 & 54277 &  & 808 & 32 & 9751 & 274108479 \\ \hline
-	10 & Israel & 156823 & 1219 & 1126 & 7 & 115128 & 130 & 40569 & 529 & 17050 & 122 & 297533 & 9197590 \\ \hline
-	11 & Qatar & 121740 &  & 205 &  & 118682 &  & 2853 & 37 & 43358 & 73 & 246111 & 2807805 \\ \hline
-	12 & Kazakhstan & 106855 & 52 & 1634 &  & 100627 & 12 & 4594 & 221 & 5677 & 87 & 136625 & 18821980 \\ \hline
-	13 & Kuwait & 94764 &  & 560 &  & 84995 &  & 9209 & 94 & 22124 & 131 & 157765 & 4283219 \\ \hline
-	14 & Oman & 90222 & 476 & 790 & 10 & 83928 & 157 & 5504 & 171 & 17580 & 154 & 60252 & 5131974 \\ \hline
-	15 & China & 85194 & 10 & 4634 &  & 80415 & 16 & 145 & 2 & 59 & 3 & 111163 & 1439323776 \\ \hline
-	16 & UAE & 79489 &  & 399 &  & 69451 &  & 9639 &  & 8017 & 40 & 819752 & 9914483 \\ \hline
-	17 & Japan & 75218 &  & 1439 &  & 66899 &  & 6880 & 180 & 595 & 11 & 13576 & 126395837 \\ \hline
-	18 & Bahrain & 60307 &  & 212 &  & 53681 &  & 6414 & 29 & 35209 & 124 & 731472 & 1712845 \\ \hline
-	19 & Singapore & 57454 & 48 & 27 &  & 56764 &  & 663 &  & 9805 & 5 & 389287 & 5859703 \\ \hline
-	20 & Nepal & 54159 &  & 345 &  & 38697 &  & 15117 &  & 1852 & 12 & 28745 & 29240966 \\ \hline
-	21 & Uzbekistan & 47620 & 333 & 394 & 4 & 44002 & 136 & 3224 & 246 & 1419 & 12 & 41050 & 33566409 \\ \hline
-	22 & Armenia & 45969 & 107 & 919 & 3 & 41693 & 34 & 3357 &  & 15507 & 310 & 81279 & 2964385 \\ \hline
-	23 & Kyrgyzstan & 44928 & 47 & 1063 &  & 41023 & 101 & 2842 & 24 & 6864 & 162 & 40900 & 6545664 \\ \hline
-	24 & Afghanistan & 38772 & 56 & 1425 & 5 & 32073 & 435 & 5274 & 93 & 992 & 36 & 2741 & 39100693 \\ \hline
-	25 & Azerbaijan & 38327 &  & 562 &  & 35756 &  & 2009 &  & 3773 & 55 & 98716 & 10157722 \\ \hline
-	26 & Palestine & 30574 &  & 221 &  & 20082 &  & 10271 &  & 5966 & 43 & 66248 & 5124685 \\ \hline
-	27 & Lebanon & 24310 &  & 241 &  & 8334 &  & 15735 & 113 & 3565 & 35 & 94995 & 6819062 \\ \hline
-	28 & S. Korea & 22285 & 109 & 363 & 5 & 18489 & 263 & 3433 & 157 & 435 & 7 & 41948 & 51278298 \\ \hline
-	29 & Malaysia & 9946 & 31 & 128 &  & 9203 & 7 & 615 & 11 & 307 & 4 & 42286 & 32449426 \\ \hline
-	30 & Maldives & 9173 &  & 32 &  & 7326 &  & 1815 & 12 & 16911 & 59 & 240315 & 542438 \\ \hline
-	31 & Tajikistan & 9049 &  & 72 &  & 7816 &  & 1161 &  & 945 & 8 &  & 9579764 \\ \hline
-	32 & Syria & 3540 &  & 155 &  & 842 &  & 2543 &  & 201 & 9 &  & 17583867 \\ \hline
-	33 & Thailand & 3475 & 2 & 58 &  & 3312 &  & 105 & 1 & 50 & 0.8 & 10728 & 69836028 \\ \hline
-	34 & Jordan & 3314 &  & 24 &  & 2206 &  & 1084 & 13 & 324 & 2 & 95814 & 10223646 \\ \hline
-	35 & Sri Lanka & 3234 &  & 12 &  & 3005 & 9 & 217 &  & 151 & 0.6 & 11844 & 21431662 \\ \hline
-	36 & Myanmar & 3015 & 83 & 24 & 4 & 699 &  & 2292 &  & 55 & 0.4 & 3518 & 54484197 \\ \hline
-	37 & Georgia & 2392 & 165 & 19 &  & 1369 &  & 1004 &  & 600 & 5 & 118041 & 3987576 \\ \hline
-	38 & Yemen & 2011 &  & 583 &  & 1212 &  & 216 &  & 67 & 19 &  & 29955256 \\ \hline
-	39 & Cyprus & 1526 &  & 22 &  & 1281 &  & 223 & 2 & 1262 & 18 & 274810 & 1209149 \\ \hline
-	40 & Vietnam & 1063 &  & 35 &  & 918 &  & 110 &  & 11 & 0.4 & 10348 & 97516308 \\ \hline
-	41 & Taiwan & 499 & 1 & 7 &  & 476 & 1 & 16 &  & 21 & 0.3 & 3770 & 23825661 \\ \hline
-	42 & Mongolia & 311 &  &  &  & 300 & 2 & 11 & 1 & 95 &  & 18720 & 3288830 \\ \hline
-	43 & Cambodia & 275 &  &  &  & 274 &  & 1 &  & 16 &  & 6926 & 16765404 \\ \hline
-	44 & Bhutan & 245 & 1 &  &  & 161 & 2 & 84 &  & 317 &  & 151934 & 773324 \\ \hline
-	45 & Brunei & 145 &  & 3 &  & 139 &  & 3 &  & 331 & 7 & 124633 & 438328 \\ \hline
-	46 & Timor-Leste & 27 &  &  &  & 25 &  & 2 &  & 20 &  & 3888 & 1323423 \\ \hline
-	47 & Laos & 23 &  &  &  & 22 & 1 & 1 &  & 3 &  & 6138 & 7296716 \\ \hline
-\end{longtable}
-\endgroup
-\end{UIlandscape}
-
-%-----------------------------------------------------------------------------%
-\subsection{\f{Alignment} dan \f{Word Wrapping} pada Tabel}
-\label{sec:cellAlignmentAndWordWrap}
-% Hal baru di template 2017
-%-----------------------------------------------------------------------------%
-Tabel pada \f{template} ini mendukung \f{word wrapping}, dengan \f{alignment} sesuai yang diinginkan.
-Karakter \f{alignment} dapat ditambahkan pada konfigurasi tabel, contohnya adalah: \code{\bslash{}begin\{tabular\}\{|P{0.5\bslash{}textwidth}|p\{0.4\bslash{}textwidth\}|\}}.
-
-\begin{itemize}
-	\item \code{p} untuk \f{alignment} \f{justified} atas dengan \f{word wrapping}.
-	\item \code{m} untuk \f{alignment} \f{justified} tengah dengan \f{word wrapping}.
-	\item \code{b} untuk \f{alignment} \f{justified} bawah dengan \f{word wrapping}.
-	\item \code{P} untuk \f{alignment} kiri-atas.
-	\item \code{L} untuk \f{alignment} kiri-tengah.
-	\item \code{B} untuk \f{alignment} kiri-bawah.
-	\item \code{U} untuk \f{alignment} tengah-atas.
-	\item \code{C} untuk \f{alignment} tengah-tengah.
-	\item \code{O} untuk \f{alignment} tengah-bawah.
-	\item \code{E} untuk \f{alignment} kanan-atas.
-	\item \code{R} untuk \f{alignment} kanan-tengah.
-	\item \code{T} untuk \f{alignment} kanan-bawah.
-\end{itemize}
-
-Contoh pemanfaatan \f{alignment} dan \f{word-wrapping} pada suatu tabel lebar dapat dilihat pada \tab~\ref{tab:cellAlignmentWrapping}.
-
-\input{assets/codes/tutorial/3-cellAlignmentWrapping.tex}
-
-Kode yang menyusun \tab~\ref{tab:cellAlignmentWrapping} terlihat pada \lst~\ref{code:cellAlignmentWrapping}.
-
-\lstinputlisting[language=TeX, caption=Kode untuk \tab~\ref{tab:cellAlignmentWrapping}, label=code:cellAlignmentWrapping]{assets/codes/tutorial/3-cellAlignmentWrapping.tex}
-
-
-%-----------------------------------------------------------------------------%
-\section{Daftar Isi atau Daftar Konten Lainnya}
-\label{sec:tableOfContent}
-%-----------------------------------------------------------------------------%
-
-%-----------------------------------------------------------------------------%
-\subsection{Menambahkan Konten ke Daftar Isi/Lampiran Secara Manual}
-\label{sec:addTocEntry}
-% Hal baru di template 2017
-%-----------------------------------------------------------------------------%
-Terkadang ada kebutuhan untuk memasukan kata-kata tertentu kedalam Daftar Isi.
-Perintah \code{\bslash{}addChapter} dapat digunakan untuk judul bab dalam Daftar Isi.
-Contohnya dapat dilihat pada berkas \code{thesis.tex}.
-
-Untuk menulis satu judul lampiran beserta isinya, gunakan \f{environment} \code{lampiranBab} yang disediakan oleh \f{template}.
-\f{Environment} ini secara otomatis mencatat lampiran ke Daftar Lampiran, memberikan nomor urut, serta menampilkan judul lampiran di sudut kanan atas setiap halaman.
-Pada halaman kedua dan seterusnya dari lampiran yang sama, sufiks \f{(lanjutan)} (atau \f{(continued)} untuk laporan berbahasa Inggris) ditambahkan secara otomatis.
-Contoh penggunaan:
-\begin{lstlisting}[language={[LaTeX]TeX}]
-\begin{lampiranBab}{Judul Lampiran Anda}
-\label{appendix:namaLabel}
-Isi lampiran di sini...
-\end{lampiranBab}
-\end{lstlisting}
-Untuk mereferensikan lampiran ini dari isi bab, gunakan \code{\bslash{}apdx\~\bslash{}ref\{appendix:namaLabel\}}.
-Perintah \code{\bslash{}addappendix} masih tersedia untuk kasus yang tidak membutuhkan mekanisme header berjalan, namun penggunaan \code{lampiranBab} lebih dianjurkan karena lebih lengkap.
-Kedua perintah dan \f{environment} ini akan menambahkan entri baru setingkat sebuah bab (\f{chapter}) ke Daftar Lampiran.
-
-%-----------------------------------------------------------------------------%
-\subsection{Menambahkan Daftar Konten \f{Custom}}
-\label{sec:addCustomContentList}
-%-----------------------------------------------------------------------------%
-Jika dibutuhkan, daftar objek dengan jenis atau tujuan tertentu bisa ditambahkan ke dalam laporan.
-Misalkan, dibutuhkan sebuah "Daftar Aturan Transformasi" khusus untuk grafik-grafik yang menggambarkan aturan \f{transpiling} antar bahasa pemrograman.
-Sejak versi 3.0.0, cara yang dianjurkan adalah menggunakan perintah \code{\bslash{}newUIlist} yang disediakan oleh kelas:
-
-\begin{lstlisting}[language={[LaTeX]TeX}, caption=Mendefinisikan daftar konten \f{custom} dengan \code{\textbackslash{}newUIlist}, label=code:newUIlist]
-% \newUIlist{ext}{commandbase}{singularlabel}{listname}
-%   ext         : ekstensi berkas auxiliary (unik, 3--5 huruf)
-%   commandbase : basis nama perintah LaTeX (huruf kecil, tanpa spasi)
-%   singularlabel : teks nama satu objek
-%   listname    : judul halaman daftar
-%
-% Contoh: Daftar Aturan Transformasi
-\newUIlist{lotr}{transformationrule}{Aturan Transformasi}
-          {Daftar Aturan Transformasi}
-\end{lstlisting}
-
-Perintah di atas, dipanggil di \f{preamble} \code{thesis.tex} atau di \code{config/settings.tex}, secara otomatis mendefinisikan:
-\begin{itemize}
-	\item \code{\bslash{}transformationrule}: mengembalikan teks "Aturan Transformasi".
-	\item \code{\bslash{}listoftransformationrule}: mencetak halaman daftar.
-	\item \code{\bslash{}captiontransformationrule\{judul\}}: menambahkan \f{caption} sekaligus mendaftarkan objek ke daftar.
-	\item \code{\bslash{}captionsourcetransformationrule\{judul\}\{sumber\}}: sama seperti \code{\bslash{}captiontransformationrule\{judul\}}, namun dengan keterangan sumber.
-	\item \code{\bslash{}captiontransformationrulecont\{judul\}}: \f{caption} sambungan (untuk tabel lintas halaman).
-	\item \code{\bslash{}captionsourcetransformationrulecont\{judul\}\{sumber\}}: \f{caption} sambungan dengan sumber.
-\end{itemize}
-
-Halaman daftar tersebut akan otomatis dicetak oleh \code{\bslash{}makefrontmatter}, sehingga tidak perlu ada perintah tambahan setelah daftar didefinisikan.
-
-Seperti daftar bawaan lain, halaman ini juga memperhatikan nilai dari \code{\bslash{}minimumListEntries}: jika belum ada cukup entri di daftar tersebut, halaman tidak akan dicetak.
-
-Untuk \f{cross-reference} ke objek tertentu, gunakan \code{\bslash{}label} dan \code{\bslash{}ref} dengan konvensi bebas.
-Misalnya:
-\begin{lstlisting}[language={[LaTeX]TeX}]
-\begin{figure}[htbp]
-  \centering
-  \includegraphics{assets/pics/my-rule.pdf}
-  \captiontransformationrule{Nama aturan transformasi}
-  \label{trfrule:namaaturan}
-\end{figure}
-
-% Di isi teks:
-Seperti terlihat pada \transformationrule~\ref{trfrule:namaaturan}, ...
-\end{lstlisting}
-
-Dengan perintah-perintah yang telah didefinisikan oleh \code{\bslash{}newUIlist}, objek "Aturan Transformasi" bisa dibuat menggunakan fungsi \f{caption}
-seperti \code{\bslash{}captiontransformationrule} atau \code{\bslash{}captionsourcetransformationrule}.
-Contoh penggunaan \f{caption} tersebut dapat dilihat pada \transformationrule~\ref{trfrule:makaraTransform}.
-
-\begin{figure}[htbp]
+\begin{figure}
 	\centering
-	\begin{tikzpicture}[start chain=going right,nodes={on chain,join},
-		every join/.style={-latex},node distance=2em]
-		\node{\includegraphics[width=2.5 cm]{uithesis-makara-kuning.png}};
-		\node{\includegraphics[width=2.5 cm]{uithesis-makara.png}};
+	\begin{tikzpicture}[
+		node distance=0.55cm,
+		box/.style={rectangle, rounded corners=3pt, draw, align=center, minimum height=0.8cm, text width=5.6cm, font=\small},
+		term/.style={rectangle, rounded corners=8pt, draw, align=center, minimum height=0.7cm, text width=2.4cm, font=\small},
+		arr/.style={-{Stealth[length=2.2mm]}, thick}
+	]
+		\node[term] (mulai) {Mulai};
+		\node[box, below=of mulai] (lit) {Studi literatur dan penentuan spesifikasi serta asumsi};
+		\node[box, below=of lit] (hw) {Perhitungan dan perancangan perangkat keras (skematik dan \gls{pcb})};
+		\node[box, right=0.9cm of hw, text width=4.6cm] (ctl) {Perancangan kendali dan simulasi};
+		\node[box, below=of hw] (rakit) {Fabrikasi, perakitan, dan inspeksi};
+		\node[box, below=of rakit] (ujihw) {Pengujian perangkat keras bertahap (firmware minimal)};
+		\node[box, right=0.9cm of ujihw, text width=4.6cm] (fw) {Implementasi firmware \gls{foc}};
+		\node[box, below=of ujihw] (ab) {Pengujian A/B: firmware sendiri dan firmware VESC};
+		\node[box, below=of ab] (analisis) {Analisis hasil dan penarikan kesimpulan};
+		\node[term, below=of analisis] (selesai) {Selesai};
+		\draw[arr] (mulai) -- (lit);
+		\draw[arr] (lit) -- (hw);
+		\draw[arr] (lit.east) -| (ctl.north);
+		\draw[arr] (hw) -- (rakit);
+		\draw[arr] (rakit) -- (ujihw);
+		\draw[arr] (ctl.south) -- ++(0,-0.4) -| (fw.north);
+		\draw[arr] (ujihw) -- (ab);
+		\draw[arr] (fw.south) |- (ab.east);
+		\draw[arr] (ab) -- (analisis);
+		\draw[arr] (analisis) -- (selesai);
 	\end{tikzpicture}
-	\captiontransformationrule{Makara berwarna ke hitam-putih}
-	\label{trfrule:makaraTransform}
+	\caption{Alur penelitian}
+	\label{fig:alurPenelitian}
 \end{figure}
 
 
 %-----------------------------------------------------------------------------%
-\section{Membuat Variabel atau Perintah Baru}
-\label{sec:newCommand}
+\section{Spesifikasi Sistem dan Asumsi}
+\label{sec:spesifikasi}
 %-----------------------------------------------------------------------------%
-Dalam \gls{latex}, variabel atau perintah baru bisa ditambahkan untuk membantu penulisan laporan.
-Sebenarnya variabel dalam \gls{latex}~merupakan perintah, namun tanpa argumen, contohnya adalah \code{\bslash{}kucing}.
-Variabel dapat menyimpan suatu nilai teks.
-Sedangkan, suatu perintah pada \gls{latex}~sifatnya dapat menerima argumen dan mengolah argumen tersebut sesuai dengan kode yang didefinisikan di dalamnya.
-Contoh dari penggunaan perintah adalah \code{\bslash{}section\{Membuat Variabel atau Perintah Baru\}}.
+\tab~\ref{tab:spesifikasi} merangkum spesifikasi target dan asumsi yang dipakai pada perhitungan.
+Sebagian nilai merupakan usulan yang ditetapkan penulis dan akan diverifikasi.
 
-Ada dua perintah yang dapat digunakan untuk membuat variabel baru, yaitu:
-\begin{itemize}
-	\item \code{\bslash{}Var} \\
-	Digunakan untuk membuat variabel baru, namun setiap kata yang diberikan akan diproses dahulu menjadi huruf kapital. \\
-	Contoh: jika perintahnya adalah \code{\bslash{}Var\{\bslash{}kucingBesar\}\{Areng\}}, ketika perintah \code{\bslash{}kucingBesar} dipanggil, yang akan muncul adalah ARENG.
-	\item \code{\bslash{}var} \\
-	Digunakan untuk membuat variabel baru tanpa mengubah \f{case} dari teks. \\
-	Contoh: jika perintahnya adalah \code{\bslash{}var\{\bslash{}kucingKecil\}\{Areng\}}, ketika perintah \code{\bslash{}kucingKecil} dipanggil, yang akan muncul adalah Areng.
-\end{itemize}
-
-Membuat variabel baru sebaiknya dilakukan pada berkas \code{config/settings.tex}.
-Beberapa variabel yang terkait dengan metadata skripsi seperti judul, tanggal pengesahan, nama penulis, dsb. juga telah tersedia dalam \code{config/settings.tex} untuk dikonfigurasi.
-
-Selain membuat variabel baru, membuat perintah baru dalam kasus tertentu diperlukan dalam melakukan \f{formatting}.
-Terdapat dua perintah untuk membuat suatu perintah baru yang nantinya bisa menerima argumen, yaitu:
-\begin{itemize}
-	\item \code{\bslash{}newcommand} \\
-	Digunakan untuk membuat perintah yang benar-benar baru. Beberapa contohnya adalah:
-	\begin{itemize}
-		\item \code{\bslash{}newcommand\{\bslash{}sumber\}[2]\{\bslash{}textbf\{\#1: \}\bslash{}texttt\{\#2\}\}} akan membuat perintah \code{\bslash{}sumber} yang menerima dua argumen dan akan mencetak tulisan dengan format tertentu.
-		Sehingga, ketika perintah \code{\bslash{}sumber\{Disadur dari\}\{Cimung\}} dipanggil, yang akan muncul adalah \bo{Disadur dari: }\code{Cimung}.
-		\item \code{\bslash{}newcommand\{\bslash{}kucing\}[0]\{Uyik\}} akan membuat perintah \code{\bslash{}kucing}, tanpa argumen.
-		Ketika perintah \code{\bslash{}kucing} dipanggil, yang akan muncul adalah Uyik.
-	\end{itemize}
-	\item \code{\bslash{}renewcommand} \\
-	Digunakan untuk mendefinisikan ulang perintah yang sudah ada.
-	Contohnya adalah, jika sudah ada perintah \code{\bslash{}sumber} yang menerima dua argumen, maka bisa didefinisikan ulang seperti ini: \code{\bslash{}renewcommand\{\bslash{}sumber\}\{\bslash{}textbf\{\#1: \bslash{}texttt\{\#2\}\}\}}.
-	Sehingga, ketika perintah \code{\bslash{}sumber\{Disadur dari\}\{Cimung\}} dipanggil, yang akan muncul adalah \bo{Disadur dari: \code{Cimung}}.
-\end{itemize}
-
-Membuat perintah baru sebaiknya dilakukan pada berkas \code{uithesis.cls}.
-Berkas \code{uithesis.cls} adalah berkas kelas \LaTeX~utama untuk \f{template} tugas akhir ini.
-Berkas itu memuat semua konfigurasi yang dibutuhkan agar dokumen sesuai dengan Peraturan Rektor UI, termasuk perintah-perintah bantu yang tersedia untuk pengguna.
-
-Jika perubahan ini dirasa penting untuk disertakan dalam \f{template}, silakan \f{fork} repositori \f{template} ini di \url{https://gitlab.com/ichlaffterlalu/latex-ta-ui}, lalu ajukan \f{merge request} terhadap \f{branch} utama.
+\begin{table}
+	\centering
+	\small
+	\caption{Spesifikasi target dan asumsi perancangan}
+	\label{tab:spesifikasi}
+	\begin{tabular}{| p{4.6cm} | p{3.4cm} | p{4.6cm} |}
+		\hline
+		\bo{Parameter} & \bo{Nilai} & \bo{Keterangan} \\
+		\hline
+		Daya keluaran inverter ke motor, $P_{out}$ & 5 kW & Kontinu, suhu terkontrol \\
+		\hline
+		Efisiensi inverter, $\eta_{inv}$ & 97\% (asumsi) & Dipakai untuk menghitung daya masukan \\
+		\hline
+		Sumber daya & Baterai \gls{lfp} 24S & Nominal 76,8 V, maksimum 87,6 V \\
+		\hline
+		Rentang tegangan uji $V_{dc}$ & 60--87,6 V & Batas atas dari rating kapasitor 100 V \\
+		\hline
+		Indeks modulasi, $m$ & 0,9 (asumsi) & Pada \equ~\ref{equ:vllMax} \\
+		\hline
+		Faktor daya motor, $\cos\varphi$ & 0,95 (asumsi) & Ganti dengan data motor \f{[todo]} \\
+		\hline
+		Arus puncak singkat & Sampai 150 A (usulan) & Beberapa detik, untuk uji akselerasi \\
+		\hline
+		Frekuensi \gls{pwm}, $f_{sw}$ & 20 kHz (usulan) & Final setelah rugi \f{switching} dan suhu diverifikasi \f{[todo]} \\
+		\hline
+		\f{Dead time} & 100 ns & Resistor DT 10 k$\Omega$ pada UCC21520 \\
+		\hline
+		Suhu casing \gls{mosfet} maksimum & 100~$^\circ$C (usulan) & Pada suhu lingkungan 40~$^\circ$C \\
+		\hline
+		Efisiensi inverter terukur & $\ge$ 95\% (usulan) & Kriteria lulus pengujian \\
+		\hline
+		Tegangan $V_{ds}$ maksimum saat \f{switching} & $\le$ 120 V (usulan) & 80\% dari rating 150 V \\
+		\hline
+	\end{tabular}
+\end{table}
 
 
 %-----------------------------------------------------------------------------%
-\section{Pengaturan \f{Header} dan \f{Footer}}
-\label{sec:fancyhdr}
+\section{Perhitungan dan Perancangan Perangkat Keras}
+\label{sec:rancanganHardware}
 %-----------------------------------------------------------------------------%
-\f{Template} ini menggunakan \f{library} \code{fancyhdr} untuk mengatur \f{header} dan \f{footer}.
-Konfigurasi \code{fancyhdr} pada \f{template} ini terdiri dari empat profil, yaitu \code{empty}, \code{plain}, \code{first-pages}, dan \code{standard}.
-Profil \code{standard} merupakan profil standar untuk konten laporan, yaitu tulisan "Universitas Indonesia" di sisi kanan \f{footer}.
-Profil \code{first-pages} merupakan profil untuk konten depan laporan seperti abstrak, kata pengantar, dsb., yang mengharuskan nomor halaman di tengah \f{footer}.
-Profil \code{plain} dalam \f{template} ini akan selalu digunakan untuk halaman pertama pada setiap bab atau bagian (termasuk daftar isi, abstrak, dsb.), apapun jenis profil yang seharusnya digunakan pada bagian tersebut.
-Sedangkan, profil \code{empty} artinya tidak ada \f{header} dan \f{footer} sama sekali.
+Perangkat keras yang dirancang adalah BESC-Revised R1.1, turunan BESC-G2 \cite{online:besc_g2}.
+\pic~\ref{fig:blokSistem} menunjukkan arsitektur sistem.
+Baterai menyuplai \f{DC-link} dan inverter tiga fasa berisi 24 \gls{mosfet} (6 saklar $\times$ 4 paralel).
+Tiga \f{gate driver} terisolasi UCC21520 menggerakkan masing-masing satu lengan.
+Arus ketiga fasa diukur dengan \f{shunt} dan INA240, sedangkan tegangan bus, suhu \gls{mosfet}, suhu motor, dan sinyal Hall dibaca langsung oleh STM32F405.
+Konverter \f{buck} LTC7801 \cite{online:ltc7801} menurunkan tegangan bus ke rel 12 V, yang kemudian diturunkan ke 5 V dan 3,3 V untuk logika.
 
-Konfigurasi profil dapat dilakukan dengan menggunakan \code{\bslash{}pagestyle\{nama-profil\}}.
-Konfigurasi berlaku seterusnya dari halaman tersebut hingga ada konfigurasi profil berikutnya.
-Sedangkan untuk mendefinisikan sendiri isi \f{header} dan \f{footer} dapat dilakukan dengan perintah \code{\bslash{}fancyhead[....]\{....\}} atau \code{\bslash{}fancyfoot[....]\{....\}}.
-Contohnya, \code{\bslash{}fancyhead[LO,RE]\{Meong\}} akan memberikan teks "Meong" di sisi kiri \f{header} untuk halaman ganjil (\f{odd}), dan di sisi kanan \f{header} untuk halaman genap (\f{even}).
-
-Selain itu, \f{template} ini menyediakan tiga perintah bantu untuk mengatur ulang \f{header} dan \f{footer} ke konfigurasi standar:
-\begin{itemize}
-	\item \code{\bslash{}setoddevenheader}: mengatur \f{header} standar bolak-balik (nomor halaman di kiri/kanan bergantian).
-	\item \code{\bslash{}setoddevenfooter}: mengatur \f{footer} standar bolak-balik (teks "Universitas Indonesia").
-	\item \code{\bslash{}setfirstheaderfooter}: mengatur \f{header}/\f{footer} standar untuk halaman pertama bab (nomor halaman di tengah bawah).
-\end{itemize}
-Ketiga perintah ini berguna untuk mengembalikan konfigurasi \f{header}/\f{footer} ke standar \f{template} setelah ada kustomisasi manual.
+\begin{figure}
+	\centering
+	\begin{tikzpicture}[
+		node distance=0.7cm and 0.9cm,
+		blk/.style={rectangle, draw, rounded corners=2pt, align=center, minimum height=0.9cm, minimum width=2.1cm, font=\scriptsize},
+		sig/.style={-{Stealth[length=2mm]}, thick},
+		pwr/.style={-{Stealth[length=2mm]}, very thick, red!70!black}
+	]
+		\node[blk] (bat) {Baterai \gls{lfp} 24S};
+		\node[blk, right=of bat] (dc) {\f{DC-link}\\(kapasitor)};
+		\node[blk, right=of dc] (inv) {Inverter 3 fasa\\24 \gls{mosfet}};
+		\node[blk, right=of inv] (mot) {Motor \gls{bldc}\\+ sensor Hall};
+		\node[blk, below=1.5cm of dc] (drv) {\f{Gate driver}\\UCC21520 $\times$3};
+		\node[blk, below=1.5cm of inv] (sns) {\f{Shunt} + INA240\\$\times$3};
+		\node[blk, below=1.5cm of mot] (hall) {Hall, $V_{dc}$,\\NTC};
+		\node[blk, below=1.1cm of $(drv)!0.5!(sns)$, minimum width=4cm] (mcu) {\gls{mcu} STM32F405};
+		\draw[pwr] (bat) -- (dc);
+		\draw[pwr] (dc) -- (inv);
+		\draw[pwr] (inv) -- (mot);
+		\draw[sig] (mcu.north -| drv.south) -- (drv.south);
+		\draw[sig] (drv.north) -- (dc.south |- drv.north);
+		\draw[sig] (dc.south |- drv.north) -- ++(0,0.5) -| ([xshift=-0.5cm]inv.south);
+		\draw[sig] (sns.north) -- (inv.south);
+		\draw[sig] (sns.south) -- (sns.south |- mcu.north);
+		\draw[sig] (hall.south) |- (mcu.east);
+		\draw[sig] (mot.south) -- (hall.north);
+		\node[font=\scriptsize, align=center, below=0.1cm of mcu] {PWM, \gls{adc}, \gls{can}, \gls{swd}};
+	\end{tikzpicture}
+	\caption{Arsitektur sistem pengendali. Garis tebal merah menunjukkan jalur daya, garis hitam menunjukkan sinyal}
+	\label{fig:blokSistem}
+\end{figure}
 
 %-----------------------------------------------------------------------------%
-\subsection{Konfigurasi Satu Halaman per Lembar}
-\label{sec:onePerSheet}
+\subsection{Arus Bus dan Arus Fasa}
+\label{sec:hitungArus}
 %-----------------------------------------------------------------------------%
-Peraturan tugas akhir Universitas Indonesia mensyaratkan pencetakan bolak-balik.
-Secara \f{default}, \f{template} ini sudah dikonfigurasi untuk pencetakan bolak-balik (\code{print=twoside}).
-Jika diperlukan pencetakan satu halaman per lembar, tambahkan opsi \code{print=oneside} pada deklarasi \code{\bslash{}documentclass} di \code{thesis.tex}:
-\begin{lstlisting}[language={[LaTeX]TeX}]
-\documentclass[monograph, print=oneside, type=Skripsi, ...]{uithesis}
-\end{lstlisting}
-Kelas akan secara otomatis menyesuaikan penomoran halaman dan konfigurasi \f{header}/\f{footer} untuk mode satu sisi.
+Arus bus dihitung dari daya masukan,
+\begin{align}\label{equ:arusBus}
+	P_{in} = \cfrac{P_{out}}{\eta_{inv}}, \qquad I_{dc} = \cfrac{P_{in}}{V_{dc}}
+\end{align}
+Arus fasa efektif diturunkan dari \equ~\ref{equ:dayaTigaFasa} dengan $V_{LL,rms} = m\,V_{dc}/\sqrt{2}$,
+\begin{align}\label{equ:arusFasaHitung}
+	I_{ph} = \cfrac{P_{out}}{\sqrt{3}\,V_{LL,rms}\,\cos\varphi}
+\end{align}
+\tab~\ref{tab:hitungArus} menunjukkan hasilnya.
+Kasus terburuk terjadi pada tegangan bus terendah (60 V): arus bus sekitar 86 A dan arus fasa efektif sekitar 80 A (puncak sekitar 113 A).
+Seluruh perhitungan komponen berikutnya memakai kasus terburuk ini.
+
+\begin{table}
+	\centering
+	\small
+	\caption{Arus bus dan arus fasa untuk daya keluaran 5 kW ($\eta_{inv}$ = 97\%, $m$ = 0,9, $\cos\varphi$ = 0,95)}
+	\label{tab:hitungArus}
+	\begin{tabular}{| c | c | c | c |}
+		\hline
+		$V_{dc}$ (V) & $I_{dc}$ (A) & $I_{ph,rms}$ (A) & $I_{ph,puncak}$ (A) \\
+		\hline
+		60,0 & 85,9 & 79,6 & 112,5 \\
+		\hline
+		72,0 & 71,6 & 66,3 & 93,8 \\
+		\hline
+		76,8 & 67,1 & 62,2 & 87,9 \\
+		\hline
+		87,6 & 58,8 & 54,5 & 77,1 \\
+		\hline
+	\end{tabular}
+\end{table}
 
 %-----------------------------------------------------------------------------%
-\subsection{Konfigurasi untuk Submisi ke UI-ana}
-\label{sec:uiana}
-% Hal baru di template 2017
+\subsection{Tahap Daya: MOSFET}
+\label{sec:hitungMOSFET}
 %-----------------------------------------------------------------------------%
-Berdasarkan peraturan terkini terkait pengumpulan naskah digital ke UI-ana, \f{header} dan \f{footer} perlu dihapus.
-Sejak versi 3.0.0, hal ini bisa dilakukan tanpa menyunting \code{uithesis.cls} secara langsung.
-Tambahkan perintah berikut di \code{config/settings.tex}:
-\begin{lstlisting}[language={[LaTeX]TeX}]
-\renewcommand{\setfirstheaderfooter}{\fancyhf{}}
-\renewcommand{\setoddevenheader}{\fancyhf{}}
-\renewcommand{\setoddevenfooter}{\fancyhf{}}
-\end{lstlisting}
-Ketiga perintah ini menggantikan seluruh konfigurasi \f{header} dan \f{footer} standar \f{template} dengan halaman yang bersih.
-Tidak ada perubahan lain yang diperlukan pada \code{thesis.tex} atau \code{uithesis.cls}.
+Tahap daya memakai \gls{mosfet} N-kanal 150 V (AOT2500L) \cite{online:aot2500l} dengan $R_{ds(on)}$ sekitar 6,5~m$\Omega$ pada 25~$^\circ$C.
+Setiap saklar terdiri atas empat \gls{mosfet} paralel, dengan resistor gerbang 10~$\Omega$ dan resistor gerbang-\f{source} 10~k$\Omega$ pada tiap \gls{mosfet}.
+Pada suhu persambungan tinggi, $R_{ds(on)}$ diasumsikan naik 1,7 kali menjadi sekitar 11~m$\Omega$ \todo{verifikasi faktor suhu dari kurva \f{datasheet}}.
+Empat paralel memberi resistansi saklar $R_{sw} \approx 2{,}76$~m$\Omega$.
 
-% %-----------------------------------------------------------------------------%
-% \section{Dukungan Multibahasa}
-% \label{sec:multilanguageSupport}
-% % Hal baru di template 2017 (fitur versi beta)
-% %-----------------------------------------------------------------------------%
-% \todo{
-% 	\bo{Fitur ini sedang dalam uji coba.}
-% 	Bagi yang memiliki saran atau ingin menyempurnakan fitur ini, silakan kunjungi repositori GitLab template ini (\url{https://gitlab.com/ichlaffterlalu/latex-ta-ui}), lalu buat Issue atau Merge Request baru.
-% }
+Pada arus sinusoidal, tiap saklar dalam satu lengan menghantar rata-rata separuh siklus, sehingga rugi konduksi satu lengan adalah $I_{ph}^{2} R_{sw}$ dan rugi total tiga lengan adalah
+\begin{align}\label{equ:rugiKonduksiTotal}
+	P_{cond,tot} = 3\,I_{ph}^{2}\,R_{sw}
+\end{align}
+Pada kasus terburuk ($I_{ph}$ = 79,6 A), $P_{cond,tot} \approx 52{,}5$ W, atau sekitar 2,2 W per \gls{mosfet} (24 buah).
+Pada tegangan nominal 76,8 V ($I_{ph}$ = 62,2 A), rugi turun menjadi sekitar 32 W.
 
-% Fitur ini ditujukan bagi yang ingin menggunakan bahasa berkarakter non-alfabet, seperti huruf Arab (Arab, Persia, Uyghur), Mandarin (Traditional, Simplified), Jepang, dan Korea.
-% Selain itu, fitur ini juga mengatur pemenggalan kata (\f{hyphenation}) untuk beberapa bahasa asing seperti Perancis, Jerman, dan Belanda.
-% Untuk mengaktifkan fitur ini, diperlukan modifikasi pada \code{uithesis.sty} pada bagian \bo{Multi-Language Support}.
-% Untuk mengaktifkan atau menonaktifkan dukungan bahasa, dapat dengan melakukan \f{commenting} atau \f{uncommenting} bagian yang terkait.
-% Jika dukungan terhadap suatu bahasa tidak diperlukan, disarankan untuk menonaktifkan konfigurasi bahasa tersebut untuk mempercepat waktu \f{compile}.
-% Sebagai catatan, saat ini dukungan untuk bahasa Arab dan bahasa Jepang/Korea/Mandarin tidak bisa diaktifkan bersamaan.
-% Saat ini, untuk menyediakan contoh pada tutorial, dukungan bahasa Jepang diaktifkan secara \f{default}.
+Rugi \f{switching} dihitung dengan \equ~\ref{equ:rugiSwitching}.
+Nilai $t_r$ dan $t_f$ bergantung pada muatan gerbang dan resistor gerbang \todo{isi dari \f{datasheet} dan ukur pada \f{prototype}}.
+Sebagai perkiraan awal, total rugi \gls{mosfet} adalah 60--80 W.
+Pada suhu lingkungan 40~$^\circ$C dan suhu casing maksimum 100~$^\circ$C, selisih suhu yang diizinkan adalah 60~K.
+Dengan rugi total tersebut, resistansi termal total dari casing ke lingkungan harus $\le$ 0,75--1,0~K/W, sehingga \f{heatsink} diperlukan.
+Margin tegangan: tegangan bus maksimum 87,6 V terhadap rating 150 V memberi rasio 1,71, dan batas $V_{ds}$ saat \f{switching} 120 V (\tab~\ref{tab:spesifikasi}) memberi toleransi \f{overshoot} sekitar 32 V di atas bus maksimum.
 
-% Berikut adalah contoh penggunaan bahasa Jepang (sumber kutipan: \url{https://en.wikipedia.org/wiki/Kimigayo}):
-% \begin{itemize}
-% 	\item Huruf kanji:\\
-% 	\begin{japanese}
-% 		君が代は\\
-% 		千代に八千代に\\
-% 		さざれ石の\\
-% 		いわおとなりて\\
-% 		こけのむすまで
-% 	\end{japanese}
-% 	\item Huruf hiragana:\\
-% 	\begin{japanese}
-% 		きみがよは\\
-% 		ちよにやちよに\\
-% 		さざれいしの\\
-% 		いわおとなりて\\
-% 		こけのむすまで
-% 	\end{japanese}
-% 	\item Huruf katakana:\\
-% 	\begin{japanese}
-% 		キミガヨハ\\
-% 		チヨニヤチヨニ\\
-% 		サザレイシノ\\
-% 		イワオトナリテ\\
-% 		コケノムスマデ
-% 	\end{japanese}
-% 	\item Contoh \f{in-line text}: \begin{japanese}ありがとうございます\end{japanese} artinya "terima kasih".
-% \end{itemize}
+%-----------------------------------------------------------------------------%
+\subsection{Gate Driver, Dead Time, dan Bootstrap}
+\label{sec:hitungGateDriver}
+%-----------------------------------------------------------------------------%
+UCC21520 menetapkan \f{dead time} dari resistor pada pin DT \cite{online:ucc21520}.
+Dengan resistor 10~k$\Omega$ (R72, R73, R75), \f{dead time} adalah sekitar 100 ns (10 ns per k$\Omega$).
+Nilai ini harus lebih panjang daripada waktu mati terburuk gerbang \gls{mosfet} paralel agar tidak terjadi arus tembus; verifikasinya dilakukan dengan mengukur $V_{gs}$ sisi atas dan bawah pada pengujian perangkat keras.
 
-% Untuk penggunaan Simplified Chinese dapat menggunakan \f{environment} \code{simpchinese}.
-% Untuk penggunaan Traditional Chinese dapat menggunakan \f{environment} \code{tradchinese}.
-% Untuk penggunaan bahasa Korea dapat menggunakan \f{environment} \code{korean}.
-% Untuk penggunaan huruf Arab, baik itu untuk bahasa Arab, Persia, maupun Uyghur, dapat mengunjungi tutorial ArabTeX di \url{https://en.wikipedia.org/wiki/ArabTeX}.
-% Sebelum menyalakan dukungan terhadap suatu bahasa, pastikan tersedia \f{font} untuk bahasa terkait di dalam sistem operasi Anda.
+Kapasitor \f{bootstrap} per lengan memakai 4,7~$\mu$F paralel 10~nF dengan dioda Schottky SS1150 dan resistor seri 2,2~$\Omega$.
+Kapasitansi minimum yang dibutuhkan ditentukan dari muatan gerbang total empat \gls{mosfet} $Q_{g,tot} = 4\,Q_g$ dan penurunan tegangan yang diizinkan $\Delta V_{boot}$,
+\begin{align}\label{equ:bootstrap}
+	C_{boot} \ge \cfrac{Q_{g,tot} + I_{q}\,t_{on}}{\Delta V_{boot}}
+\end{align}
+dengan $I_q$ arus diam \f{driver} sisi atas dan $t_{on}$ waktu hidup terpanjang \todo{hitung setelah $Q_g$ dan $t_{on,\max}$ diketahui, lalu bandingkan dengan 4,7~$\mu$F}.
+
+%-----------------------------------------------------------------------------%
+\subsection{Pengukuran Arus Fasa}
+\label{sec:hitungSensingArus}
+%-----------------------------------------------------------------------------%
+Setiap fasa memiliki satu \f{shunt} 0,2~m$\Omega$ 12 W (R18, R63, R80) dan satu INA240A1 dengan gain 20~V/V.
+Dengan \equ~\ref{equ:sensingArus}, sensitivitas pengukuran adalah $G R_s = 20 \times 0{,}2$~m$\Omega$ = 4~mV/A.
+Jika referensi $V_{ref}$ berada di tengah rentang \gls{adc} (1,65 V), rentang pengukuran teoretis adalah $\pm 1{,}65/0{,}004 \approx \pm 412$ A, dan satu \f{count} \gls{adc} 12 bit pada 3,3 V setara $3{,}3/4096/0{,}004 \approx 0{,}20$ A.
+\todo{Verifikasi di skematik bahwa pin REF INA240 dirancang mengarah ke 1,65 V dan ukur nilainya.}
+Rentang praktis lebih kecil karena keterbatasan ayunan keluaran INA240.
+\tab~\ref{tab:shunt} menunjukkan rugi daya \f{shunt} dan keluaran INA240 pada beberapa arus.
+Rugi tertinggi 4,5 W pada 150 A masih jauh di bawah rating 12 W.
+
+\begin{table}
+	\centering
+	\small
+	\caption{Rugi daya \f{shunt} 0,2~m$\Omega$ dan keluaran INA240 (gain 20 V/V)}
+	\label{tab:shunt}
+	\begin{tabular}{| p{3.6cm} | p{2.8cm} | p{2.6cm} | p{3.2cm} |}
+		\hline
+		Arus (A) & Tegangan \f{shunt} (mV) & Rugi $I^2 R_s$ (W) & Simpangan keluaran INA240 (V) \\
+		\hline
+		79,6 (efektif, 60 V) & 15,9 & 1,27 & 0,32 \\
+		\hline
+		112,5 (puncak, 60 V) & 22,5 & 2,53 & 0,45 \\
+		\hline
+		150 & 30,0 & 4,50 & 0,60 \\
+		\hline
+		300 & 60,0 & 18,0 & 1,20 \\
+		\hline
+	\end{tabular}
+\end{table}
+
+Keluaran INA240 melewati filter RC (2,2~k$\Omega$, 270~pF) dengan frekuensi sudut $1/(2\pi \cdot 2{,}2\,\mathrm{k}\Omega \cdot 270\,\mathrm{pF}) \approx 268$ kHz, sebelum masuk \gls{adc}.
+Resolusi ini cukup untuk arus kerja, tetapi pada arus kecil (di bawah sekitar 2--3 A) \f{noise} dan \f{offset} berpengaruh besar sehingga kalibrasi \f{offset} diperlukan.
+
+%-----------------------------------------------------------------------------%
+\subsection{Pengukuran Tegangan Bus dan Suhu}
+\label{sec:hitungSensingTegangan}
+%-----------------------------------------------------------------------------%
+Tegangan bus diukur dengan pembagi 150~k$\Omega$ / 3,24~k$\Omega$ (R19/R20 dan lainnya).
+Faktor pembagian adalah $3{,}24/(150+3{,}24) = 0{,}02114$, sehingga pada bus maksimum 87,6 V tegangan masuk \gls{adc} adalah 1,85 V (aman di bawah 3,3 V), skala penuh sekitar 156 V, dan resolusi sekitar 38 mV per \f{count}.
+Daya pada pembagi adalah $87{,}6^2/153{,}24$~k$\Omega \approx 50$ mW, masih di bawah rating resistor 0805.
+Suhu \gls{mosfet} dibaca dari NTC 10~k$\Omega$ (B = 3380) dengan resistor 10~k$\Omega$, dan suhu motor dibaca dari NTC motor lewat jalur terpisah di konektor motor.
+
+%-----------------------------------------------------------------------------%
+\subsection{Kapasitor DC-Link}
+\label{sec:hitungDCLink}
+%-----------------------------------------------------------------------------%
+\f{DC-link} memakai 11 kapasitor elektrolit 330~$\mu$F/100 V dan 6 kapasitor film 6,8~$\mu$F/100 V, ditambah empat kapasitor keramik 1~$\mu$F/100 V yang dipasang dengan resistor 1~$\Omega$ sebagai \f{snubber}.
+Total kapasitansi sekitar 3670~$\mu$F.
+Arus efektif kapasitor dihitung dengan \equ~\ref{equ:arusKapasitor} untuk $m = 0{,}9$ (sehingga $M = 2m/\sqrt{3} = 1{,}04$) dan $\cos\varphi = 0{,}95$, dan hasilnya adalah $I_{C,rms} \approx 0{,}47\,I_{ph}$.
+Pada kasus terburuk ($I_{ph}$ = 79,6 A), $I_{C,rms} \approx 38$ A.
+Jika terbagi merata pada 11 kapasitor elektrolit, setiap kapasitor menanggung sekitar 3,4 A, yang harus dibandingkan dengan rating arus riaknya \todo{ambil dari \f{datasheet} kapasitor, dan perhitungkan bahwa kapasitor film menanggung sebagian komponen frekuensi tinggi}.
+Margin tegangan kapasitor sempit: bus maksimum 87,6 V terhadap rating 100 V (margin sekitar 14\%), sehingga lonjakan tegangan akibat induktansi parasit harus dibatasi pengukurannya pada uji $V_{ds}$ dan \f{ripple} bus.
+
+%-----------------------------------------------------------------------------%
+\subsection{Busbar, Tembaga PCB, dan Kabel}
+\label{sec:hitungBusbar}
+%-----------------------------------------------------------------------------%
+\gls{pcb} berlapis empat dengan tembaga luar 35~$\mu$m dan tembaga dalam 15~$\mu$m, sehingga hampir seluruh arus bus mengalir melalui \f{busbar} yang disolder pada \gls{pcb}.
+Footprint \f{busbar} pada \gls{pcb} berukuran 3 $\times$ 4 mm dengan panjang 230 mm (penampang 12 mm$^2$) untuk jalur +72 V dan \f{ground}.
+Dengan \equ~\ref{equ:resistansiKonduktor}, resistansi satu \f{busbar} adalah 0,33~m$\Omega$.
+Pada arus bus terburuk 86 A, rugi batas atas adalah sekitar 2,4 W per \f{busbar} dengan kerapatan arus 7,2 A/mm$^2$.
+Rugi sebenarnya lebih kecil karena arus berkurang sepanjang jalur seiring pengambilan arus oleh \gls{mosfet}.
+Sebagai pembanding, tiga kawat tunggal 1,5 mm$^2$ (4,5 mm$^2$) memiliki resistansi 0,88~m$\Omega$, rugi 6,5 W, dan kerapatan arus 19 A/mm$^2$, jauh di atas pedoman 5--8 A/mm$^2$. Jadi kawat tunggal hanya layak jika total penampangnya setara dengan batang 12 mm$^2$ dan lebar pad-nya disesuaikan.
+Kabel fasa dan kabel baterai memakai pad untuk 8 AWG (8,37 mm$^2$); pada arus fasa 80 A efektif, kerapatan arusnya sekitar 9,5 A/mm$^2$, sehingga panjang kabel harus pendek dan suhunya dipantau saat pengujian.
+\todo{Tentukan bahan dan sumber \f{busbar} (tembaga murni atau kawat), dan konfirmasi pemetaan referensi J11--J14 antara skematik dan \gls{pcb}.}
+
+
+%-----------------------------------------------------------------------------%
+\section{Perancangan Kendali dan Firmware}
+\label{sec:rancanganKendali}
+%-----------------------------------------------------------------------------%
+
+%-----------------------------------------------------------------------------%
+\subsection{Struktur Kendali FOC}
+\label{sec:strukturFOC}
+%-----------------------------------------------------------------------------%
+\pic~\ref{fig:blokFOC} menunjukkan struktur \gls{foc} yang dirancang.
+Dua arus fasa (atau ketiganya) diukur, diubah dengan transformasi Clarke dan Park (\equ~\ref{equ:clarke} dan \equ~\ref{equ:park}), lalu dibandingkan dengan acuan $i_d^{*} = 0$ dan $i_q^{*}$ pada dua pengendali \gls{pi}.
+Keluaran berupa tegangan acuan $(v_d, v_q)$ diubah kembali dengan transformasi Park balik, lalu dimodulasi \gls{svpwm} oleh \f{timer} TIM1.
+Sudut $\hat{\theta}_e$ untuk transformasi berasal dari interpolasi sinyal Hall (\equ~\ref{equ:interpolasiHall}).
+
+\begin{figure}
+	\centering
+	\begin{tikzpicture}[
+		node distance=0.6cm and 0.55cm,
+		blk/.style={rectangle, draw, rounded corners=2pt, align=center, minimum height=0.85cm, minimum width=1.6cm, font=\scriptsize},
+		sig/.style={-{Stealth[length=2mm]}, thick}
+	]
+		\node[blk] (ref) {$i_q^{*}$, $i_d^{*}=0$};
+		\node[blk, right=of ref] (pi) {Pengendali\\\gls{pi} $d,q$};
+		\node[blk, right=of pi] (ipark) {Park\\balik};
+		\node[blk, right=of ipark] (svpwm) {\gls{svpwm}\\+ TIM1};
+		\node[blk, right=of svpwm] (inv) {Inverter\\+ motor};
+		\node[blk, below=1.3cm of pi] (park) {Clarke\\+ Park};
+		\node[blk, below=1.3cm of svpwm] (hall) {Interpolasi\\sudut Hall};
+		\node[blk, below=1.3cm of inv] (sens) {Sensor Hall};
+		\node[blk, below=1.3cm of ref] (adc) {\gls{adc}\\$i_a, i_b, i_c$};
+		\draw[sig] (ref) -- (pi);
+		\draw[sig] (pi) -- node[above, font=\tiny]{$v_d, v_q$} (ipark);
+		\draw[sig] (ipark) -- node[above, font=\tiny]{$v_\alpha, v_\beta$} (svpwm);
+		\draw[sig] (svpwm) -- (inv);
+		\draw[sig] (inv.south) -- (sens.north);
+		\draw[sig] (sens.west) -- (hall.east);
+		\draw[sig] (hall.west) -- (park.east);
+		\draw[sig] (park.north) -- node[right, font=\tiny]{$i_d, i_q$} (pi.south);
+		\draw[sig] (adc.east) -- (park.west);
+		\draw[sig] (hall.north) -- node[right, font=\tiny]{$\hat{\theta}_e$} (ipark.south);
+	\end{tikzpicture}
+	\caption{Struktur kendali \gls{foc} dengan estimasi sudut dari sensor Hall}
+	\label{fig:blokFOC}
+\end{figure}
+
+%-----------------------------------------------------------------------------%
+\subsection{Parameter Motor dan Pengaturan Pengendali PI}
+\label{sec:parameterMotor}
+%-----------------------------------------------------------------------------%
+Gain \gls{pi} dihitung dari \equ~\ref{equ:gainPI} dengan bandwidth loop arus $f_{bw} = f_{sw}/20 = 1$ kHz, yaitu $\alpha_c = 2\pi f_{bw} \approx 6283$ rad/s.
+Parameter motor yang diperlukan adalah resistansi $R$, induktansi $L$, jumlah pasang kutub $p$, dan fluks magnet $\lambda_m$ (atau konstanta $k_e$), yang diukur sebelum pengujian (\tab~\ref{tab:parameterMotor}).
+Sebagai ilustrasi saja, motor dengan $L = 50$~$\mu$H dan $R = 20$~m$\Omega$ menghasilkan $K_p = 0{,}31$~V/A dan $K_i = 126$~V/(A$\cdot$s).
+Keluaran pengendali dibatasi pada $V_{dc}/\sqrt{3}$ dengan mekanisme \f{anti-windup}.
+
+\begin{table}
+	\centering
+	\small
+	\caption{Parameter motor yang dibutuhkan}
+	\label{tab:parameterMotor}
+	\begin{tabular}{| p{4.6cm} | p{3.2cm} | p{4.4cm} |}
+		\hline
+		\bo{Parameter} & \bo{Nilai} & \bo{Cara memperoleh} \\
+		\hline
+		Jumlah pasang kutub, $p$ & \f{[isi]} & \f{Datasheet} atau hitung putaran \\
+		\hline
+		Resistansi belitan, $R$ & \f{[isi]} & Pengukuran empat kawat \\
+		\hline
+		Induktansi belitan, $L$ & \f{[isi]} & Pengukuran LCR atau uji \f{step} \\
+		\hline
+		Konstanta \gls{emf}, $k_e$ & \f{[isi]} & Putar motor, ukur \gls{emf} \\
+		\hline
+		Arus dan tegangan nominal & \f{[isi]} & \f{Datasheet} motor \\
+		\hline
+		Momen inersia, $J$ & \f{[isi]} & Estimasi atau uji \\
+		\hline
+	\end{tabular}
+\end{table}
+
+%-----------------------------------------------------------------------------%
+\subsection{Pengaturan Waktu Sampling dan Beban Komputasi}
+\label{sec:timing}
+%-----------------------------------------------------------------------------%
+Dengan $f_{sw}$ = 20 kHz, periode \gls{pwm} adalah 50 $\mu$s, atau sekitar 8400 siklus pada 168 MHz.
+\gls{adc} dipicu oleh \f{timer} pada saat saklar sisi bawah menyala, yaitu di tengah periode agar arus bebas dari \f{noise switching} dan sesuai dengan penjelasan pada Subbab~\ref{sec:teoriSensingArus}.
+Seluruh perhitungan \gls{foc} berjalan dalam satu \gls{isr} per periode \gls{pwm}.
+Target beban komputasi \gls{isr} adalah $\le$ 50\% periode (sekitar 25 $\mu$s), diukur dengan mengubah satu pin saat \gls{isr} dan membacanya dengan osiloskop.
+
+%-----------------------------------------------------------------------------%
+\subsection{Estimasi Sudut dan Penanganan Putaran Rendah}
+\label{sec:rancanganHall}
+%-----------------------------------------------------------------------------%
+Sinyal Hall ditangkap oleh \f{timer} terpisah dalam mode \f{input capture} untuk mendapatkan selang antar transisi $T_{k-1}$ (\equ~\ref{equ:interpolasiHall}).
+Di bawah ambang kecepatan, ketika selang antar transisi terlalu panjang untuk estimasi yang akurat, sudut diambil dari titik tengah sektor Hall dengan arus yang dibatasi.
+Di atas ambang, sudut diinterpolasi.
+Ambang kecepatan ditentukan lewat simulasi dan pengujian \todo{tetapkan nilai ambang setelah simulasi}.
+Kombinasi Hall yang tidak valid (000 atau 111) dianggap kesalahan sensor.
+
+%-----------------------------------------------------------------------------%
+\subsection{Proteksi dan Mesin Keadaan}
+\label{sec:proteksi}
+%-----------------------------------------------------------------------------%
+Firmware dirancang sebagai mesin keadaan: \f{init}, \f{idle}, \f{align/start}, \f{run}, dan \f{fault}.
+Fitur proteksi yang direncanakan ditunjukkan pada \tab~\ref{tab:proteksi}.
+Pin DIS pada UCC21520 dijaga tinggi oleh resistor \f{pull-up} sehingga \gls{mosfet} mati pada kondisi awal ketika mikrokontroler belum aktif.
+
+\begin{table}
+	\centering
+	\small
+	\caption{Proteksi yang dirancang (ambang usulan)}
+	\label{tab:proteksi}
+	\begin{tabular}{| p{3.4cm} | p{3.0cm} | p{2.8cm} | p{3.0cm} |}
+		\hline
+		\bo{Gangguan} & \bo{Sensor} & \bo{Ambang} & \bo{Tindakan} \\
+		\hline
+		Arus lebih (\gls{ocp}) & INA240 (perangkat lunak) & \f{[isi]} A & \gls{pwm} mati, \f{fault} \\
+		\hline
+		Tegangan bus rendah (\gls{uvlo}) & Pembagi bus & 58 V & Matikan keluaran \\
+		\hline
+		Tegangan bus tinggi (\gls{ovlo}) & Pembagi bus & 90 V & Matikan keluaran \\
+		\hline
+		Suhu \gls{mosfet} & NTC & 85 $^\circ$C (\f{derating}), 100 $^\circ$C (mati) & Kurangi arus, lalu mati \\
+		\hline
+		Suhu motor & NTC motor & \f{[isi]} & Kurangi arus, lalu mati \\
+		\hline
+		Sensor Hall tidak valid & Sinyal Hall & Kombinasi 000/111 & \f{Fault} \\
+		\hline
+	\end{tabular}
+\end{table}
+
+%-----------------------------------------------------------------------------%
+\subsection{Simulasi Sebelum Implementasi}
+\label{sec:simulasi}
+%-----------------------------------------------------------------------------%
+Sebelum firmware ditulis, struktur kendali divalidasi lewat simulasi (MATLAB/Simulink atau Python) yang memodelkan motor pada kerangka $dq$ dengan persamaan \equ~\ref{equ:tegFasa}, inverter dengan model rata-rata dan model \f{switching}, serta tundaan sampling satu periode \gls{pwm}.
+Simulasi dipakai untuk (1) menyetel $\alpha_c$ agar \f{overshoot} respons \f{step} $i_q$ rendah, (2) menilai galat sudut interpolasi Hall terhadap sudut sebenarnya selama akselerasi, dan (3) menentukan ambang kecepatan pada Subbab~\ref{sec:rancanganHall}.
+Hasil simulasi menjadi nilai awal firmware dan dibandingkan dengan hasil pengujian pada Bab~\ref{bab:5}.
+\todo{Tetapkan perangkat lunak simulasi dan kriteria penerimaan simulasi (mis.\ \f{overshoot} $\le$ 10\%, $t_r \le$ 1 ms).}
+
+
+%-----------------------------------------------------------------------------%
+\section{Rancangan Eksperimen dan Rencana Pengujian}
+\label{sec:rencanaPengujian}
+%-----------------------------------------------------------------------------%
+
+%-----------------------------------------------------------------------------%
+\subsection{Variabel Penelitian}
+\label{sec:variabel}
+%-----------------------------------------------------------------------------%
+\tab~\ref{tab:variabel} mengelompokkan variabel penelitian.
+Pada uji A/B, hanya firmware yang diubah antar kondisi; semua variabel kontrol dijaga sama agar selisih kinerja dapat dikaitkan dengan firmware.
+
+\begin{table}
+	\centering
+	\small
+	\caption{Variabel penelitian}
+	\label{tab:variabel}
+	\begin{tabular}{| p{2.6cm} | p{10cm} |}
+		\hline
+		\bo{Jenis} & \bo{Variabel} \\
+		\hline
+		Bebas & Arus beban atau torsi, tegangan bus $V_{dc}$, kecepatan acuan, jenis firmware (sendiri atau VESC) \\
+		\hline
+		Terikat & Suhu \gls{mosfet}, \f{shunt}, dan \f{busbar}; \f{ripple} $V_{dc}$; $V_{ds}$ puncak; efisiensi; $t_r$, \f{overshoot}, $t_s$ arus; riak kecepatan $\delta_n$; \gls{thd} arus; beban komputasi \gls{isr} \\
+		\hline
+		Kontrol & Perangkat keras (satu papan yang sama), motor, beban, baterai, suhu awal, $f_{sw}$, \f{dead time}, batas arus, suhu lingkungan \\
+		\hline
+	\end{tabular}
+\end{table}
+
+%-----------------------------------------------------------------------------%
+\subsection{Pengujian Perangkat Keras}
+\label{sec:ujiHardware}
+%-----------------------------------------------------------------------------%
+Pengujian perangkat keras dilakukan bertahap dari tanpa daya sampai beban penuh (\tab~\ref{tab:ujiHardware}).
+Tiap tahap harus lulus sebelum tahap berikutnya.
+
+\begin{table}
+	\centering
+	\small
+	\caption{Rencana pengujian perangkat keras}
+	\label{tab:ujiHardware}
+	\begin{tabular}{| p{0.9cm} | p{3.3cm} | p{4.2cm} | p{3.4cm} |}
+		\hline
+		\bo{Kode} & \bo{Pengujian} & \bo{Prosedur ringkas} & \bo{Keluaran} \\
+		\hline
+		H1 & Inspeksi tanpa daya & Cek visual solder, kontinuitas, hubungan singkat bus--\f{ground}, resistansi \f{busbar} (empat kawat) & Daftar temuan, resistansi terukur \\
+		\hline
+		H2 & Daya bertahap & Catu terbatas arus, naikkan tegangan bertahap; ukur rel 12 V, 5 V, 3,3 V dan \f{ripple}-nya & Tegangan rel dan \f{ripple} \\
+		\hline
+		H3 & \f{Gate drive} & Ukur $V_{gs}$ sisi atas dan bawah, \f{dead time}, dan sinyal \f{bootstrap} tanpa motor & \f{Dead time} terukur, bentuk $V_{gs}$ \\
+		\hline
+		H4 & Kalibrasi pengukuran & Injeksi arus DC acuan ke \f{shunt}, bandingkan dengan pembacaan \gls{adc}; uji pembagi $V_{dc}$ dan NTC & Kurva kalibrasi, galat (\%) \\
+		\hline
+		H5 & Beban bertahap & Motor berbeban, arus 25, 50, 75, 100\% target; catat suhu sampai tunak & Suhu tunak, efisiensi $\eta_{inv}$ \\
+		\hline
+		H6 & \f{Ripple} bus dan lonjakan $V_{ds}$ & Ukur $V_{dc}$ \f{ripple} dan $V_{ds}$ puncak pada beban penuh dan saat \f{step} beban & \f{Ripple} (V$_{pp}$), $V_{ds,puncak}$ \\
+		\hline
+		H7 & Proteksi & Picu \gls{uvlo}, \gls{ovlo}, suhu, dan arus lebih; catat ambang dan latensi & Ambang terukur, waktu respons \\
+		\hline
+	\end{tabular}
+\end{table}
+
+%-----------------------------------------------------------------------------%
+\subsection{Pengujian Kendali dan Perbandingan A/B}
+\label{sec:ujiKendali}
+%-----------------------------------------------------------------------------%
+Pengujian kendali dijalankan pada perangkat keras, motor, dan baterai yang sama untuk firmware buatan penulis dan firmware VESC (\tab~\ref{tab:ujiKendali}).
+Setiap skenario diulang minimal lima kali dalam urutan acak untuk mengurangi pengaruh suhu dan keadaan baterai.
+Suhu awal \gls{mosfet} dijaga sama sebelum tiap pengulangan.
+
+\begin{table}
+	\centering
+	\small
+	\caption{Rencana pengujian kendali (A/B)}
+	\label{tab:ujiKendali}
+	\begin{tabular}{| p{0.9cm} | p{3.2cm} | p{4.4cm} | p{3.3cm} |}
+		\hline
+		\bo{Kode} & \bo{Pengujian} & \bo{Prosedur ringkas} & \bo{Metrik} \\
+		\hline
+		K1 & Verifikasi Hall dan arah putar & Putar motor, bandingkan transisi Hall dengan \gls{emf} fasa & Urutan Hall, fase \\
+		\hline
+		K2 & Respons loop arus & Rotor ditahan atau dikunci; \f{step} $i_q^{*}$; rekam arus dengan probe arus & $t_r$, \f{overshoot}, $t_s$ \\
+		\hline
+		K3 & Respons loop kecepatan & \f{Step} kecepatan acuan pada beban tetap & $t_r$, \f{overshoot}, galat tunak \\
+		\hline
+		K4 & Putaran rendah & Kecepatan konstan rendah (mis.\ 50, 100, 200 \gls{rpm}); rekam kecepatan & Riak $\delta_n$, \gls{thd} arus \\
+		\hline
+		K5 & Efisiensi & Titik kerja pada \f{grid} kecepatan--torsi & $\eta_{inv}$ dan $\eta$ sistem \\
+		\hline
+		K6 & Beban komputasi & Ukur lebar pulsa pin \gls{isr} dengan osiloskop & \% periode \gls{pwm} \\
+		\hline
+		K7 & \f{Startup} berbeban & Mulai dari diam dengan beban tetap & Waktu start, arus puncak \\
+		\hline
+	\end{tabular}
+\end{table}
+
+%-----------------------------------------------------------------------------%
+\subsection{Kriteria Lulus}
+\label{sec:kriteriaLulus}
+%-----------------------------------------------------------------------------%
+Kriteria lulus perangkat keras adalah sebagai berikut (nilai usulan, dapat disesuaikan setelah \f{datasheet} dan motor ditetapkan):
+\begin{enumerate}
+	\item Daya keluaran kontinu 5 kW tercapai pada $V_{dc}$ dalam rentang kerja dengan suhu casing \gls{mosfet} $\le$ 100~$^\circ$C pada suhu lingkungan sekitar 40~$^\circ$C.
+	\item Efisiensi inverter terukur $\ge$ 95\% pada daya kontinu.
+	\item $V_{ds}$ puncak $\le$ 120 V pada bus 87,6 V.
+	\item Galat pengukuran arus setelah kalibrasi $\le$ 2\% skala penuh \todo{sesuaikan dengan akurasi alat ukur}.
+	\item Setiap proteksi pada \tab~\ref{tab:proteksi} memutus keluaran pada ambangnya dengan galat $\le$ 10\%.
+\end{enumerate}
+Kriteria untuk kendali bersifat komparatif: firmware buatan penulis dinyatakan setara jika selisih metrik terhadap VESC berada dalam rentang ketidakpastian pengukuran, dan lebih baik atau lebih buruk jika selisihnya melampaui rentang tersebut.
+
+%-----------------------------------------------------------------------------%
+\subsection{Metode Analisis Data}
+\label{sec:analisisData}
+%-----------------------------------------------------------------------------%
+Setiap metrik dari pengulangan dilaporkan sebagai rata-rata $\pm$ simpangan baku.
+Galat model terhadap pengukuran dihitung dengan
+\begin{align}\label{equ:galatModel}
+	\varepsilon = \cfrac{X_{ukur} - X_{hitung}}{X_{hitung}} \times 100\%
+\end{align}
+dan dipakai untuk rugi daya, suhu, dan \f{ripple}.
+Selisih firmware sendiri terhadap VESC dihitung per metrik dalam persen terhadap VESC.
+Ketidakpastian pengukuran dari akurasi alat ukur (Subbab~\ref{sec:alatUkur}) ikut dilaporkan.
+
+
+%-----------------------------------------------------------------------------%
+\section{Alat dan Bahan Pengukuran}
+\label{sec:alatUkur}
+%-----------------------------------------------------------------------------%
+\tab~\ref{tab:alatUkur} mendaftar alat ukur dan peralatan uji beserta spesifikasi minimumnya.
+Merek dan tipe diisi setelah ketersediaan di laboratorium dipastikan.
+
+\begin{table}
+	\centering
+	\footnotesize
+	\caption{Alat ukur dan peralatan uji}
+	\label{tab:alatUkur}
+	\begin{tabular}{| p{3.2cm} | p{3.4cm} | p{3.6cm} | p{2.2cm} |}
+		\hline
+		\bo{Alat} & \bo{Fungsi} & \bo{Spesifikasi minimum} & \bo{Pengujian} \\
+		\hline
+		Baterai \gls{lfp} 24S + \gls{bms} & Sumber daya & 76,8 V, mampu $\ge$ 90 A kontinu & H5, K5 \\
+		\hline
+		Catu daya DC terbatas arus & Daya bertahap awal & $\ge$ 100 V, pembatas arus & H2 \\
+		\hline
+		Osiloskop & $V_{gs}$, $V_{ds}$, \f{ripple}, sinyal \gls{isr} & 4 kanal, $\ge$ 200 MHz & H3, H6, K6 \\
+		\hline
+		Probe diferensial tegangan tinggi & Ukur $V_{ds}$ sisi atas & $\ge$ 200 V, bandwidth $\ge$ 100 MHz & H3, H6 \\
+		\hline
+		Probe arus AC/DC & Arus fasa dan bus & $\ge$ 200 A, bandwidth $\ge$ 1 MHz & K2, H6 \\
+		\hline
+		Penganalisis daya & $P_{in}$, $P_{out}$, efisiensi & 3 fasa, bandwidth $\ge$ 100 kHz & H5, K5 \\
+		\hline
+		\f{Multimeter} \f{true RMS} & Tegangan dan arus DC & 6$\frac{1}{2}$ digit atau setara & H2, H4 \\
+		\hline
+		Mili-ohmmeter empat kawat & Resistansi \f{busbar}, \f{shunt}, belitan & Resolusi $\le$ 0,01 m$\Omega$ & H1 \\
+		\hline
+		Meter LCR & Induktansi belitan motor & $\ge$ 1 kHz & Parameter motor \\
+		\hline
+		Termokopel tipe K dan \f{data logger} & Suhu \gls{mosfet}, \f{shunt}, \f{busbar}, motor & 4--8 kanal, akurasi $\pm$ 1,5 $^\circ$C & H5 \\
+		\hline
+		Kamera termal & Pemetaan titik panas & Resolusi $\ge$ 160$\times$120 & H5 \\
+		\hline
+		Dinamometer atau rem motor + sensor torsi & Beban terkendali, torsi, kecepatan & Torsi $\ge$ rating motor, $\ge$ 5 kW & H5, K3, K5 \\
+		\hline
+		Takometer atau \f{encoder} & Kecepatan & Resolusi cukup untuk 50--200 \gls{rpm} & K3, K4 \\
+		\hline
+		Penganalisis logika & Sinyal Hall dan \gls{pwm} & $\ge$ 8 kanal, $\ge$ 24 MHz & K1 \\
+		\hline
+		ST-Link V2 (\gls{swd}), adaptor \gls{can}/USB & Pemrograman, debug, \f{logging} & Mendukung STM32F4 & Semua \\
+		\hline
+		Heatsink + pasta termal & Pendinginan \gls{mosfet} & $R_{\theta} \le$ 0,75 K/W (lihat Subbab~\ref{sec:hitungMOSFET}) & H5 \\
+		\hline
+		Sekring/\f{breaker} DC + \f{pre-charge} + tombol \f{emergency stop} & Keselamatan & Sesuai arus dan $\ge$ 100 V DC & Semua \\
+		\hline
+	\end{tabular}
+\end{table}
+
+\todo{Isi kolom ketersediaan alat di laboratorium (ada atau pinjam atau beli), lalu catat akurasi tiap alat untuk perhitungan ketidakpastian.}
+
+Keselamatan: pengujian berarus tinggi dilakukan dengan sekring DC, rangkaian \f{pre-charge} untuk kapasitor \f{DC-link}, tombol \f{emergency stop}, dan peralatan yang berinsulasi.
+Pengujian dimulai pada tegangan dan arus rendah, kemudian dinaikkan bertahap setelah tiap tahap lulus.
