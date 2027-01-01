@@ -34,7 +34,7 @@ Nomor baris mengacu ke file sebelum dihapus.
 
 ## Field weakening
 
-Masuk ruang lingkup sejak 2027-01-01 (sebelumnya dikecualikan di Bab 1). Rancangan di Subbab 3.4 "Field Weakening", pengujian di Subbab 3.5. Firmware belum ditulis.
+Masuk ruang lingkup sejak 2027-01-01 (sebelumnya dikecualikan di Bab 1). Rancangan di Subbab 3.4 "Field Weakening", pengujian di Subbab 3.5. Firmware ada di `software/firmware`, lolos uji di PC, belum diuji di papan.
 
 - [ ] Ukur $\lambda_m$ dan $p$ (uji back-EMF), lalu hitung base speed dan batas kecepatan dalam rpm.
 - [ ] Tetapkan $V_{aman}$ (di bawah rating kapasitor DC-link 100 V).
@@ -42,5 +42,6 @@ Masuk ruang lingkup sejak 2027-01-01 (sebelumnya dikecualikan di Bab 1). Rancang
 - [ ] Tetapkan rasio ambang $k_v$, lalu tala $K_{p,fw}$ dan $K_{i,fw}$.
 - [ ] Tetapkan $I_{d,max}$; tanyakan batas demagnetisasi ke penjual motor.
 - [ ] Kalibrasi posisi transisi Hall sebelum field weakening diaktifkan.
-- [ ] Firmware: batas kecepatan, clamp $i_d^*$, pembatas $i_q^*$, dan proteksi overvoltage bus.
+- [x] Firmware: batas kecepatan, clamp $i_d^*$, pembatas $i_q^*$, dan proteksi overvoltage bus.
+- [ ] Samakan naskah dengan firmware: dead time 400 ns (naskah 100 ns) dan batas tegangan 0,95 Vdc/sqrt(3) (naskah Vdc/sqrt(3)).
 - [ ] Samakan deck sempro dengan ruang lingkup baru.

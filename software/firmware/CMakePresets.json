@@ -1,0 +1,15 @@
+{
+  "version": 3,
+  "configurePresets": [
+    { "name": "host", "generator": "Ninja", "binaryDir": "build/host" },
+    { "name": "arm", "generator": "Ninja", "binaryDir": "build/arm",
+      "toolchainFile": "cmake/arm-none-eabi.cmake" }
+  ],
+  "buildPresets": [
+    { "name": "host", "configurePreset": "host" },
+    { "name": "arm", "configurePreset": "arm" }
+  ],
+  "testPresets": [
+    { "name": "host", "configurePreset": "host", "output": { "outputOnFailure": true } }
+  ]
+}
