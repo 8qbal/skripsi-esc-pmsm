@@ -1,0 +1,330 @@
+%-----------------------------------------------------------------------------%
+\chapter{\babDua}
+\label{bab:2}
+%-----------------------------------------------------------------------------%
+Bab ini memaparkan teori yang mendasari perancangan dan pengujian pengendali motor \gls{pmsm} 5 kW.
+Pembahasan dimulai dari motor dan metode kendali, dilanjutkan dengan inverter tiga fasa dan \gls{mosfet} daya, mikrokontroler, penelitian terkait, dan metrik kinerja yang dipakai pada pengujian.
+
+
+%-----------------------------------------------------------------------------%
+\section{Motor Magnet Permanen}
+\label{sec:teoriMotor}
+%-----------------------------------------------------------------------------%
+Motor magnet permanen yang dibahas di sini terdiri atas stator berbelitan tiga fasa dan rotor bermagnet permanen.
+Komutasi dilakukan secara elektronik, sehingga arus fasa harus disinkronkan dengan posisi rotor \cite{book:krishnan2010}.
+Berdasarkan bentuk gaya gerak listrik balik (\gls{emf}), motor ini dibedakan menjadi \gls{bldc} dengan \gls{emf} trapesium dan \gls{pmsm} dengan \gls{emf} sinusoidal.
+Pada praktiknya, kedua jenis motor sering dikendalikan dengan perangkat keras yang sama.
+
+Persamaan tegangan satu fasa $x \in \{a, b, c\}$ pada motor berbelitan bintang dengan induktansi mutual yang dapat diabaikan adalah
+\begin{align}\label{equ:tegFasa}
+	v_x = R\,i_x + L\,\cfrac{\mathrm{d}i_x}{\mathrm{d}t} + e_x
+\end{align}
+dengan $v_x$ tegangan terminal fasa terhadap titik bintang, $R$ resistansi belitan, $L$ induktansi belitan, $i_x$ arus fasa, dan $e_x$ \gls{emf} fasa.
+\gls{emf} sebanding dengan kecepatan putar rotor,
+\begin{align}\label{equ:emf}
+	e_x = k_e\,\omega_m\,f_x(\theta_e)
+\end{align}
+dengan $k_e$ konstanta \gls{emf}, $\omega_m$ kecepatan sudut mekanik, dan $f_x(\theta_e)$ bentuk gelombang \gls{emf} ternormalisasi yang bergantung pada sudut listrik $\theta_e$.
+Sudut listrik berhubungan dengan sudut mekanik melalui jumlah pasang kutub $p$,
+\begin{align}\label{equ:sudutListrik}
+	\theta_e = p\,\theta_m
+\end{align}
+Torsi elektromagnetik dihitung dari daya yang dipindahkan ke rotor,
+\begin{align}\label{equ:torsi}
+	T_e = \cfrac{e_a i_a + e_b i_b + e_c i_c}{\omega_m}
+\end{align}
+Torsi yang halus hanya diperoleh jika bentuk arus fasa mengikuti bentuk \gls{emf} \cite{article:pillay1989}.
+Inilah alasan metode kendali yang mengatur bentuk arus fasa secara aktif, seperti \gls{foc}, dapat menghasilkan \f{ripple} torsi yang lebih kecil daripada komutasi enam langkah.
+
+
+%-----------------------------------------------------------------------------%
+\section{Sensor Hall dan Estimasi Posisi Rotor}
+\label{sec:teoriHall}
+%-----------------------------------------------------------------------------%
+Tiga sensor Hall dipasang pada stator dengan jarak 120 derajat listrik. Keluarannya membentuk satu dari enam kombinasi sinyal biner yang valid.
+Setiap kombinasi mewakili satu sektor selebar 60 derajat listrik, sehingga sensor Hall hanya memberi informasi posisi dengan resolusi $60^\circ$ listrik.
+Informasi ini cukup untuk komutasi enam langkah, tetapi terlalu kasar untuk \gls{foc} yang membutuhkan sudut rotor kontinu.
+
+Untuk mendapatkan sudut kontinu, sudut diinterpolasi di antara dua transisi Hall.
+Misalkan transisi ke-$k$ terjadi pada waktu $t_k$ dan menandai awal sektor dengan sudut listrik $\theta_k$.
+Selang waktu satu sektor sebelumnya adalah $T_{k-1} = t_k - t_{k-1}$.
+Kecepatan listrik diperkirakan konstan selama satu sektor, sehingga
+\begin{align}\label{equ:interpolasiHall}
+	\hat{\omega}_e = \cfrac{\pi/3}{T_{k-1}}, \qquad
+	\hat{\theta}_e(t) = \theta_k + \hat{\omega}_e\,(t - t_k)
+\end{align}
+Nilai $\hat{\theta}_e(t)$ dibatasi agar tidak melewati batas sektor sebelum transisi berikutnya terdeteksi.
+Pada kecepatan sangat rendah, selang waktu antar transisi menjadi panjang dan estimasi kecepatannya tidak akurat, sehingga firmware perlu strategi khusus untuk startup dan putaran rendah.
+Pendekatan ini sederhana tetapi memiliki \f{error} sudut saat motor berakselerasi, karena asumsi kecepatan konstan tidak berlaku.
+
+
+%-----------------------------------------------------------------------------%
+\section{Metode Kendali Motor Magnet Permanen}
+\label{sec:teoriKendali}
+%-----------------------------------------------------------------------------%
+
+%-----------------------------------------------------------------------------%
+\subsection{Komutasi Enam Langkah}
+\label{sec:teoriSixStep}
+%-----------------------------------------------------------------------------%
+Pada komutasi enam langkah (\f{six-step} atau trapesium), dua dari tiga fasa dialiri arus pada satu waktu sementara fasa ketiga dibiarkan mengambang.
+Sektor ditentukan langsung dari sinyal Hall, sehingga algoritmanya sederhana dan tidak membutuhkan transformasi koordinat.
+Kekurangannya, arus fasa berbentuk blok sehingga torsi memiliki \f{ripple} setiap 60 derajat listrik dan bising akustiknya lebih tinggi \cite{book:krishnan2010}.
+
+Gambar~\ref{fig:vektorSixStep} menunjukkan enam vektor tegangan stator $V_1$ sampai $V_6$ beserta sektor rotor $S_0$ sampai $S_5$.
+Tiga karakter di dalam kurung menyatakan keadaan lengan fasa A, B, dan C secara berurutan: 1 berarti saklar sisi atas menyala, 0 berarti saklar sisi bawah menyala, dan z berarti kedua saklar mati sehingga fasa mengambang.
+Sebagai contoh, $V_4(01z)$ menghubungkan fasa A ke \f{ground} dan fasa B ke $V_{dc}$, sedangkan fasa C mengambang.
+Pada keadaan di gambar, rotor berada di sektor $S_0$ (hanya Hall-B yang aktif) dan inverter menerapkan $V_4$.
+Selama rotor melintasi sektor tersebut, sudut antara vektor stator dan sumbu rotor berubah dari $120^\circ$ menjadi $60^\circ$ listrik, dengan rata-rata $90^\circ$, yaitu posisi yang menghasilkan torsi terbesar.
+
+% TODO-SUMBER: cantumkan sitasi asal gambar ini.
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=0.7\textwidth]{assets/pics/vektor_sixstep_hall}
+	\caption{Vektor tegangan komutasi enam langkah dan posisi sensor Hall}
+	\label{fig:vektorSixStep}
+\end{figure}
+
+%-----------------------------------------------------------------------------%
+\subsection{Field Oriented Control}
+\label{sec:teoriFOC}
+%-----------------------------------------------------------------------------%
+\gls{foc} mengubah arus tiga fasa menjadi dua komponen arus searah pada kerangka koordinat yang berputar bersama rotor, sehingga torsi dan fluks dapat diatur terpisah seperti pada motor arus searah \cite{book:krause2013}.
+Perhitungannya berurutan: transformasi Clarke, transformasi Park, pengendali arus, lalu transformasi balik menuju modulator.
+Hubungan antara kerangka tiga fasa, kerangka diam $(\alpha, \beta)$, dan kerangka berputar $(d, q)$ ditunjukkan pada Gambar~\ref{fig:kerangkaDQ}.
+
+% TODO-SUMBER: cantumkan sitasi asal gambar ini.
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=0.7\textwidth]{assets/pics/kerangka_abc_alphabeta_dq}
+	\caption{Kerangka tiga fasa, $\alpha\beta$, dan $dq$. Sudut $\theta_e$ (pada gambar $\Theta$) diukur dari sumbu $\alpha$ ke sumbu $d$}
+	\label{fig:kerangkaDQ}
+\end{figure}
+
+%-----------------------------------------------------------------------------%
+\subsubsection{Transformasi Clarke}
+%-----------------------------------------------------------------------------%
+Belitan ketiga fasa berjarak $120^\circ$ listrik, sehingga ketiga arus fasa dapat digabung menjadi satu vektor arus pada bidang datar.
+Transformasi Clarke menyatakan vektor tersebut dalam dua sumbu tegak lurus yang diam terhadap stator: sumbu $\alpha$ yang berimpit dengan fasa A, dan sumbu $\beta$ yang mendahuluinya $90^\circ$,
+\begin{align}\label{equ:clarke}
+	\begin{bmatrix} i_\alpha \\ i_\beta \end{bmatrix}
+	= \cfrac{2}{3}
+	\begin{bmatrix} 1 & -\tfrac{1}{2} & -\tfrac{1}{2} \\ 0 & \tfrac{\sqrt{3}}{2} & -\tfrac{\sqrt{3}}{2} \end{bmatrix}
+	\begin{bmatrix} i_a \\ i_b \\ i_c \end{bmatrix}
+\end{align}
+Faktor $2/3$ membuat amplitudo $i_\alpha$ dan $i_\beta$ sama dengan amplitudo arus fasa (\f{amplitude invariant}) \cite{book:krause2013}.
+Pada motor berbelitan bintang berlaku $i_a + i_b + i_c = 0$, sehingga \equ~\ref{equ:clarke} menyederhana menjadi
+\begin{align}\label{equ:clarkeSederhana}
+	i_\alpha = i_a, \qquad i_\beta = \cfrac{i_a + 2\,i_b}{\sqrt{3}}
+\end{align}
+Jika arus fasa berupa sinus seimbang dengan amplitudo $I_m$, $i_a = I_m \cos(\theta_e + \gamma)$, dengan fasa B dan C tertinggal $120^\circ$ dan $240^\circ$, maka
+\begin{align}\label{equ:alphaBetaSinus}
+	i_\alpha = I_m \cos(\theta_e + \gamma), \qquad i_\beta = I_m \sin(\theta_e + \gamma)
+\end{align}
+dengan $\gamma$ sudut vektor arus terhadap sumbu $d$.
+Tiga sinyal sinus menjadi dua sinyal sinus yang berselisih $90^\circ$, yaitu satu vektor yang berputar dengan kecepatan sudut listrik $\omega_e$.
+
+%-----------------------------------------------------------------------------%
+\subsubsection{Transformasi Park}
+%-----------------------------------------------------------------------------%
+Transformasi Park memutar kerangka $(\alpha, \beta)$ sebesar sudut listrik rotor $\theta_e$, sehingga sumbunya ikut berputar bersama rotor.
+Sumbu $d$ (\f{direct}) searah dengan fluks magnet rotor (kutub N), dan sumbu $q$ (\f{quadrature}) mendahului sumbu $d$ sebesar $90^\circ$ listrik,
+\begin{align}\label{equ:park}
+	\begin{bmatrix} i_d \\ i_q \end{bmatrix}
+	= \begin{bmatrix} \cos\theta_e & \sin\theta_e \\ -\sin\theta_e & \cos\theta_e \end{bmatrix}
+	\begin{bmatrix} i_\alpha \\ i_\beta \end{bmatrix}
+\end{align}
+Substitusi \equ~\ref{equ:alphaBetaSinus} ke \equ~\ref{equ:park} menghasilkan
+\begin{align}\label{equ:dqKonstan}
+	i_d = I_m \cos\gamma, \qquad i_q = I_m \sin\gamma
+\end{align}
+Kedua komponen tidak lagi bergantung pada $\theta_e$.
+Pada keadaan tunak nilainya konstan, sehingga dapat diatur dengan pengendali \gls{pi} tanpa \f{error} keadaan tunak.
+Komponen $i_d$ searah fluks magnet sehingga memperkuat atau melemahkan fluks, sedangkan $i_q$ tegak lurus terhadap fluks sehingga menghasilkan torsi.
+Kondisi $i_d = 0$ tercapai bila $\gamma = 90^\circ$, yaitu vektor arus stator berada $90^\circ$ di depan magnet rotor.
+
+Kedua transformasi membutuhkan $\theta_e$ yang akurat.
+Jika sudut yang dipakai meleset sebesar $\Delta\theta$ dari sudut sebenarnya, komponen yang benar-benar berada di sumbu $q$ hanya $i_q^{*}\cos\Delta\theta$, sedangkan komponen sebesar $i_q^{*}\sin\Delta\theta$ muncul di sumbu $d$.
+Karena itu estimasi sudut pada Subbab~\ref{sec:teoriHall} memengaruhi torsi yang dihasilkan.
+
+%-----------------------------------------------------------------------------%
+\subsubsection{Torsi pada Kerangka $dq$}
+%-----------------------------------------------------------------------------%
+Pada motor magnet permanen berkutub permukaan dengan fluks magnet $\lambda_m$, torsi elektromagnetik hanya ditentukan oleh arus sumbu $q$,
+\begin{align}\label{equ:torsiFOC}
+	T_e = \cfrac{3}{2}\,p\,\lambda_m\,i_q
+\end{align}
+Faktor $3/2$ berasal dari penskalaan transformasi Clarke pada \equ~\ref{equ:clarke}.
+Karena itu arus sumbu $d$ umumnya dikendalikan ke nol ($i_d^{*} = 0$), sedangkan $i_q^{*}$ diatur oleh pengendali kecepatan atau perintah torsi.
+Pada motor dengan magnet tertanam di dalam rotor (\f{interior permanent magnet}, IPM), induktansi sumbu $d$ dan $q$ berbeda ($L_d \neq L_q$), sehingga torsi memiliki komponen reluktansi \cite{book:krishnan2010},
+\begin{align}\label{equ:torsiIPM}
+	T_e = \cfrac{3}{2}\,p\,\left[\lambda_m\,i_q + (L_d - L_q)\,i_d\,i_q\right]
+\end{align}
+Pada motor jenis ini, strategi $i_d^{*} = 0$ tetap dapat digunakan, tetapi tidak menghasilkan torsi per ampere tertinggi (\f{maximum torque per ampere}, MTPA).
+
+%-----------------------------------------------------------------------------%
+\subsubsection{Transformasi Balik}
+%-----------------------------------------------------------------------------%
+Pengendali \gls{pi} untuk $i_d$ dan $i_q$ menghasilkan tegangan acuan $(v_d, v_q)$.
+Tegangan ini dikembalikan ke kerangka diam dengan transformasi Park balik,
+\begin{align}\label{equ:parkBalik}
+	\begin{bmatrix} v_\alpha \\ v_\beta \end{bmatrix}
+	= \begin{bmatrix} \cos\theta_e & -\sin\theta_e \\ \sin\theta_e & \cos\theta_e \end{bmatrix}
+	\begin{bmatrix} v_d \\ v_q \end{bmatrix}
+\end{align}
+Tegangan acuan tiap fasa diperoleh dengan transformasi Clarke balik,
+\begin{align}\label{equ:clarkeBalik}
+	v_a = v_\alpha, \qquad
+	v_b = -\tfrac{1}{2}\,v_\alpha + \tfrac{\sqrt{3}}{2}\,v_\beta, \qquad
+	v_c = -\tfrac{1}{2}\,v_\alpha - \tfrac{\sqrt{3}}{2}\,v_\beta
+\end{align}
+Tegangan acuan tersebut kemudian diubah menjadi \f{duty cycle} oleh modulator \gls{svpwm}.
+Struktur lengkap ditunjukkan pada Bab~\ref{bab:3}.
+
+%-----------------------------------------------------------------------------%
+\subsubsection{Pengendali Arus PI}
+%-----------------------------------------------------------------------------%
+Pengendali \gls{pi} arus dapat dirancang dari model rangkaian pada \equ~\ref{equ:tegFasa}.
+Dengan pembatalan polos (\f{pole-zero cancellation}) dan bandwidth loop tertutup yang diinginkan $\alpha_c$ (rad/s), gain pengendali adalah
+\begin{align}\label{equ:gainPI}
+	K_p = \alpha_c\,L, \qquad K_i = \alpha_c\,R
+\end{align}
+dengan $L$ dan $R$ induktansi dan resistansi belitan pada kerangka $dq$.
+Nilai $\alpha_c$ lazimnya dipilih sebagai sebagian kecil dari frekuensi \gls{pwm}, misalnya seperduapuluh sampai sepersepuluhnya, agar loop arus cukup cepat tetapi tetap stabil terhadap tundaan sampling dan modulasi.
+
+
+%-----------------------------------------------------------------------------%
+\section{Inverter Tiga Fasa dan Modulasi}
+\label{sec:teoriInverter}
+%-----------------------------------------------------------------------------%
+Inverter tiga fasa tersusun dari tiga lengan (\f{half-bridge}), masing-masing berisi satu saklar sisi atas (\f{high-side}) dan satu saklar sisi bawah (\f{low-side}).
+Pada penelitian ini setiap saklar adalah beberapa \gls{mosfet} yang diparalel.
+Dengan modulasi \gls{svpwm}, rentang linier tegangan keluaran maksimum (nilai puncak fasa) adalah $V_{dc}/\sqrt{3}$, sehingga tegangan antar-fasa efektif maksimum adalah \cite{book:holmes2003}
+\begin{align}\label{equ:vllMax}
+	V_{LL,rms,\max} = \cfrac{V_{dc}}{\sqrt{2}}
+\end{align}
+Dengan indeks modulasi $m \le 1$, tegangan antar-fasa efektif adalah $V_{LL,rms} = m\,V_{dc}/\sqrt{2}$.
+Daya listrik tiga fasa yang diterima motor, dengan arus fasa efektif $I_{ph}$ dan faktor daya $\cos\varphi$, adalah
+\begin{align}\label{equ:dayaTigaFasa}
+	P = \sqrt{3}\,V_{LL,rms}\,I_{ph}\,\cos\varphi
+\end{align}
+Persamaan ini dipakai pada Bab~\ref{bab:3} untuk menurunkan arus fasa dari daya target dan tegangan bus.
+
+\f{Dead time} adalah selang waktu ketika kedua saklar dalam satu lengan sama-sama mati.
+Selang ini mencegah arus tembus (\f{shoot-through}) akibat waktu mati yang tidak seketika pada \gls{mosfet}.
+\f{Dead time} yang terlalu pendek berisiko arus tembus, sedangkan yang terlalu panjang menimbulkan distorsi tegangan keluaran dan arus fasa, terutama pada arus kecil \cite{book:mohan2003}.
+
+
+%-----------------------------------------------------------------------------%
+\section{MOSFET Daya, Rugi Daya, dan Pendinginan}
+\label{sec:teoriMOSFET}
+%-----------------------------------------------------------------------------%
+Rugi daya \gls{mosfet} terdiri atas rugi konduksi dan rugi \f{switching}.
+Rugi konduksi pada arus efektif $I_{rms}$ dan resistansi \f{on-state} $R_{ds(on)}$ adalah
+\begin{align}\label{equ:rugiKonduksi}
+	P_{cond} = I_{rms}^{2}\,R_{ds(on)}
+\end{align}
+Rugi \f{switching} per saklar dapat diperkirakan dengan pendekatan linier terhadap transisi tegangan dan arus \cite{book:mohan2003},
+\begin{align}\label{equ:rugiSwitching}
+	P_{sw} \approx \cfrac{1}{2}\,V_{ds}\,I\,(t_r + t_f)\,f_{sw}
+\end{align}
+dengan $t_r$ dan $t_f$ waktu naik dan turun arus atau tegangan, serta $f_{sw}$ frekuensi \f{switching}.
+Nilai $R_{ds(on)}$ pada lembar data (datasheet) biasanya diberikan pada 25~$^\circ$C dan meningkat sekitar 1,5 sampai 2 kali pada suhu persambungan tinggi, sehingga perhitungan harus memakai nilai panas.
+
+Beberapa \gls{mosfet} dapat diparalel untuk membagi arus.
+Pada paralel $n$ buah, resistansi efektif turun menjadi $R_{ds(on)}/n$ dan rugi konduksi pada arus yang sama turun sebanding.
+Pembagian arus yang merata mensyaratkan resistor gerbang tersendiri pada tiap \gls{mosfet} untuk meredam osilasi antar-\gls{mosfet}, dan tata letak yang simetris \cite{book:mohan2003}.
+Suhu persambungan dihitung dari
+\begin{align}\label{equ:suhuJunction}
+	T_j = T_a + P\,R_{\theta,ja}
+\end{align}
+dengan $T_a$ suhu lingkungan dan $R_{\theta,ja}$ resistansi termal persambungan ke lingkungan.
+MOSFET yang dipakai pada penelitian ini adalah IPP051N15N5, \gls{mosfet} N-kanal 150 V dalam kemasan TO-220 \cite{online:ipp051n15n5}.
+
+
+%-----------------------------------------------------------------------------%
+\section{Mikrokontroler STM32F405}
+\label{sec:teoriSTM32}
+%-----------------------------------------------------------------------------%
+STM32F405 adalah mikrokontroler Arm Cortex-M4 dengan unit bilangan titik-mengambang (FPU) dan frekuensi sampai 168 MHz \cite{online:stm32f405}.
+Perangkat ini memiliki \f{timer} kendali lanjutan (TIM1 dan TIM8) dengan keluaran \gls{pwm} komplementer dan penyisipan \f{dead time} perangkat keras, serta tiga \gls{adc} 12 bit yang dapat dipicu secara otomatis oleh \f{timer} \cite{manual:rm0090}.
+Kombinasi ini memungkinkan sampling arus fasa disinkronkan dengan \gls{pwm}, dan perhitungan \gls{foc} berjalan dalam satu \gls{isr} dengan waktu yang deterministik.
+Fitur ini yang membuat keluarga STM32F4 banyak dipakai untuk kendali motor, termasuk pada VESC.
+
+
+%-----------------------------------------------------------------------------%
+\section{Penelitian Terkait}
+\label{sec:penelitianTerkait}
+%-----------------------------------------------------------------------------%
+\tab~\ref{tab:penelitianTerkait} merangkum proyek \f{open source} yang relevan dengan penelitian ini.
+
+\begin{table}
+	\centering
+	\caption{Proyek \f{open source} yang relevan}
+	\label{tab:penelitianTerkait}
+	\begin{tabular}{| p{2.6cm} | p{4.4cm} | p{5.6cm} |}
+		\hline
+		\bo{Proyek} & \bo{Cakupan} & \bo{Hubungan dengan penelitian ini} \\
+		\hline
+		VESC \cite{online:vesc,online:vesc_firmware} & Firmware pengendali motor \gls{bldc}/\gls{pmsm} \f{open source}, termasuk \gls{foc} dan komutasi enam langkah. & Pembanding firmware (\f{baseline}). \\
+		\hline
+		BESC-G2 \cite{online:besc_g2} & Pengendali dengan 24 \gls{mosfet}, \f{gate driver} terisolasi, dan konfigurasi perangkat keras untuk firmware VESC. & Desain acuan yang direvisi pada penelitian ini. \\
+		\hline
+		Skripsi-BLDC-Motor-Control \cite{online:skadimoe9} & Implementasi \gls{foc} pada STM32F405. & Referensi struktur firmware \gls{foc} pada mikrokontroler yang sama. \\
+		\hline
+	\end{tabular}
+\end{table}
+
+\tab~\ref{tab:posisiPenelitian} membandingkan penelitian ini dengan BESC-G2 \cite{online:besc_g2}, yaitu desain yang direvisi pada penelitian ini.
+Nilai untuk BESC-G2 diambil dari skematik dan konfigurasi firmware pada repositorinya.
+
+\begin{table}
+	\centering
+	\caption{Posisi penelitian terhadap BESC-G2}
+	\label{tab:posisiPenelitian}
+	\begin{tabular}{| p{3.2cm} | p{4.6cm} | p{5cm} |}
+		\hline
+		\bo{Aspek} & \bo{BESC-G2} & \bo{Penelitian ini} \\
+		\hline
+		Tegangan kerja & 24--100 V (batas pada konfigurasi firmware) & 60--87,6 V (baterai 24S \gls{lfp}) \\
+		\hline
+		\f{Gate driver} & UCC21520 (terisolasi), 3 buah & UCC21520 (terisolasi), 3 buah \\
+		\hline
+		MOSFET & 4 paralel per saklar, IRF135B203 135 V (24 buah) & 4 paralel per saklar, IPP051N15N5 150 V (24 buah) \\
+		\hline
+		Resistor gerbang-\f{source} & Tidak ada per MOSFET & 10~k$\Omega$ pada tiap MOSFET \\
+		\hline
+		Pengukuran arus & \f{Shunt} 0,2~m$\Omega$ per fasa, INA240 & \f{Shunt} 0,2~m$\Omega$ per fasa (CSS2H-3920), INA240 \\
+		\hline
+		Daya kontinu & Tidak dicantumkan di repositori & Target 5 kW, diverifikasi dengan pengujian \\
+		\hline
+		Firmware & VESC & Ditulis sendiri (\gls{foc}, sensor Hall), dibandingkan dengan VESC \\
+		\hline
+	\end{tabular}
+\end{table}
+
+
+%-----------------------------------------------------------------------------%
+\section{Metrik Kinerja}
+\label{sec:teoriMetrik}
+%-----------------------------------------------------------------------------%
+Kinerja diukur dengan beberapa metrik yang dipakai pada Bab~\ref{bab:3}.
+
+\subsection{Respons Loop Arus}
+Respons terhadap masukan tangga $i_q^{*}$ dikarakterisasi oleh waktu naik $t_r$ (10\% sampai 90\% nilai akhir), \f{overshoot} (persentase melewati nilai akhir), dan waktu tunak $t_s$ (waktu hingga respons masuk pita $\pm 2\%$ nilai akhir).
+
+\subsection{Ripple Kecepatan dan Torsi}
+\f{Ripple} kecepatan pada kecepatan acuan konstan dinyatakan oleh simpangan baku kecepatan relatif terhadap rata-ratanya,
+\begin{align}\label{equ:rippleKecepatan}
+	\delta_n = \cfrac{\sigma_n}{\bar{n}} \times 100\%
+\end{align}
+Pada beban inersia konstan, \f{ripple} kecepatan mencerminkan \f{ripple} torsi.
+
+\subsection{Efisiensi}
+Efisiensi inverter adalah rasio daya listrik keluaran ke motor terhadap daya masukan dari baterai,
+\begin{align}\label{equ:efisiensi}
+	\eta_{inv} = \cfrac{P_{out}}{P_{in}} \times 100\%
+\end{align}
+dengan $P_{in} = V_{dc} I_{dc}$ diukur pada sisi DC dan $P_{out}$ diukur pada terminal fasa dengan penganalisis daya.
+Efisiensi sistem (motor dan inverter) dihitung dari daya mekanik $P_{mek} = T\,\omega_m$ terhadap $P_{in}$.
+Metode pengukuran daya dan efisiensi mengacu pada prinsip pada \cite{manual:iec60034_2_1}.

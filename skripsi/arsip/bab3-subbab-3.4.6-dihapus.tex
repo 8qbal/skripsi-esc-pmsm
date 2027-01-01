@@ -1,0 +1,9 @@
+%-----------------------------------------------------------------------------%
+\subsection{Simulasi Sebelum Implementasi}
+\label{sec:simulasi}
+%-----------------------------------------------------------------------------%
+Sebelum firmware ditulis, struktur kendali divalidasi lewat simulasi (MATLAB/Simulink atau Python) yang memodelkan motor pada kerangka $dq$ dengan persamaan \equ~\ref{equ:tegFasa}, inverter dengan model rata-rata dan model \f{switching}, serta tundaan sampling satu periode \gls{pwm}.
+Simulasi dipakai untuk (1) menyetel $\alpha_c$ agar \f{overshoot} respons \f{step} $i_q$ rendah, (2) menilai \f{error} sudut interpolasi Hall terhadap sudut sebenarnya selama akselerasi, dan (3) menentukan ambang kecepatan pada Subbab~\ref{sec:rancanganHall}.
+Hasil simulasi menjadi nilai awal firmware dan dibandingkan dengan hasil pengujian pada Bab~\ref{bab:5}.
+
+

@@ -1,0 +1,588 @@
+%-----------------------------------------------------------------------------%
+\chapter{\babTiga}
+\label{bab:3}
+%-----------------------------------------------------------------------------%
+Bab ini menjelaskan metodologi penelitian dan rancangan sistem.
+Bab ini memaparkan alur penelitian, spesifikasi dan asumsi, perhitungan perangkat keras, perancangan kendali dan firmware, rencana pengujian, serta alat ukur yang dipakai.
+
+
+%-----------------------------------------------------------------------------%
+\section{Pendekatan dan Alur Penelitian}
+\label{sec:alurPenelitian}
+%-----------------------------------------------------------------------------%
+Penelitian ini adalah penelitian rancang bangun yang bersifat eksperimental.
+Pendekatannya terdiri atas tiga bagian.
+Bagian pertama adalah perancangan berbasis perhitungan, yaitu spesifikasi diturunkan dari target daya dan tegangan, lalu komponen daya diperiksa terhadap arus dan rugi yang dihitung.
+Bagian kedua adalah verifikasi eksperimental tanpa beban mekanik, yaitu fungsi dasar perangkat keras diperiksa, konstanta \f{back-EMF} motor diukur, lalu respons kecepatan diuji.
+Bagian ketiga adalah perbandingan dengan firmware VESC, yaitu skenario uji kecepatan yang sama dijalankan pada perangkat keras, motor, dan baterai yang sama.
+Target 5 kW menjadi dasar perhitungan dan perancangan, tetapi tidak diuji dengan beban.
+
+\pic~\ref{fig:alurPenelitian} menunjukkan alur penelitian.
+Perancangan kendali berjalan paralel dengan perancangan perangkat keras.
+Pengujian perangkat keras dapat dimulai dengan firmware minimal (\f{open-loop}) sehingga tidak menunggu firmware \gls{foc} selesai.
+
+\begin{figure}
+	\centering
+	\begin{tikzpicture}[
+		node distance=0.55cm,
+		box/.style={rectangle, rounded corners=3pt, draw, align=center, minimum height=0.8cm, text width=5.6cm, font=\small},
+		term/.style={rectangle, rounded corners=8pt, draw, align=center, minimum height=0.7cm, text width=2.4cm, font=\small},
+		arr/.style={-{Stealth[length=2.2mm]}, thick}
+	]
+		\node[term] (mulai) {Mulai};
+		\node[box, below=of mulai] (lit) {Studi literatur dan penentuan spesifikasi serta asumsi};
+		\node[box, below=of lit] (hw) {Perhitungan dan perancangan perangkat keras (skematik dan \gls{pcb})};
+		\node[box, right=0.9cm of hw, text width=4.6cm] (ctl) {Perancangan kendali};
+		\node[box, below=of hw] (rakit) {Fabrikasi, perakitan, dan inspeksi};
+		\node[box, below=of rakit] (ujihw) {Pengujian dasar perangkat keras bertahap (firmware minimal)};
+		\node[box, right=0.9cm of ujihw, text width=4.6cm] (fw) {Implementasi firmware \gls{foc}};
+		\node[box, below=of ujihw] (ab) {Uji \f{back-EMF} dan respons kecepatan tanpa beban (firmware sendiri dan VESC)};
+		\node[box, below=of ab] (analisis) {Analisis hasil dan penarikan kesimpulan};
+		\node[term, below=of analisis] (selesai) {Selesai};
+		\draw[arr] (mulai) -- (lit);
+		\draw[arr] (lit) -- (hw);
+		\draw[arr] (lit.east) -| (ctl.north);
+		\draw[arr] (hw) -- (rakit);
+		\draw[arr] (rakit) -- (ujihw);
+		\draw[arr] (ctl.south) -- ++(0,-0.4) -| (fw.north);
+		\draw[arr] (ujihw) -- (ab);
+		\draw[arr] (fw.south) |- (ab.east);
+		\draw[arr] (ab) -- (analisis);
+		\draw[arr] (analisis) -- (selesai);
+	\end{tikzpicture}
+	\caption{Alur penelitian}
+	\label{fig:alurPenelitian}
+\end{figure}
+
+
+%-----------------------------------------------------------------------------%
+\section{Spesifikasi Sistem}
+\label{sec:spesifikasi}
+%-----------------------------------------------------------------------------%
+\tab~\ref{tab:spesifikasi} merangkum spesifikasi sistem serta target dan batas rancangan.
+Sebagian nilai merupakan usulan yang ditetapkan penulis dan akan diverifikasi.
+Nilai daya dan termal dipakai sebagai dasar perhitungan, sedangkan pengujian dibatasi pada kondisi tanpa beban mekanik.
+
+\begin{table}
+	\centering
+	\small
+	\caption{Spesifikasi sistem dan target rancangan}
+	\label{tab:spesifikasi}
+	\begin{tabular}{| p{4.6cm} | p{3.4cm} | p{4.6cm} |}
+		\hline
+		\bo{Parameter} & \bo{Nilai} & \bo{Keterangan} \\
+		\hline
+		\multicolumn{3}{|l|}{\bo{Spesifikasi sistem}} \\
+		\hline
+		Sumber daya & Baterai \gls{lfp} 24S & Nominal 76,8 V, maksimum 87,6 V \\
+		\hline
+		Rentang tegangan uji $V_{dc}$ & 60--87,6 V & Batas atas dari rating kapasitor 100 V \\
+		\hline
+		Motor & QS Motor 165 V1 5 kW & \f{Mid drive}, 72 V \cite{online:qs165} \\
+		\hline
+		Frekuensi \gls{pwm}, $f_{sw}$ & 20 kHz (usulan) & Final setelah rugi \f{switching} dan suhu diverifikasi \\
+		\hline
+		\f{Dead time} & 100 ns & Resistor DT 10 k$\Omega$ pada UCC21520 \\
+		\hline
+		\multicolumn{3}{|l|}{\bo{Target dan batas rancangan}} \\
+		\hline
+		Daya keluaran inverter ke motor, $P_{out}$ & 5 kW & Mengikuti rating motor; tidak diuji dengan beban \\
+		\hline
+		Suhu casing \gls{mosfet} maksimum & 100~$^\circ$C (usulan) & Pada suhu lingkungan 40~$^\circ$C \\
+		\hline
+		Tegangan $V_{ds}$ maksimum saat \f{switching} & $\le$ 120 V (usulan) & 80\% dari rating 150 V \\
+		\hline
+	\end{tabular}
+\end{table}
+
+
+%-----------------------------------------------------------------------------%
+\section{Perhitungan dan Perancangan Perangkat Keras}
+\label{sec:rancanganHardware}
+%-----------------------------------------------------------------------------%
+Perangkat keras yang dirancang adalah \gls{pcb} hasil revisi BESC-G2 \cite{online:besc_g2}.
+\pic~\ref{fig:blokSistem} menunjukkan arsitektur sistem.
+Baterai menyuplai \f{DC-link} dan inverter tiga fasa berisi 24 \gls{mosfet} (6 \f{switch} $\times$ 4 paralel).
+Tiga \f{gate driver} terisolasi UCC21520 menggerakkan masing-masing satu \f{leg}.
+Arus ketiga fasa diukur dengan \f{shunt} dan INA240, sedangkan tegangan bus, suhu \gls{mosfet}, suhu motor, dan sinyal Hall dibaca langsung oleh STM32F405.
+Konverter \f{buck} LTC7801 \cite{online:ltc7801} menurunkan tegangan bus ke \f{rail} 12 V, yang kemudian diturunkan ke 5 V dan 3,3 V untuk logika.
+
+\begin{figure}
+	\centering
+	\begin{tikzpicture}[
+		node distance=0.7cm and 0.9cm,
+		blk/.style={rectangle, draw, rounded corners=2pt, align=center, minimum height=0.9cm, minimum width=2.1cm, font=\scriptsize},
+		sig/.style={-{Stealth[length=2mm]}, thick},
+		pwr/.style={-{Stealth[length=2mm]}, very thick, red!70!black}
+	]
+		\node[blk] (bat) {Baterai \gls{lfp} 24S};
+		\node[blk, right=of bat] (dc) {\f{DC-link}\\(kapasitor)};
+		\node[blk, right=of dc] (inv) {Inverter 3 fasa\\24 \gls{mosfet}};
+		\node[blk, right=of inv] (mot) {Motor \gls{pmsm}\\+ sensor Hall};
+		\node[blk, below=1.5cm of dc] (drv) {\f{Gate driver}\\UCC21520 $\times$3};
+		\node[blk, below=1.5cm of inv] (sns) {\f{Shunt} + INA240\\$\times$3};
+		\node[blk, below=1.5cm of mot] (hall) {Hall, $V_{dc}$,\\suhu};
+		\node[blk, below=1.1cm of $(drv)!0.5!(sns)$, minimum width=4cm] (mcu) {\gls{mcu} STM32F405};
+		\draw[pwr] (bat) -- (dc);
+		\draw[pwr] (dc) -- (inv);
+		\draw[pwr] (inv) -- (mot);
+		\draw[sig] (mcu.north -| drv.south) -- (drv.south);
+		\draw[sig] (drv.north) -- (dc.south |- drv.north);
+		\draw[sig] (dc.south |- drv.north) -- ++(0,0.5) -| ([xshift=-0.5cm]inv.south);
+		\draw[sig] (sns.north) -- (inv.south);
+		\draw[sig] (sns.south) -- (sns.south |- mcu.north);
+		\draw[sig] (hall.south) |- (mcu.east);
+		\draw[sig] (mot.south) -- (hall.north);
+		\node[font=\scriptsize, align=center, below=0.1cm of mcu] {PWM, \gls{adc}, \gls{can}, \gls{swd}};
+	\end{tikzpicture}
+	\caption{Arsitektur sistem pengendali. Garis tebal merah menunjukkan jalur daya, garis hitam menunjukkan sinyal}
+	\label{fig:blokSistem}
+\end{figure}
+
+%-----------------------------------------------------------------------------%
+\subsection{Arus Bus dan Arus Fasa}
+\label{sec:hitungArus}
+%-----------------------------------------------------------------------------%
+Perhitungan arus memakai asumsi efisiensi inverter 97\%, indeks modulasi 0,9, dan faktor daya motor 0,95.
+Arus bus dihitung dari daya masukan,
+\begin{align}\label{equ:arusBus}
+	P_{in} = \cfrac{P_{out}}{\eta_{inv}}, \qquad I_{dc} = \cfrac{P_{in}}{V_{dc}}
+\end{align}
+Arus fasa efektif diturunkan dari \equ~\ref{equ:dayaTigaFasa} dengan $V_{LL,rms} = m\,V_{dc}/\sqrt{2}$,
+\begin{align}\label{equ:arusFasaHitung}
+	I_{ph} = \cfrac{P_{out}}{\sqrt{3}\,V_{LL,rms}\,\cos\varphi}
+\end{align}
+\tab~\ref{tab:hitungArus} menunjukkan hasilnya.
+Kasus terburuk terjadi pada tegangan bus terendah (60 V), dengan arus bus sekitar 86 A dan arus fasa efektif sekitar 80 A (puncak sekitar 113 A).
+Seluruh perhitungan komponen berikutnya memakai kasus terburuk ini.
+
+\begin{table}
+	\centering
+	\small
+	\caption{Arus bus dan arus fasa untuk daya keluaran 5 kW ($\eta_{inv}$ = 97\%, $m$ = 0,9, $\cos\varphi$ = 0,95)}
+	\label{tab:hitungArus}
+	\begin{tabular}{| c | c | c | c |}
+		\hline
+		$V_{dc}$ (V) & $I_{dc}$ (A) & $I_{ph,rms}$ (A) & $I_{ph,puncak}$ (A) \\
+		\hline
+		60,0 & 85,9 & 79,6 & 112,5 \\
+		\hline
+		72,0 & 71,6 & 66,3 & 93,8 \\
+		\hline
+		76,8 & 67,1 & 62,2 & 87,9 \\
+		\hline
+		87,6 & 58,8 & 54,5 & 77,1 \\
+		\hline
+	\end{tabular}
+\end{table}
+
+%-----------------------------------------------------------------------------%
+\subsection{MOSFET pada \f{Power Stage}}
+\label{sec:hitungMOSFET}
+%-----------------------------------------------------------------------------%
+\f{Power stage} memakai \gls{mosfet} N-kanal 150 V (IPP051N15N5) \cite{online:ipp051n15n5} dengan $R_{ds(on)}$ maksimum 5,1~m$\Omega$ pada 25~$^\circ$C dan $V_{gs}$ = 10 V.
+Setiap \f{switch} terdiri atas empat \gls{mosfet} paralel, dengan resistor \f{gate} 10~$\Omega$ dan resistor \f{gate}-\f{source} 10~k$\Omega$ pada tiap \gls{mosfet}.
+Pada \f{junction temperature} 125~$^\circ$C, kurva maksimum pada \f{datasheet} menunjukkan $R_{ds(on)}$ sekitar 8,7~m$\Omega$ (naik sekitar 1,7 kali).
+Empat paralel memberi resistansi \f{switch} $R_{sw} \approx 2{,}18$~m$\Omega$.
+
+Pada arus sinusoidal, tiap \f{switch} dalam satu \f{leg} menghantar rata-rata separuh siklus, sehingga rugi konduksi satu \f{leg} adalah $I_{ph}^{2} R_{sw}$ dan rugi total tiga \f{leg} adalah
+\begin{align}\label{equ:rugiKonduksiTotal}
+	P_{cond,tot} = 3\,I_{ph}^{2}\,R_{sw}
+\end{align}
+Pada kasus terburuk ($I_{ph}$ = 79,6 A), $P_{cond,tot} \approx 41$ W, atau sekitar 1,7 W per \gls{mosfet} (24 buah).
+Pada tegangan nominal 76,8 V ($I_{ph}$ = 62,2 A), rugi turun menjadi sekitar 25 W.
+
+Rugi \f{switching} dihitung dengan \equ~\ref{equ:rugiSwitching}.
+Nilai $t_r$ dan $t_f$ bergantung pada \f{gate charge} dan resistor \f{gate}.
+Nilai pada \f{datasheet} ($t_r$ = 5,3 ns dan $t_f$ = 4,5 ns) diukur dengan resistor \f{gate} 1,6~$\Omega$ pada satu \gls{mosfet}, sehingga tidak mewakili rangkaian ini.
+Sebagai perkiraan awal, total rugi \gls{mosfet} adalah 60--80 W.
+Pada suhu lingkungan 40~$^\circ$C dan suhu casing maksimum 100~$^\circ$C, selisih suhu yang diizinkan adalah 60~K.
+Dengan rugi total tersebut, resistansi termal total dari casing ke lingkungan harus $\le$ 0,75--1,0~K/W, sehingga \f{heatsink} diperlukan.
+Dari sisi margin tegangan, tegangan bus maksimum 87,6 V terhadap rating 150 V memberi rasio 1,71, dan batas $V_{ds}$ saat \f{switching} 120 V (\tab~\ref{tab:spesifikasi}) memberi toleransi \f{overshoot} sekitar 32 V di atas bus maksimum.
+Sebagai pembanding, MOSFET 135 V pada BESC-G2 (IRF135B203) dengan batas 80\% yang sama (108 V) hanya menyisakan sekitar 20 V, sehingga dipilih MOSFET 150 V.
+
+%-----------------------------------------------------------------------------%
+\subsection{Gate Driver, Dead Time, dan Bootstrap}
+\label{sec:hitungGateDriver}
+%-----------------------------------------------------------------------------%
+UCC21520 menetapkan \f{dead time} dari resistor pada pin DT \cite{online:ucc21520}.
+Dengan resistor 10~k$\Omega$ (R72, R73, R75), \f{dead time} adalah sekitar 100 ns (10 ns per k$\Omega$).
+Nilai ini harus lebih panjang daripada \f{turn-off time} terburuk \gls{mosfet} paralel agar tidak terjadi \f{shoot-through}.
+
+Kapasitor \f{bootstrap} per \f{leg} memakai 4,7~$\mu$F paralel 10~nF dengan dioda Schottky SS1150 dan resistor seri 2,2~$\Omega$.
+Kapasitansi minimum yang dibutuhkan ditentukan dari total \f{gate charge} empat \gls{mosfet} $Q_{g,tot} = 4\,Q_g$ dan penurunan tegangan yang diizinkan $\Delta V_{boot}$,
+\begin{align}\label{equ:bootstrap}
+	C_{boot} \ge \cfrac{Q_{g,tot} + I_{q}\,t_{on}}{\Delta V_{boot}}
+\end{align}
+dengan $I_q$ arus diam \f{driver} \f{high-side} dan $t_{on}$ waktu hidup terpanjang.
+Dengan $Q_g$ maksimum 100 nC per \gls{mosfet} \cite{online:ipp051n15n5}, $Q_{g,tot}$ = 400 nC, sehingga untuk $\Delta V_{boot}$ = 0,5 V (usulan) suku \f{gate charge} saja membutuhkan 0,8~$\mu$F.
+Nilai 4,7~$\mu$F memberi margin untuk arus diam \f{driver}.
+
+%-----------------------------------------------------------------------------%
+\subsection{Pengukuran Arus Fasa}
+\label{sec:hitungSensingArus}
+%-----------------------------------------------------------------------------%
+Setiap fasa memiliki satu \f{shunt} 0,2~m$\Omega$ 12 W (R18, R63, R80) dan satu INA240A1 dengan gain 20~V/V.
+Amplifier arus menguatkan tegangan pada \f{shunt} $R_s$ (seri CSS2H-3920 \cite{online:css2h3920}) dengan gain $G$ terhadap referensi tengah $V_{ref}$ untuk pengukuran dua arah,
+\begin{align}\label{equ:sensingArus}
+	V_{out} = G\,R_s\,I + V_{ref}
+\end{align}
+Dari persamaan tersebut, sensitivitas pengukuran adalah $G R_s = 20 \times 0{,}2$~m$\Omega$ = 4~mV/A.
+Jika referensi $V_{ref}$ berada di tengah rentang \gls{adc} (1,65 V), rentang pengukuran teoretis adalah $\pm 1{,}65/0{,}004 \approx \pm 412$ A, dan satu \f{count} \gls{adc} 12 bit pada 3,3 V setara $3{,}3/4096/0{,}004 \approx 0{,}20$ A.
+Rentang praktis lebih kecil karena keterbatasan ayunan keluaran INA240.
+\tab~\ref{tab:shunt} menunjukkan rugi daya \f{shunt} dan keluaran INA240 pada beberapa arus.
+Rugi tertinggi 4,5 W pada 150 A masih jauh di bawah rating 12 W.
+
+\begin{table}
+	\centering
+	\small
+	\caption{Rugi daya \f{shunt} 0,2~m$\Omega$ dan keluaran INA240 (gain 20 V/V)}
+	\label{tab:shunt}
+	\begin{tabular}{| p{3.6cm} | p{2.8cm} | p{2.6cm} | p{3.2cm} |}
+		\hline
+		Arus (A) & Tegangan \f{shunt} (mV) & Rugi $I^2 R_s$ (W) & Simpangan keluaran INA240 (V) \\
+		\hline
+		79,6 (efektif, 60 V) & 15,9 & 1,27 & 0,32 \\
+		\hline
+		112,5 (puncak, 60 V) & 22,5 & 2,53 & 0,45 \\
+		\hline
+		150 & 30,0 & 4,50 & 0,60 \\
+		\hline
+		300 & 60,0 & 18,0 & 1,20 \\
+		\hline
+	\end{tabular}
+\end{table}
+
+Keluaran INA240 melewati filter RC (2,2~k$\Omega$, 270~pF) dengan frekuensi sudut $1/(2\pi \cdot 2{,}2\,\mathrm{k}\Omega \cdot 270\,\mathrm{pF}) \approx 268$ kHz, sebelum masuk \gls{adc}.
+Resolusi ini cukup untuk arus kerja, tetapi pada arus kecil (di bawah sekitar 2--3 A) \f{noise} dan \f{offset} berpengaruh besar sehingga kalibrasi \f{offset} diperlukan.
+
+%-----------------------------------------------------------------------------%
+\subsection{Pengukuran Tegangan Bus dan Suhu}
+\label{sec:hitungSensingTegangan}
+%-----------------------------------------------------------------------------%
+Tegangan bus diukur dengan pembagi 150~k$\Omega$ / 3,24~k$\Omega$ (R19/R20 dan lainnya).
+Faktor pembagian adalah $3{,}24/(150+3{,}24) = 0{,}02114$, sehingga pada bus maksimum 87,6 V tegangan masuk \gls{adc} adalah 1,85 V (aman di bawah 3,3 V), skala penuh sekitar 156 V, dan resolusi sekitar 38 mV per \f{count}.
+Daya pada pembagi adalah $87{,}6^2/153{,}24$~k$\Omega \approx 50$ mW, masih di bawah rating resistor 0805.
+Suhu \gls{mosfet} dibaca dari NTC 10~k$\Omega$ (B = 3380) dengan resistor 10~k$\Omega$.
+Suhu motor dibaca dari sensor di dalam motor lewat konektor J16, dengan \f{pull-up} 10~k$\Omega$ ke 3,3 V (R93) dan resistor seri 0~$\Omega$ (R50).
+Sensor tersebut diperkirakan bertipe KTY83/122, yaitu termistor silikon berkoefisien suhu positif dengan resistansi sekitar 1~k$\Omega$ pada 25~$^\circ$C \cite{online:kty83}, sehingga tegangan masukan \gls{adc} pada suhu tersebut sekitar 0,30 V.
+Konversi ke suhu memakai tabel resistansi pada \f{datasheet} KTY83, bukan persamaan NTC.
+
+%-----------------------------------------------------------------------------%
+\subsection{Kapasitor DC-Link}
+\label{sec:hitungDCLink}
+%-----------------------------------------------------------------------------%
+\f{DC-link} memakai 11 kapasitor elektrolit 330~$\mu$F/100 V dan 6 kapasitor film 6,8~$\mu$F/100 V, ditambah empat kapasitor keramik 1~$\mu$F/100 V yang dipasang dengan resistor 1~$\Omega$ sebagai \f{snubber}.
+Total kapasitansi sekitar 3670~$\mu$F.
+Arus efektif kapasitor dihitung dengan ekspresi analitis Kolar dan Round \cite{article:kolar2006},
+\begin{align}\label{equ:arusKapasitor}
+	I_{C,rms} = I_{ph}\sqrt{2M\left[\cfrac{\sqrt{3}}{4\pi} + \cos^{2}\varphi\left(\cfrac{\sqrt{3}}{\pi} - \cfrac{9M}{16}\right)\right]}
+\end{align}
+dengan $M$ rasio amplitudo tegangan fasa terhadap $V_{dc}/2$.
+Persamaan ini dihitung untuk $m = 0{,}9$ (sehingga $M = 2m/\sqrt{3} = 1{,}04$) dan $\cos\varphi = 0{,}95$, dan hasilnya adalah $I_{C,rms} \approx 0{,}47\,I_{ph}$.
+Pada kasus terburuk ($I_{ph}$ = 79,6 A), $I_{C,rms} \approx 38$ A.
+Jika terbagi merata pada 11 kapasitor elektrolit, setiap kapasitor menanggung sekitar 3,4 A, yang harus dibandingkan dengan rating arus \f{ripple}-nya.
+Margin tegangan kapasitor sempit karena bus maksimum 87,6 V mendekati rating 100 V (margin sekitar 14\%), sehingga lonjakan tegangan akibat induktansi parasit harus diperiksa pada uji $V_{ds}$ dan \f{ripple} bus.
+
+%-----------------------------------------------------------------------------%
+\subsection{Busbar, Tembaga PCB, dan Kabel}
+\label{sec:hitungBusbar}
+%-----------------------------------------------------------------------------%
+\gls{pcb} berlapis empat dengan tembaga luar 35~$\mu$m dan tembaga dalam 15~$\mu$m, sehingga hampir seluruh arus bus mengalir melalui \f{busbar} yang disolder pada \gls{pcb}.
+Footprint \f{busbar} pada \gls{pcb} berukuran 3 $\times$ 4 mm dengan panjang 230 mm (penampang 12 mm$^2$) untuk jalur +72 V dan \f{ground}.
+Resistansi konduktor tembaga dengan panjang $\ell$ dan luas penampang $A$ adalah
+\begin{align}\label{equ:resistansiKonduktor}
+	R = \rho\,\cfrac{\ell}{A}
+\end{align}
+dengan resistivitas tembaga $\rho \approx 1{,}72 \times 10^{-8}$~$\Omega\cdot$m pada 20~$^\circ$C.
+Dari persamaan tersebut, resistansi satu \f{busbar} adalah 0,33~m$\Omega$.
+Pada arus bus terburuk 86 A, rugi batas atas adalah sekitar 2,4 W per \f{busbar} dengan kerapatan arus 7,2 A/mm$^2$.
+Rugi sebenarnya lebih kecil karena arus berkurang sepanjang jalur seiring pengambilan arus oleh \gls{mosfet}.
+Sebagai pembanding, tiga kawat tunggal 1,5 mm$^2$ (4,5 mm$^2$) memiliki resistansi 0,88~m$\Omega$, rugi 6,5 W, dan kerapatan arus 19 A/mm$^2$, jauh di atas pedoman 5--8 A/mm$^2$. Jadi kawat tunggal hanya layak jika total penampangnya setara dengan batang 12 mm$^2$ dan lebar pad-nya disesuaikan.
+Kabel fasa dan kabel baterai memakai pad untuk 8 AWG (8,37 mm$^2$); pada arus fasa 80 A efektif, kerapatan arusnya sekitar 9,5 A/mm$^2$, sehingga kabel dibuat pendek dan suhunya perlu dipantau pada pemakaian berbeban.
+
+
+%-----------------------------------------------------------------------------%
+\section{Perancangan Kendali dan Firmware}
+\label{sec:rancanganKendali}
+%-----------------------------------------------------------------------------%
+
+%-----------------------------------------------------------------------------%
+\subsection{Struktur Kendali FOC}
+\label{sec:strukturFOC}
+%-----------------------------------------------------------------------------%
+\pic~\ref{fig:blokFOC} menunjukkan struktur \gls{foc} yang dirancang.
+Dua arus fasa (atau ketiganya) diukur, diubah dengan transformasi Clarke dan Park (\equ~\ref{equ:clarke} dan \equ~\ref{equ:park}), lalu dibandingkan dengan acuan $i_d^{*} = 0$ dan $i_q^{*}$ pada dua pengendali \gls{pi}.
+Keluaran berupa tegangan acuan $(v_d, v_q)$ diubah kembali dengan \f{inverse} Park, lalu dimodulasi \gls{svpwm} oleh \f{timer} TIM1.
+Sudut $\hat{\theta}_e$ untuk transformasi berasal dari interpolasi sinyal Hall (\equ~\ref{equ:interpolasiHall}).
+Di luar loop arus, pengendali \gls{pi} kecepatan membandingkan kecepatan acuan $n_{ref}$ dengan kecepatan $\hat{n}$ dari sinyal Hall, lalu menghasilkan $i_q^{*}$ yang dibatasi oleh batas arus.
+Loop kecepatan berjalan lebih lambat daripada loop arus (usulan 1 kHz), dan gainnya ditala secara eksperimen mulai dari nilai kecil.
+
+\begin{figure}
+	\centering
+	\begin{tikzpicture}[
+		node distance=0.6cm and 0.55cm,
+		blk/.style={rectangle, draw, rounded corners=2pt, align=center, minimum height=0.85cm, minimum width=1.6cm, font=\scriptsize},
+		sig/.style={-{Stealth[length=2mm]}, thick}
+	]
+		\node[blk] (ref) {\gls{pi}\\kecepatan};
+		\node[blk, right=of ref] (pi) {\gls{pi} $d,q$\\$i_d^{*}=0$};
+		\node[blk, right=of pi] (ipark) {\f{Inverse}\\Park};
+		\node[blk, right=of ipark] (svpwm) {\gls{svpwm}\\+ TIM1};
+		\node[blk, right=of svpwm] (inv) {Inverter\\+ motor};
+		\node[blk, below=1.3cm of pi] (park) {Clarke\\+ Park};
+		\node[blk, below=1.3cm of svpwm] (hall) {Interpolasi\\sudut Hall};
+		\node[blk, below=1.3cm of inv] (sens) {Sensor Hall};
+		\node[blk, below=1.3cm of ref] (adc) {\gls{adc}\\$i_a, i_b, i_c$};
+		\draw[sig] (ref) -- node[above, font=\tiny]{$i_q^{*}$} (pi);
+		\draw[sig] ([xshift=-1.1cm]ref.west) -- node[above, font=\tiny]{$n_{ref}-\hat{n}$} (ref.west);
+		\draw[sig] (pi) -- node[above, font=\tiny]{$v_d, v_q$} (ipark);
+		\draw[sig] (ipark) -- node[above, font=\tiny]{$v_\alpha, v_\beta$} (svpwm);
+		\draw[sig] (svpwm) -- (inv);
+		\draw[sig] (inv.south) -- (sens.north);
+		\draw[sig] (sens.west) -- (hall.east);
+		\draw[sig] (hall.west) -- (park.east);
+		\draw[sig] (park.north) -- node[right, font=\tiny]{$i_d, i_q$} (pi.south);
+		\draw[sig] (adc.east) -- (park.west);
+		\draw[sig] (hall.north) -- node[right, font=\tiny]{$\hat{\theta}_e$} (ipark.south);
+	\end{tikzpicture}
+	\caption{Struktur kendali \gls{foc} dengan estimasi sudut dari sensor Hall}
+	\label{fig:blokFOC}
+\end{figure}
+
+%-----------------------------------------------------------------------------%
+\subsection{Parameter Motor dan Pengaturan Pengendali PI}
+\label{sec:parameterMotor}
+%-----------------------------------------------------------------------------%
+Gain \gls{pi} dihitung dari \equ~\ref{equ:gainPI} dengan bandwidth loop arus $f_{bw} = f_{sw}/20 = 1$ kHz, yaitu $\alpha_c = 2\pi f_{bw} \approx 6283$ rad/s.
+Motor yang dipakai adalah QS Motor 165 V1 5 kW.
+Halaman produk seri 165 5 kW mencantumkan tegangan 72 V, daya 5 kW (maksimum 9 kW), putaran maksimum 7000 \gls{rpm}, dan torsi maksimum 49,5 N$\cdot$m \cite{online:qs165}.
+Halaman tersebut tidak mencantumkan arus fasa, jumlah pasang kutub, maupun jenis sensor posisi.
+Unit yang digunakan adalah versi dengan sensor Hall.
+Halaman produk juga mencantumkan \f{strong V magnet} \cite{online:qs165}, yang mengindikasikan magnet tertanam berbentuk V seperti pada motor IPM (Subbab~\ref{sec:teoriFOC}); hal ini perlu dikonfirmasi lewat pengukuran induktansi.
+Rancangan ini tetap memakai $i_d^{*} = 0$ sebagai penyederhanaan, karena MTPA membutuhkan nilai $L_d$ dan $L_q$ yang belum diketahui.
+Parameter motor yang diperlukan adalah resistansi $R$, induktansi $L$, jumlah pasang kutub $p$, dan fluks magnet $\lambda_m$, yang diukur sebelum pengujian kecepatan (\tab~\ref{tab:parameterMotor}).
+Sebagai ilustrasi saja, motor dengan $L = 50$~$\mu$H dan $R = 20$~m$\Omega$ menghasilkan $K_p = 0{,}31$~V/A dan $K_i = 126$~V/(A$\cdot$s).
+Keluaran pengendali dibatasi pada $V_{dc}/\sqrt{3}$ dengan mekanisme \f{anti-windup}.
+
+\begin{table}
+	\centering
+	\small
+	\caption{Parameter motor yang dibutuhkan}
+	\label{tab:parameterMotor}
+	\begin{tabular}{| p{4.6cm} | p{3.2cm} | p{4.4cm} |}
+		\hline
+		\bo{Parameter} & \bo{Nilai} & \bo{Cara memperoleh} \\
+		\hline
+		Jumlah pasang kutub, $p$ & \f{[isi]} & Frekuensi \f{back-EMF} dan \f{tachometer} \\
+		\hline
+		Resistansi \f{coil}, $R$ & \f{[isi]} & Pengukuran empat kawat atau \f{motor detection} VESC Tool \\
+		\hline
+		Induktansi \f{coil}, $L_d$ dan $L_q$ & \f{[isi]} & Meter LCR pada beberapa posisi rotor atau \f{motor detection} VESC Tool \\
+		\hline
+		Fluks magnet, $\lambda_m$ & \f{[isi]} & Uji \f{back-EMF} (Subbab~\ref{sec:ujiBackEMF}) \\
+		\hline
+		Arus dan tegangan nominal & 72 V; arus \f{[isi]} & Halaman produk; arus diukur atau diminta ke penjual \\
+		\hline
+	\end{tabular}
+\end{table}
+
+%-----------------------------------------------------------------------------%
+\subsection{Pengaturan Waktu Sampling dan Beban Komputasi}
+\label{sec:timing}
+%-----------------------------------------------------------------------------%
+Dengan $f_{sw}$ = 20 kHz, periode \gls{pwm} adalah 50 $\mu$s, atau sekitar 8400 siklus pada 168 MHz.
+\gls{adc} dipicu oleh \f{timer} pada saat \f{switch low-side} menyala, yaitu di tengah periode agar arus bebas dari \f{noise switching}.
+Seluruh perhitungan \gls{foc} berjalan dalam satu \gls{isr} per periode \gls{pwm}.
+Target beban komputasi \gls{isr} adalah $\le$ 50\% periode (sekitar 25 $\mu$s).
+
+%-----------------------------------------------------------------------------%
+\subsection{Estimasi Sudut dan Penanganan Putaran Rendah}
+\label{sec:rancanganHall}
+%-----------------------------------------------------------------------------%
+Sinyal Hall ditangkap oleh \f{timer} terpisah dalam mode \f{input capture} untuk mendapatkan selang antar transisi $T_{k-1}$ (\equ~\ref{equ:interpolasiHall}).
+Di bawah ambang kecepatan, ketika selang antar transisi terlalu panjang untuk estimasi yang akurat, sudut diambil dari titik tengah sektor Hall dengan arus yang dibatasi.
+Di atas ambang, sudut diinterpolasi.
+Ambang kecepatan ditentukan lewat pengujian.
+Kombinasi Hall yang tidak valid (000 atau 111) dianggap kesalahan sensor.
+
+%-----------------------------------------------------------------------------%
+\section{Rancangan Eksperimen dan Rencana Pengujian}
+\label{sec:rencanaPengujian}
+%-----------------------------------------------------------------------------%
+
+%-----------------------------------------------------------------------------%
+\subsection{Variabel Penelitian}
+\label{sec:variabel}
+%-----------------------------------------------------------------------------%
+\tab~\ref{tab:variabel} mengelompokkan variabel penelitian.
+Pada perbandingan dengan VESC, hanya firmware yang diubah antar kondisi; semua variabel kontrol dijaga sama.
+
+\begin{table}
+	\centering
+	\small
+	\caption{Variabel penelitian}
+	\label{tab:variabel}
+	\begin{tabular}{| p{2.6cm} | p{10cm} |}
+		\hline
+		\bo{Jenis} & \bo{Variabel} \\
+		\hline
+		Bebas & Kecepatan acuan, jenis firmware (sendiri atau VESC) \\
+		\hline
+		Terikat & \f{Steady-state error}, \f{overshoot}, dan $t_s$ kecepatan; $i_d$, $i_q$, $v_d$, $v_q$; \f{ripple} $V_{dc}$; $V_{ds}$ puncak \\
+		\hline
+		Kontrol & Satu papan yang sama, motor tanpa beban mekanik, sumber daya, $f_{sw}$, \f{dead time}, batas arus, suhu lingkungan \\
+		\hline
+	\end{tabular}
+\end{table}
+
+
+%-----------------------------------------------------------------------------%
+\subsection{Pengujian Perangkat Keras}
+\label{sec:ujiHardware}
+%-----------------------------------------------------------------------------%
+Pengujian dasar perangkat keras dilakukan bertahap dari tanpa daya sampai motor berputar tanpa beban (\tab~\ref{tab:ujiHardware}).
+Tiap tahap harus lulus sebelum tahap berikutnya.
+
+\begin{table}
+	\centering
+	\small
+	\caption{Rencana pengujian perangkat keras}
+	\label{tab:ujiHardware}
+	\begin{tabular}{| p{1.1cm} | p{3.0cm} | p{4.6cm} | p{3.2cm} |}
+		\hline
+		\bo{Tahap} & \bo{Pengujian} & \bo{Prosedur ringkas} & \bo{Keluaran} \\
+		\hline
+		1 & Inspeksi tanpa daya & Cek visual solder, kontinuitas, hubungan singkat bus--\f{ground}, resistansi \f{busbar} (empat kawat) & Daftar temuan, resistansi terukur \\
+		\hline
+		2 & Daya bertahap & \f{Power supply} terbatas arus, naikkan tegangan bertahap; ukur \f{rail} 12 V, 5 V, 3,3 V dan \f{ripple}-nya & Tegangan \f{rail} dan \f{ripple} \\
+		\hline
+		3 & \f{Ripple} bus dan lonjakan $V_{ds}$ & Ukur $V_{dc}$ dan $V_{ds}$ saat motor tanpa beban \f{start}, berakselerasi, dan balik arah & \f{Ripple} (V$_{pp}$), $V_{ds,puncak}$ \\
+		\hline
+	\end{tabular}
+\end{table}
+
+Arus \f{steady state} pada pengujian tanpa beban jauh di bawah arus rancangan, sehingga \f{ripple}, $V_{ds}$ puncak, dan suhu yang terukur tidak mewakili kondisi 5 kW.
+
+
+%-----------------------------------------------------------------------------%
+\subsection{Pengukuran \f{Back-EMF}}
+\label{sec:ujiBackEMF}
+%-----------------------------------------------------------------------------%
+Motor diputar sampai kecepatan tertentu, seluruh \f{gate} \gls{mosfet} dimatikan, lalu tegangan antar-fasa diukur dengan osiloskop selagi motor \f{coasting}.
+Amplitudo $\hat{V}_{LL}$ dan frekuensi listrik $f_e$ dibaca dari bentuk gelombang, sedangkan kecepatan mekanik $n$ (\gls{rpm}) dibaca dengan \f{tachometer} pada saat yang sama.
+Untuk \f{back-EMF} sinusoidal berlaku
+\begin{align}\label{equ:backEMF}
+	\lambda_m = \cfrac{\hat{V}_{LL}}{\sqrt{3}\,2\pi f_e}, \qquad p = \cfrac{60\,f_e}{n}
+\end{align}
+\f{Body diode} \gls{mosfet} tetap dapat menghantar saat \f{gate} dimatikan, sehingga pengukuran hanya dilakukan pada kecepatan dengan $\hat{V}_{LL}$ cukup jauh di bawah $V_{dc}$.
+Pengukuran diulang pada beberapa kecepatan.
+Bentuk gelombang yang sama dipakai untuk memeriksa posisi transisi sensor Hall terhadap \f{back-EMF}.
+
+%-----------------------------------------------------------------------------%
+\subsection{Pengujian Respons Kecepatan dan Perbandingan dengan VESC}
+\label{sec:ujiKendali}
+%-----------------------------------------------------------------------------%
+Skenario pada \tab~\ref{tab:ujiKendali} dijalankan tanpa beban mekanik, pertama dengan firmware buatan penulis, lalu dengan firmware VESC.
+Firmware VESC dijalankan dengan konfigurasi perangkat keras BESC-G2 (\code{hw\_bescg2}) \cite{online:besc_g2}, setelah pemetaan pin, \f{gain} arus, dan pembagi tegangannya diverifikasi terhadap skematik \gls{pcb} hasil revisi.
+
+\begin{table}
+	\centering
+	\small
+	\caption{Skenario pengujian respons kecepatan (nilai acuan usulan)}
+	\label{tab:ujiKendali}
+	\begin{tabular}{| c | p{4.4cm} | p{6.2cm} |}
+		\hline
+		\bo{No.} & \bo{Skenario} & \bo{Kecepatan acuan} \\
+		\hline
+		1 & \f{Start} dari diam & 0 ke 1000 \gls{rpm} \\
+		\hline
+		2 & \f{Start} dari diam & 0 ke 2000 \gls{rpm} \\
+		\hline
+		3 & Kenaikan acuan & 1000 ke 2000 \gls{rpm} \\
+		\hline
+		4 & Balik arah & 1000 ke $-1000$ \gls{rpm} \\
+		\hline
+	\end{tabular}
+\end{table}
+
+Semua skenario memakai baterai dan dinilai dengan \f{steady-state error}, \f{overshoot}, dan \f{settling time} (Subbab~\ref{sec:teoriMetrik}).
+Setiap skenario diulang minimal lima kali.
+Skenario balik arah dan perlambatan mengembalikan energi ke bus, sehingga skenario 3 dan 4 dijalankan saat baterai jauh di bawah penuh agar \gls{bms} menerima arus balik.
+Pada firmware VESC, ambang \gls{rpm} listrik peralihan ke mode \f{sensorless} diatur di atas kecepatan uji tertinggi dan \f{field weakening} dinonaktifkan, agar kedua firmware sama-sama memakai sensor Hall.
+
+Kecepatan, $V_{dc}$, $i_d$, $i_q$, $v_d$, dan $v_q$ direkam dari firmware melalui \gls{can} atau UART, dengan batas arus dan laju perekaman yang disamakan antara kedua firmware.
+Data kecepatan VESC dalam \gls{rpm} listrik dibagi dengan $p$.
+Karena kecepatan yang direkam berasal dari sensor Hall, nilainya dicek silang dengan \f{tachometer} pada setiap kecepatan acuan.
+Pembacaan arus firmware dicek silang dengan \f{clamp meter} pada satu fasa, dengan mengalirkan arus sumbu $d$ konstan saat rotor diam (usulan 20 A, singkat) karena arus motor tanpa beban terlalu kecil untuk dibandingkan.
+
+
+%-----------------------------------------------------------------------------%
+\subsection{Kriteria Lulus}
+\label{sec:kriteriaLulus}
+%-----------------------------------------------------------------------------%
+Kriteria lulus perangkat keras adalah sebagai berikut.
+Nilainya masih usulan dan dapat disesuaikan setelah \f{datasheet} dan motor ditetapkan.
+\begin{enumerate}
+	\item \f{Rail} 12 V, 5 V, dan 3,3 V bekerja sesuai nilai rancangan.
+	\item $V_{ds}$ puncak $\le$ 120 V selama pengujian tanpa beban.
+	\item Motor berputar pada kedua arah dan mencapai kedua kecepatan acuan tanpa \f{fault}.
+\end{enumerate}
+Kriteria perbandingan bersifat komparatif, yaitu firmware buatan penulis dinyatakan setara jika selisih metrik terhadap VESC berada dalam rentang ketidakpastian pengukuran, dan lebih baik atau lebih buruk jika selisihnya melampaui rentang tersebut.
+
+
+%-----------------------------------------------------------------------------%
+\subsection{Metode Analisis Data}
+\label{sec:analisisData}
+%-----------------------------------------------------------------------------%
+Setiap metrik dari pengulangan dilaporkan sebagai rata-rata $\pm$ simpangan baku.
+Selisih firmware sendiri terhadap VESC dihitung per metrik dalam persen terhadap VESC.
+Ketidakpastian pengukuran dari akurasi alat ukur (Subbab~\ref{sec:alatUkur}) ikut dilaporkan.
+
+
+%-----------------------------------------------------------------------------%
+\section{Alat dan Bahan Pengukuran}
+\label{sec:alatUkur}
+%-----------------------------------------------------------------------------%
+\tab~\ref{tab:alatUkur} mendaftar alat ukur dan peralatan uji beserta spesifikasi minimumnya.
+Merek dan tipe diisi setelah ketersediaan di laboratorium dipastikan.
+
+\begin{table}
+	\centering
+	\footnotesize
+	\caption{Alat ukur dan peralatan uji}
+	\label{tab:alatUkur}
+	\begin{tabular}{| p{3.0cm} | p{2.9cm} | p{3.2cm} | p{3.2cm} |}
+		\hline
+		\bo{Alat} & \bo{Fungsi} & \bo{Spesifikasi minimum} & \bo{Pengujian} \\
+		\hline
+		Baterai \gls{lfp} 24S + \gls{bms} & Sumber daya & 76,8 V, \gls{bms} mengizinkan arus balik & Respons kecepatan \\
+		\hline
+		\f{Power supply} DC terbatas arus & Daya bertahap & $\ge$ 60 V, pembatas arus & Daya bertahap \\
+		\hline
+		Osiloskop & $V_{ds}$, \f{ripple}, \f{back-EMF} & 4 kanal, $\ge$ 200 MHz & \f{Ripple} dan $V_{ds}$, \f{back-EMF} \\
+		\hline
+		Probe diferensial tegangan tinggi & Ukur $V_{ds}$ \f{high-side} dan tegangan antar-fasa & $\ge$ 200 V, bandwidth $\ge$ 100 MHz & \f{Ripple} dan $V_{ds}$, \f{back-EMF} \\
+		\hline
+		\f{Clamp meter} AC/DC & Cek silang arus fasa & $\ge$ 40 A DC, resolusi $\le$ 0,1 A & Respons kecepatan \\
+		\hline
+		\f{Multimeter} \f{true RMS} & Tegangan dan arus DC & 4$\frac{1}{2}$ digit atau setara & Daya bertahap \\
+		\hline
+		Mili-ohmmeter empat kawat & Resistansi \f{busbar}, \f{shunt}, \f{coil} & Resolusi $\le$ 0,01 m$\Omega$ & Inspeksi, parameter motor \\
+		\hline
+		Meter LCR & Induktansi \f{coil} motor & $\ge$ 1 kHz & Parameter motor \\
+		\hline
+		\f{Tachometer} optik & Cek silang kecepatan & Sampai 7000 \gls{rpm} & \f{Back-EMF}, respons kecepatan \\
+		\hline
+		\f{Logic analyzer} & Sinyal Hall dan \gls{pwm} & $\ge$ 8 kanal, $\ge$ 24 MHz & Verifikasi Hall \\
+		\hline
+		ST-Link V2 (\gls{swd}), adaptor \gls{can}/USB & Pemrograman, debug, \f{logging} & Mendukung STM32F4 & Semua \\
+		\hline
+		Sekring/\f{breaker} DC + \f{pre-charge} + tombol \f{emergency stop} & Keselamatan & Sesuai arus dan $\ge$ 100 V DC & Semua \\
+		\hline
+	\end{tabular}
+\end{table}
+
+
+Demi keselamatan, motor dibaut pada dudukan dan bagian berputarnya diberi pelindung, karena motor tanpa beban dapat mencapai putaran tinggi. Pengujian dilakukan dengan sekring DC, rangkaian \f{pre-charge} untuk kapasitor \f{DC-link}, tombol \f{emergency stop}, dan peralatan yang berinsulasi.
+Pengujian dimulai pada tegangan dan arus rendah, kemudian dinaikkan bertahap setelah tiap tahap lulus.

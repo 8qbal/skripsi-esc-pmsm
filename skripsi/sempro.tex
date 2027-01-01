@@ -1,0 +1,86 @@
+% !BIB program = biber
+%
+% Buku sidang seminar proposal: hanya halaman yang sudah terisi.
+% Build: latexmk -pdf -outdir=build-sempro sempro.tex
+%
+% Template laporan tugas akhir Universitas Indonesia.
+% Nama file ini bebas; tidak harus thesis.tex.
+% Kompilasi yang direkomendasikan: latexmk -pdf -interaction=nonstopmode <nama-file-utama>.tex
+%
+% @author  Ichlasul Affan, Azhar Kurnia, et al.
+% @version 3.0.0
+%
+% Opsi utama kelas (case-sensitive):
+% format=monograph|journal,
+% type=Skripsi|Tesis|Disertasi|{Laporan Kerja Praktik}|{Kampus Merdeka},
+% jenjang=Sarjana|Magister|Doktor, lang=indonesian|english,
+% columns=1|2 (journal), print=twoside|oneside (monograph),
+% citation=apa|ieee|acm|vancouver|mla|harvard|chicago|
+%          turabian|acs|nature|science|aip|oscola|custom,
+% spacing=calibrated (1.4)|semantic (1.5),
+% paragraph=noindent|indent, plagiarismcheck=false|true
+%
+\documentclass[monograph, print=twoside, type=Skripsi, jenjang=Sarjana, lang=indonesian, citation=ieee]{uithesis}
+\UseRawInputEncoding
+
+% Muat metadata dan konfigurasi kelas (judul, penulis, pembimbing, dll.).
+% csquotes tidak punya gaya kutip "indonesian"; tanpa ini tanda kutip tercetak "?".
+\DeclareQuoteAlias{english}{indonesian}
+\input{config/settings}
+
+% Pustaka TikZ untuk diagram pada Bab 3.
+\usetikzlibrary{positioning,arrows.meta,calc}
+
+% Muat entri glossary/akronim (opsional).
+\input{config/glossary}
+
+% Nama berkas .bib tanpa ekstensi. Bisa lebih dari satu: {refs-a,refs-b}
+\bibliography{config/references}
+
+\begin{document}
+
+\input{config/abstrak}
+
+% Pengganti \makefrontmatter: sampul, judul dalam, abstrak, dan daftar isi,
+% gambar, tabel. Halaman yang belum terisi (orisinalitas, pengesahan,
+% pernyataan, kata pengantar, publikasi) tidak dimasukkan.
+\makeatletter
+\UI@typeset@sampul
+\UI@insertdummyblank
+\pagenumbering{roman}
+
+\addChapter{\UI@label@halamanJudul}
+\UI@typeset@judulDalam
+\UI@insertdummyblankonlypage
+
+\pagestyle{first-pages}
+\addChapter{\UI@label@abstrak}
+\UI@typeset@abstrak
+\UI@typeset@abstract
+
+\addDefaultListPage{\tableofcontents}
+\addDefaultListPage{\listoffigures}
+\addDefaultListPage{\listoftables}
+
+\noCAPinToC
+\ifUI@twosideprint
+  \ifodd\numexpr\value{UI@physicalpage}+1\relax\forceclearchapter\else\clearpage\fi
+\else
+  \clearpage
+\fi
+\global\UI@chapterstartedfalse
+\global\UI@chapterautoclearenabledtrue
+\pagenumbering{arabic}
+\pagestyle{standard}
+\setoddevenheader
+\makeatother
+
+% \input (bukan \include) agar tidak menimpa file .aux milik thesis.tex.
+\input{src/01-body/bab1}
+\input{src/01-body/bab2}
+\input{src/01-body/bab3}
+
+\makebibliography
+\makeglossarypage
+
+\end{document}

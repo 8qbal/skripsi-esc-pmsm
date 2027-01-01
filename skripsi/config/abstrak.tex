@@ -1,0 +1,13 @@
+% Abstrak dan kata kunci, dipakai thesis.tex dan sempro.tex.
+% Abstrak Indonesia (wajib).
+\begin{abstrakID}
+Motor \f{permanent magnet synchronous motor} (PMSM) membutuhkan pengendali elektronik yang mengatur arus tiga fasa sesuai posisi rotor. Penelitian ini merancang dan mengimplementasikan pengendali motor PMSM dengan target daya 5~kW pada tegangan bus 72~V berbasis mikrokontroler STM32F405. Perangkat keras merupakan hasil revisi dari rancangan \f{open source} BESC-G2 yang menggunakan empat MOSFET paralel tiap \f{switch}, \f{gate driver} terisolasi, dan pengukuran arus pada ketiga fasa. Firmware ditulis sendiri menggunakan metode \f{field oriented control} (FOC) dengan \f{space vector pulse width modulation} (SVPWM) dan sensor Hall, dengan sudut rotor di antara transisi sensor diperoleh melalui interpolasi, serta dilengkapi \f{field weakening} untuk memperluas rentang kecepatan. Pengujian dilakukan tanpa beban mekanik, meliputi fungsi dasar perangkat keras, pengukuran \f{back-EMF} motor, respons kecepatan, dan \f{field weakening}. Kinerja firmware dibandingkan dengan firmware VESC pada perangkat keras, motor, dan baterai yang sama berdasarkan \f{steady-state error}, \f{overshoot}, dan \f{settling time}.
+\end{abstrakID}
+\katakunci{PMSM, \f{field oriented control}, SVPWM, sensor Hall, STM32F405}
+
+
+% Abstract English (wajib).
+\begin{abstractEN}
+A permanent magnet synchronous motor (PMSM) requires an electronic controller that regulates the three-phase currents according to the rotor position. This research designs and implements a PMSM controller with a target power of 5~kW at a 72~V bus voltage, based on the STM32F405 microcontroller. The hardware is a revision of the open-source BESC-G2 design, which uses four parallel MOSFETs per switch, isolated gate drivers, and current measurement on all three phases. The firmware is written by the author using field-oriented control (FOC) with space vector pulse width modulation (SVPWM) and Hall sensors, where the rotor angle between sensor transitions is obtained by interpolation, and it includes field weakening to extend the speed range. Testing is carried out without mechanical load and covers basic hardware functions, motor back-EMF measurement, speed response, and field weakening. The performance of the firmware is compared with that of the VESC firmware on the same hardware, motor, and battery in terms of steady-state error, overshoot, and settling time.
+\end{abstractEN}
+\keywords{PMSM, field-oriented control, SVPWM, Hall sensor, STM32F405}

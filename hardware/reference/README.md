@@ -33,5 +33,5 @@ Desain ESC generasi kedua (KiCad: `besc g2.pro`, sheet `io`, `mcu`, `power`, `pw
 `firmware/`, `gerber/`, `datasheet/`, `documentation/`, dan `3d/`.
 
 ## Desain final
-`hardware/design/` = **BESC-Revised R1.1** (turunan BESC-G2, bus 120 V, KiCad 10). Alt 1 (VESC 4.12 rework)
+`hardware/design/` = **BESC-Revised R1.1** (turunan BESC-G2, bus 72 V, KiCad 10). Alt 1 (VESC 4.12 rework)
 dan Alt 2 (salinan BESC-G2) sudah dihapus; riwayatnya tetap ada di git.

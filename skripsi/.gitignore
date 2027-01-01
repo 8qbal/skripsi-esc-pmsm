@@ -44,3 +44,6 @@ thesis.pdf
 # latexmk output
 *.xdv
 _minted*/
+
+# Keluaran build buku sempro
+build-sempro/

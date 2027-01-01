@@ -21,6 +21,8 @@
 \UseRawInputEncoding
 
 % Muat metadata dan konfigurasi kelas (judul, penulis, pembimbing, dll.).
+% csquotes tidak punya gaya kutip "indonesian"; tanpa ini tanda kutip tercetak "?".
+\DeclareQuoteAlias{english}{indonesian}
 \input{config/settings}
 
 % Pustaka TikZ untuk diagram pada Bab 3.
@@ -41,25 +43,13 @@
 
 \begin{document}
 
-% Abstrak Indonesia (wajib).
-\begin{abstrakID}
-Isi abstrak Bahasa Indonesia.
-\end{abstrakID}
-\katakunci{kata kunci satu, kata kunci dua}
-
-
-% Abstract English (wajib).
-\begin{abstractEN}
-Abstract content in English.
-\end{abstractEN}
-\keywords{keyword one, keyword two}
+\input{config/abstrak}
 
 
 % Kata pengantar (opsional; untuk monograf non-KP/MBKM).
 \begin{kataPengantar}
 Template ini disediakan untuk orang-orang yang berencana menggunakan \latex~untuk membuat dokumen tugas akhir.
 
-\todo{Silakan ganti pesan ini dengan pendahuluan kata pengantar Anda.}
 
 Ucapan Terima Kasih:
 \begin{enumerate}[topsep=0pt,itemsep=-1ex,partopsep=1ex,parsep=1ex]
@@ -91,9 +81,6 @@ Ucapan Terima Kasih:
 \include{src/01-body/bab1}
 \include{src/01-body/bab2}
 \include{src/01-body/bab3}
-\include{src/01-body/bab4}
-\include{src/01-body/bab5}
-\include{src/01-body/kesimpulan}
 
 
 % Daftar pustaka.

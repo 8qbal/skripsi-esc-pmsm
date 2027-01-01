@@ -1,0 +1,66 @@
+%-----------------------------------------------------------------------------%
+\section{Gate Driver Terisolasi dan Bootstrap}
+\label{sec:teoriGateDriver}
+%-----------------------------------------------------------------------------%
+\f{Gate driver} menaikkan daya sinyal logika dari mikrokontroler menjadi arus gerbang yang cukup untuk menyalakan dan mematikan \gls{mosfet} dengan cepat.
+Pada lengan inverter, saklar sisi atas membutuhkan tegangan gerbang yang mengambang terhadap simpul fasa.
+Tegangan ini umum dibangkitkan oleh rangkaian \f{bootstrap}: kapasitor yang diisi lewat dioda ketika saklar sisi bawah menyala.
+
+UCC21520 adalah \f{gate driver} dua kanal dengan isolasi galvanik yang menyediakan arus puncak 4 A (sumber) dan 6 A (tarik) serta \f{dead time} yang dapat diprogram melalui resistor eksternal pada pin DT \cite{online:ucc21520}.
+Isolasi memisahkan sisi logika dari sisi daya, sehingga lonjakan tegangan pada simpul fasa tidak merambat ke mikrokontroler.
+Pada tegangan bus kelas 72 V, isolasi ini mengurangi risiko kerusakan akibat \f{ground bounce}.
+
+
+%-----------------------------------------------------------------------------%
+\section{Pengukuran Arus Fasa}
+\label{sec:teoriSensingArus}
+%-----------------------------------------------------------------------------%
+Pengukuran arus fasa dengan resistor \f{shunt} bersifat murah, linier, dan memiliki bandwidth lebar.
+Pada konfigurasi \f{low-side}, \f{shunt} dipasang di antara \f{source} saklar sisi bawah dan \f{ground}, sehingga tegangan mode-bersama pada amplifier sensor tetap kecil.
+Konsekuensinya, arus fasa hanya dapat diukur ketika saklar sisi bawah menyala, sehingga titik pengambilan sampel \gls{adc} harus disinkronkan dengan \gls{pwm}.
+
+Tegangan di \f{shunt} $R_s$ dikuatkan oleh amplifier arus dengan gain $G$ dan referensi tengah $V_{ref}$ untuk pengukuran dua arah,
+\begin{align}\label{equ:sensingArus}
+	V_{out} = G\,R_s\,I + V_{ref}
+\end{align}
+INA240 adalah amplifier arus dua arah dengan penolakan \gls{pwm} yang ditingkatkan, sehingga cocok untuk pengukuran arus motor \cite{online:ina240}.
+Rugi daya pada \f{shunt} sebesar $I^2 R_s$ harus berada di bawah rating dayanya.
+Resistor \f{shunt} yang dipakai adalah seri CSS2H-3920 \cite{online:css2h3920}.
+Resolusi pengukuran arus ditentukan oleh jumlah bit \gls{adc}, rentang tegangan \gls{adc}, serta $G R_s$.
+
+
+%-----------------------------------------------------------------------------%
+\section{Kapasitor DC-Link, Snubber, dan Ripple}
+\label{sec:teoriDCLink}
+%-----------------------------------------------------------------------------%
+Kapasitor \f{DC-link} menyerap arus berdenyut yang ditarik inverter sehingga arus dari baterai relatif halus.
+Arus efektif kapasitor bergantung pada indeks modulasi, faktor daya, dan arus fasa efektif.
+Kolar dan Round menurunkan ekspresi analitisnya untuk inverter tegangan dengan \gls{pwm} \cite{article:kolar2006}.
+Pada ekspresi tersebut indeks modulasi $M$ didefinisikan sebagai rasio amplitudo tegangan fasa terhadap $V_{dc}/2$.
+Terhadap indeks $m$ pada \equ~\ref{equ:vllMax}, hubungannya adalah $M = 2m/\sqrt{3}$.
+\begin{align}\label{equ:arusKapasitor}
+	I_{C,rms} = I_{ph}\sqrt{2M\left[\cfrac{\sqrt{3}}{4\pi} + \cos^{2}\varphi\left(\cfrac{\sqrt{3}}{\pi} - \cfrac{9M}{16}\right)\right]}
+\end{align}
+Arus ini menimbulkan panas pada \gls{esr} kapasitor sebesar $I_{C,rms}^{2}\,\mathrm{ESR}$, dan nilainya harus berada di bawah rating arus \f{ripple} kapasitor.
+Kombinasi kapasitor elektrolit (kapasitansi besar) dan kapasitor film atau keramik (\gls{esr} rendah, respons cepat) sering dipakai agar lonjakan tegangan akibat induktansi parasit dapat diredam.
+Rangkaian \f{snubber} RC pada \f{DC-link} menurunkan lonjakan tegangan pada transisi \f{switching} \cite{book:mohan2003}.
+
+
+%-----------------------------------------------------------------------------%
+\section{Perancangan PCB Arus Tinggi dan Busbar}
+\label{sec:teoriPCB}
+%-----------------------------------------------------------------------------%
+Pada \gls{pcb} berarus tinggi, jejak tembaga menjadi elemen resistif yang menghasilkan panas $I^2 R$.
+Resistansi sebuah konduktor tembaga dengan panjang $\ell$ dan luas penampang $A$ adalah
+\begin{align}\label{equ:resistansiKonduktor}
+	R = \rho\,\cfrac{\ell}{A}
+\end{align}
+dengan resistivitas tembaga $\rho \approx 1{,}72 \times 10^{-8}$~$\Omega\cdot$m pada 20~$^\circ$C, dan nilainya meningkat sekitar 0,39\% per derajat Celsius.
+Lapisan tembaga standar (35~$\mu$m atau 1 oz) hanya memberi luas penampang kecil, sehingga arus puluhan ampere sebaiknya dialirkan lewat \f{busbar} atau tembaga yang lebih tebal.
+Kerapatan arus kontinu yang lazim untuk batang tembaga di udara bebas berada pada kisaran 5--8 A/mm$^2$ sebagai pedoman kasar. Nilai ini bergantung pada pendinginan dan kenaikan suhu yang diizinkan.
+
+Dua hal lain perlu diperhatikan.
+Pertama, induktansi parasit pada loop komutasi (kapasitor \f{DC-link}, \gls{mosfet} sisi atas, dan \gls{mosfet} sisi bawah) harus kecil karena $L\,\mathrm{d}i/\mathrm{d}t$ menimbulkan lonjakan tegangan pada \gls{mosfet}.
+Kedua, pengukuran tegangan pada \f{shunt} harus memakai sambungan Kelvin (empat kawat) agar resistansi jejak tidak ikut terbaca.
+
+

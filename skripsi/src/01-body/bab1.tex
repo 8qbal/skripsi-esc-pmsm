@@ -2,25 +2,22 @@
 \chapter{\babSatu}
 \label{bab:1}
 %-----------------------------------------------------------------------------%
-Bab ini menjelaskan latar belakang, permasalahan, tujuan, dan manfaat penelitian perancangan dan implementasi pengendali motor \gls{bldc} berdaya 5 kW pada tegangan bus 72 V.
-Bab ini juga memaparkan posisi penelitian terhadap pengendali sejenis, langkah penelitian, dan sistematika penulisan laporan.
+Bab ini menjelaskan latar belakang, rumusan masalah, batasan masalah, tujuan, dan metode dari penelitian perancangan dan implementasi pengendali \gls{pmsm} berdaya 5 kW pada tegangan bus 72 V, serta sistematika penulisan.
 
 
 %-----------------------------------------------------------------------------%
 \section{Latar Belakang}
 \label{sec:latarBelakang}
 %-----------------------------------------------------------------------------%
-Motor \gls{bldc} banyak digunakan pada kendaraan listrik ringan, penggerak industri, dan aktuator karena efisiensinya tinggi, rasio torsi terhadap bobotnya baik, dan tidak memerlukan sikat sehingga perawatannya rendah \cite{book:krishnan2010,article:pillay1989}.
-Berbeda dengan motor arus searah berkomutator, motor \gls{bldc} tidak dapat berputar hanya dengan menghubungkannya ke sumber tegangan.
-Arus pada belitan stator harus dikomutasi secara elektronik sesuai posisi rotor, sehingga motor selalu membutuhkan pengendali yang terdiri atas inverter tiga fasa, rangkaian penggerak gerbang (\f{gate driver}), pengukuran arus dan tegangan, serta mikrokontroler yang menjalankan algoritma kendali \cite{book:krause2013,book:mohan2003}.
+Motor \gls{pmsm} banyak digunakan pada kendaraan listrik ringan, penggerak industri, dan aktuator karena efisiensinya tinggi, rasio torsi terhadap bobotnya baik, dan tidak memerlukan \f{brush} sehingga perawatannya rendah \cite{book:krishnan2010,article:pillay1989}.
+Berbeda dengan motor arus searah berkomutator, motor \gls{pmsm} tidak dapat berputar hanya dengan menghubungkannya ke sumber tegangan searah.
+Arus tiga fasa pada \f{coil} stator harus diatur secara elektronik sesuai posisi rotor, sehingga motor selalu membutuhkan pengendali yang terdiri atas inverter tiga fasa, rangkaian \f{gate driver}, sensor arus dan tegangan, serta mikrokontroler yang menjalankan algoritma kendali \cite{book:krause2013,book:mohan2003}.
 
-Salah satu platform pengendali sumber terbuka yang paling banyak dirujuk adalah VESC \cite{online:vesc}.
-Desain perangkat keras dan perangkat lunak VESC tersedia terbuka \cite{online:vesc_hardware,online:vesc_firmware}, dan telah melahirkan berbagai turunan, antara lain BESC-G2 \cite{online:besc_g2}.
-Namun, VESC 4.12 dirancang untuk daya menengah.
-Analisis awal penulis terhadap rancangan VESC 4.12 menunjukkan bahwa resistor \f{shunt} 1~m$\Omega$ berdaya 7~W membatasi arus kontinu per fasa pada sekitar 50--65 A.
-Pada baterai 6S sampai 12S, batas ini setara dengan daya kontinu sekitar 1,5--2,5 kW.
-Selain itu, tegangan operasi maksimum MOSFET dan \f{gate driver} pada rancangan tersebut hanya sekitar 60 V.
-Kebutuhan penggerak berdaya 5 kW, misalnya untuk kendaraan listrik roda dua atau tiga, tidak dapat dipenuhi tanpa perubahan pada perangkat kerasnya.
+Salah satu platform pengendali \f{open source} yang paling banyak dirujuk adalah VESC \cite{online:vesc}.
+Firmware VESC tersedia terbuka \cite{online:vesc_firmware} dan dapat dijalankan pada berbagai rancangan perangkat keras.
+Salah satunya adalah BESC-G2 \cite{online:besc_g2}, pengendali dengan empat MOSFET paralel per \f{switch}, \f{gate driver} terisolasi, pengukuran arus pada ketiga fasa, dan konfigurasi perangkat keras untuk firmware VESC.
+Rancangan ini menjadi dasar untuk pengendali kelas 5 kW.
+Akan tetapi, repositorinya tidak mencantumkan rating daya maupun hasil pengujian, sehingga kesesuaiannya untuk motor \f{rating} 5 kW perlu diperiksa lewat perhitungan.
 
 Pada daya yang sama, menaikkan tegangan bus akan menurunkan arus yang harus ditangani.
 Dengan efisiensi inverter 97\%, daya 5 kW membutuhkan arus bus sekitar 86 A pada 60 V, sekitar 72 A pada 72 V, dan sekitar 59 A pada 87,6 V.
@@ -28,52 +25,50 @@ Arus yang lebih rendah menurunkan rugi konduksi ($I^2R$), memperkecil tegangan j
 Baterai \gls{lfp} 24 sel seri (24S) memiliki tegangan nominal 76,8 V dan tegangan maksimum 87,6 V saat terisi penuh, sehingga masuk akal dipakai sebagai sumber daya kelas 72 V.
 Tegangan ini membutuhkan MOSFET dengan rating 150 V, \f{gate driver} terisolasi, dan kapasitor \f{DC-link} berating 100 V atau lebih.
 
-Penulis merancang pengendali BESC-Revised R1.1 sebagai turunan BESC-G2 dengan komponen daya yang disesuaikan untuk 5 kW pada kelas tegangan 72 V.
-Tahap daya menggunakan MOSFET 150 V yang diparalel empat buah per saklar (total 24 MOSFET), \f{gate driver} terisolasi UCC21520 \cite{online:ucc21520}, pengukur arus tiga fasa dengan INA240 \cite{online:ina240} dan \f{shunt} 0,2~m$\Omega$, serta kapasitor \f{DC-link} 100 V.
+Penulis merevisi \gls{pcb} BESC-G2 untuk dipakai sebagai pengendali pada penelitian ini.
+Susunan \f{power stage} dipertahankan: 24 MOSFET (empat paralel per \f{switch}), tiga \f{gate driver} terisolasi UCC21520 \cite{online:ucc21520}, pengukur arus tiga fasa dengan INA240 \cite{online:ina240} dan \f{shunt} 0,2~m$\Omega$, serta kapasitor \f{DC-link} 100 V.
+Perubahan utamanya adalah penggantian MOSFET 135 V dengan IPP051N15N5 150 V \cite{online:ipp051n15n5}, penambahan resistor \f{gate}-\f{source} pada tiap MOSFET, dan penggantian komponen \f{shunt} dengan nilai resistansi yang sama.
 Mikrokontroler yang dipakai adalah STM32F405 \cite{online:stm32f405}.
-\todo{Lengkapi dengan tabel perbedaan BESC-Revised R1.1 terhadap BESC-G2 (komponen, nilai, rating), setelah repositori BESC-G2 di-\f{clone}.}
 
 Perangkat keras ini sebenarnya dapat menjalankan firmware VESC dengan penyesuaian parameter.
 Akan tetapi, firmware VESC berukuran besar dan mencakup banyak fitur yang tidak semuanya diperlukan, sehingga sulit dipahami dan dimodifikasi secara menyeluruh.
-Penulis menulis firmware kendali sendiri berbasis \gls{foc} dengan sensor Hall, sehingga seluruh alur kendali (pembacaan sensor, estimasi sudut, loop arus, \gls{svpwm}, dan proteksi) dapat dipahami dan dikontrol penuh.
+Penulis menulis firmware kendali sendiri berbasis \gls{foc} dengan sensor Hall, sehingga seluruh alur kendali (pembacaan sensor, estimasi sudut, loop arus, dan \gls{svpwm}) dapat dipahami dan dikontrol penuh.
+Firmware tersebut juga dilengkapi \f{field weakening}, karena tanpa fitur ini kecepatan motor dibatasi oleh \f{back-EMF} yang mendekati tegangan maksimum inverter.
 Karena perangkat kerasnya sama, firmware VESC dapat berfungsi sebagai pembanding (\f{baseline}) yang objektif bagi firmware buatan penulis.
 
-Dengan demikian, penelitian ini memiliki dua sisi.
-Sisi pertama adalah perangkat keras: apakah rancangan BESC-Revised R1.1 benar-benar mampu menangani daya 5 kW pada tegangan bus 72 V, dan di mana batas kemampuannya.
-Sisi kedua adalah kendali: bagaimana kinerja firmware \gls{foc} berbasis sensor Hall yang ditulis sendiri dibandingkan dengan firmware VESC pada perangkat keras, motor, dan baterai yang sama.
+Oleh karena itu, pada penelitian ini dirancang dan diimplementasikan pengendali motor \gls{pmsm} dengan target daya 5 kW pada tegangan bus 72 V.
+Target daya tersebut mengikuti rating motor yang digunakan, yaitu 5 kW, dan menjadi dasar perhitungan serta perancangan perangkat keras, sedangkan pengujian dilakukan tanpa beban mekanik.
+Pengujian mencakup fungsi dasar perangkat keras, pengukuran \f{back-EMF} motor, serta respons kecepatan firmware \gls{foc} berbasis sensor Hall yang ditulis sendiri dibandingkan dengan firmware VESC pada perangkat keras, motor, dan baterai yang sama.
+Fungsi \f{field weakening} diperiksa terpisah dari perbandingan tersebut.
+Sebagian besar \f{power stage} \gls{pcb} hasil revisi sama dengan BESC-G2, sehingga kontribusi penelitian ini tidak terletak pada topologi perangkat keras, melainkan pada perhitungan perangkat keras terhadap target 5 kW dan pada firmware kendali yang ditulis sendiri.
 
 
 %-----------------------------------------------------------------------------%
-\section{Permasalahan}
-\label{sec:permasalahan}
-%-----------------------------------------------------------------------------%
-
-%-----------------------------------------------------------------------------%
-\subsection{Definisi Permasalahan}
+\section{Rumusan Masalah}
 \label{sec:definisiPermasalahan}
 %-----------------------------------------------------------------------------%
-Berdasarkan latar belakang di atas, permasalahan yang diselesaikan dalam penelitian ini dirumuskan sebagai berikut:
+Berdasarkan latar belakang di atas, permasalahan yang diselesaikan dalam penelitian ini dirumuskan sebagai berikut.
 \begin{enumerate}
-	\item Bagaimana merancang tahap daya, \f{gate driver}, pengukuran arus dan tegangan, serta pembagian arus pada \f{busbar} dan \gls{pcb} agar pengendali mampu menyalurkan daya 5 kW pada tegangan bus kelas 72 V?
-	\item Apakah perangkat keras hasil rancangan memenuhi target kemampuan (arus, daya, suhu, \f{ripple} tegangan bus, dan efisiensi) ketika diuji, dan di mana batas kemampuannya?
-	\item Bagaimana merancang dan mengimplementasikan algoritma \gls{foc} berbasis sensor Hall, termasuk estimasi sudut rotor di antara transisi sensor Hall, pada \gls{mcu} STM32F405?
-	\item Bagaimana kinerja firmware buatan penulis dibandingkan dengan firmware VESC pada perangkat keras, motor, dan baterai yang sama, ditinjau dari respons loop arus, riak kecepatan pada putaran rendah, efisiensi, dan beban komputasi?
+	\item Bagaimana merancang \f{power stage}, \f{gate driver}, dan pengukuran arus pada \gls{pcb} agar sesuai untuk daya 5 kW pada tegangan bus kelas 72 V?
+	\item Apakah fungsi dasar perangkat keras hasil rancangan (\f{power rail}, pembacaan sensor, \f{ripple} tegangan bus, dan lonjakan $V_{ds}$) bekerja sesuai rancangan pada pengujian tanpa beban?
+	\item Bagaimana merancang dan mengimplementasikan algoritma \gls{foc} berbasis sensor Hall, termasuk estimasi sudut rotor di antara transisi sensor Hall dan \f{field weakening}, pada \gls{mcu} STM32F405?
+	\item Bagaimana kinerja firmware buatan penulis dibandingkan dengan firmware VESC pada perangkat keras, motor, dan baterai yang sama, ditinjau dari \f{steady-state error}, \f{overshoot}, dan \f{settling time} pada pengujian tanpa beban?
 \end{enumerate}
 
+
 %-----------------------------------------------------------------------------%
-\subsection{Batasan Permasalahan}
+\section{Batasan Masalah}
 \label{sec:batasanPermasalahan}
 %-----------------------------------------------------------------------------%
-Agar penelitian terarah, ruang lingkup dibatasi sebagai berikut:
+Agar penelitian terarah, ruang lingkup dibatasi sebagai berikut.
 \begin{enumerate}
-	\item Perangkat keras yang diteliti adalah BESC-Revised R1.1 yang telah dirancang penulis. Penelitian tidak membahas perancangan ulang dari awal.
+	\item Perangkat keras yang diteliti adalah \gls{pcb} hasil revisi penulis dari BESC-G2. Penelitian tidak membahas perancangan ulang dari awal.
 	\item Sumber daya adalah baterai \gls{lfp} 24S dengan tegangan nominal 76,8 V. Rentang kerja yang diuji adalah 60--87,6 V, dengan batas atas ditentukan oleh rating kapasitor \f{DC-link} (100 V).
-	\item Daya target 5 kW adalah daya listrik yang dikirim inverter ke motor, secara kontinu pada suhu terkontrol, dengan pendinginan yang tersedia pada prototipe.
-	\item Motor yang digunakan adalah motor \gls{bldc} berpenguat magnet permanen dengan tiga sensor Hall. Kendali tanpa sensor (\f{sensorless}) tidak dibahas.
-	\item Metode kendali yang diimplementasikan adalah \gls{foc} dengan loop arus (sumbu $d$ dan $q$). Loop kecepatan bersifat pelengkap. Pelemahan medan (\f{field weakening}) dan pengereman regeneratif tidak dibahas.
+	\item Daya 5 kW, yaitu daya listrik yang dikirim inverter ke motor, mengikuti rating motor dan menjadi dasar perhitungan serta perancangan. Pengujian dilakukan tanpa beban mekanik, sehingga kemampuan daya, suhu pada beban penuh, dan efisiensi tidak diverifikasi secara eksperimen.
+	\item Motor yang digunakan adalah QS Motor 165 V1 5 kW \cite{online:qs165}, motor magnet permanen jenis \f{mid drive} yang pada penelitian ini dikendalikan sebagai \gls{pmsm}, dengan umpan balik posisi dari tiga sensor Hall. Kendali tanpa sensor (\f{sensorless}) tidak dibahas.
+	\item Metode kendali yang diimplementasikan adalah \gls{foc} dengan loop arus (sumbu $d$ dan $q$) dan loop kecepatan. \f{Field weakening} diterapkan dengan umpan balik tegangan dan hanya diuji tanpa beban, pada kecepatan yang dibatasi oleh rating tegangan kapasitor \f{DC-link} dan putaran maksimum motor. \f{Maximum torque per ampere} (MTPA) dan pengereman regeneratif sebagai fitur tidak dibahas.
 	\item Pembanding kinerja kendali hanya firmware VESC yang dijalankan pada perangkat keras yang sama. Penelitian tidak membandingkan dengan pengendali komersial lain.
-	\item Pengujian dilakukan di laboratorium dengan beban bertahap dan pemantauan suhu. Uji ketahanan jangka panjang dan uji lingkungan (getaran, kelembapan) tidak dilakukan.
-	\item \todo{Tegaskan batasan implementasi firmware: tahap yang sudah selesai pada saat laporan ini ditulis dan tahap yang menyusul (mis.\ pengujian penuh \gls{foc} menyusul setelah firmware selesai).}
+	\item Uji ketahanan jangka panjang dan uji lingkungan (getaran, kelembapan) tidak dilakukan.
 \end{enumerate}
 
 
@@ -81,82 +76,32 @@ Agar penelitian terarah, ruang lingkup dibatasi sebagai berikut:
 \section{Tujuan Penelitian}
 \label{sec:tujuanPenelitian}
 %-----------------------------------------------------------------------------%
-Tujuan penelitian ini adalah:
+Penelitian ini memiliki tujuan sebagai berikut.
 \begin{enumerate}
-	\item Menghasilkan rancangan dan perhitungan perangkat keras pengendali motor \gls{bldc} 5 kW untuk tegangan bus kelas 72 V, yang mencakup tahap daya, \f{gate driver}, pengukuran arus dan tegangan, \f{DC-link}, serta \f{busbar}.
-	\item Memverifikasi kemampuan perangkat keras terhadap target spesifikasi melalui pengukuran arus fasa, suhu, \f{ripple} tegangan bus, dan efisiensi, serta membandingkannya dengan perhitungan teoretis.
-	\item Merancang dan mengimplementasikan firmware \gls{foc} berbasis sensor Hall pada STM32F405 dengan estimasi sudut rotor menggunakan interpolasi di antara transisi sensor Hall.
-	\item Membandingkan kinerja firmware buatan penulis dengan firmware VESC pada perangkat keras yang sama secara kuantitatif.
+	\item Menghasilkan rancangan dan perhitungan perangkat keras pengendali motor \gls{pmsm} 5 kW untuk tegangan bus kelas 72 V, yang mencakup \f{power stage}, \f{gate driver}, dan pengukuran arus.
+	\item Memverifikasi fungsi dasar perangkat keras pada pengujian tanpa beban melalui pengukuran tegangan \f{rail}, \f{error} sensor, \f{ripple} tegangan bus, dan lonjakan $V_{ds}$.
+	\item Merancang dan mengimplementasikan firmware \gls{foc} berbasis sensor Hall pada STM32F405 dengan estimasi sudut rotor menggunakan interpolasi di antara transisi sensor Hall, serta \f{field weakening} untuk memperluas rentang kecepatan.
+	\item Membandingkan respons kecepatan tanpa beban firmware buatan penulis dengan firmware VESC pada perangkat keras yang sama secara kuantitatif.
 \end{enumerate}
 
 
 %-----------------------------------------------------------------------------%
-\section{Manfaat Penelitian}
-\label{sec:manfaatPenelitian}
-%-----------------------------------------------------------------------------%
-Manfaat penelitian ini adalah sebagai berikut:
-\begin{enumerate}
-	\item Manfaat akademis: dokumentasi terukur mengenai batas kemampuan pengendali \gls{bldc} sumber terbuka yang dinaikkan ke kelas 5 kW/72 V, serta data perbandingan firmware sendiri dengan firmware VESC. Data ini dapat menjadi rujukan bagi pengembang pengendali sejenis.
-	\item Manfaat praktis: prototipe pengendali 5 kW yang dapat dipakai sebagai dasar penggerak kendaraan listrik ringan, dengan firmware yang dipahami dan dapat dimodifikasi penuh.
-	\item Manfaat bagi penulis: pemahaman menyeluruh tentang rantai perancangan pengendali motor, dari perhitungan komponen daya sampai algoritma kendali.
-\end{enumerate}
-
-
-%-----------------------------------------------------------------------------%
-\section{Posisi Penelitian}
-\label{sec:posisiPenelitian}
-%-----------------------------------------------------------------------------%
-\tab~\ref{tab:posisiPenelitian} membandingkan penelitian ini dengan pengendali sumber terbuka yang menjadi acuan.
-VESC 4.12 \cite{online:vesc_hardware} adalah titik awal analisis, BESC-G2 \cite{online:besc_g2} adalah desain yang diturunkan, dan BESC-Revised R1.1 adalah perangkat keras yang diteliti.
-Nilai untuk VESC 4.12 diambil dari desainnya dan dari analisis awal penulis.
-Nilai BESC-G2 belum diisi karena membutuhkan pembacaan repositorinya.
-
-\begin{table}
-	\centering
-	\caption{Posisi penelitian terhadap pengendali sumber terbuka acuan}
-	\label{tab:posisiPenelitian}
-	\begin{tabular}{| p{3.2cm} | p{3.4cm} | p{2.6cm} | p{3.6cm} |}
-		\hline
-		\bo{Aspek} & \bo{VESC 4.12} & \bo{BESC-G2} & \bo{Penelitian ini (R1.1)} \\
-		\hline
-		Tegangan kerja & Sampai sekitar 60 V & \f{[isi]} & 60--87,6 V (baterai 24S \gls{lfp}) \\
-		\hline
-		\f{Gate driver} & DRV8302 (tidak terisolasi) & \f{[isi]} & UCC21520 (terisolasi), 3 buah \\
-		\hline
-		MOSFET & 1 per saklar, 60 V & \f{[isi]} & 4 paralel per saklar, 150 V (24 buah) \\
-		\hline
-		Pengukuran arus & \f{Shunt} 1~m$\Omega$ & \f{[isi]} & \f{Shunt} 0,2~m$\Omega$ per fasa, INA240 \\
-		\hline
-		Daya kontinu & Sekitar 1,5--2,5 kW & \f{[isi]} & Target 5 kW \\
-		\hline
-		Firmware & VESC & VESC & Ditulis sendiri (\gls{foc}, sensor Hall), dibandingkan dengan VESC \\
-		\hline
-	\end{tabular}
-\end{table}
-
-Perbedaan utama penelitian ini terletak pada dua hal.
-Pertama, penelitian ini memverifikasi secara terukur kemampuan perangkat keras pada 5 kW/72 V terhadap perhitungan teoretis.
-Kedua, firmware kendali ditulis sendiri dan dibandingkan secara langsung dengan firmware VESC pada perangkat keras yang sama.
-Karena perangkat keras dan kondisi uji sama, selisih kinerja yang terukur dapat dikaitkan dengan firmware.
-
-
-%-----------------------------------------------------------------------------%
-\section{Langkah Penelitian}
+\section{Metode Penelitian}
 \label{sec:langkahPenelitian}
 %-----------------------------------------------------------------------------%
-Berikut ini adalah langkah penelitian yang dilakukan. Rincian masukan, proses, dan keluaran tiap langkah dijelaskan pada Bab~\ref{bab:3}.
+Metode penelitian yang dilakukan adalah sebagai berikut. Rincian tiap tahap dijelaskan pada Bab~\ref{bab:3}.
 \begin{enumerate}
-	\item Tinjauan literatur \\
-	Pada tahap ini, dipelajari teori motor \gls{bldc}, metode kendali, inverter tiga fasa, \f{gate driver}, pengukuran arus, dan perancangan \gls{pcb} arus tinggi.
-	\item Penentuan spesifikasi dan asumsi \\
+	\item Studi literatur \\
+	Pada tahap ini, dipelajari teori motor \gls{pmsm}, metode kendali, inverter tiga fasa, \f{gate driver}, pengukuran arus, dan perancangan \gls{pcb} arus tinggi dari buku referensi, artikel ilmiah, \f{datasheet}, dan dokumentasi proyek \f{open source}.
+	\item Konsultasi dan bimbingan \\
+	Rancangan, metode, dan tahapan penelitian didiskusikan dengan dosen pembimbing untuk memperoleh arahan dan evaluasi.
+	\item Perancangan sistem \\
 	Target daya, rentang tegangan, arus fasa, dan batas suhu ditetapkan sebagai dasar perancangan dan kriteria lulus pengujian.
-	\item Perhitungan dan perancangan perangkat keras \\
-	Arus fasa, rugi MOSFET, \f{shunt}, penguatan INA240, pembagi tegangan, \f{dead time}, \f{DC-link}, dan \f{busbar} dihitung, lalu dituangkan ke skematik dan \gls{pcb} BESC-Revised R1.1.
-	\item Perancangan kendali dan firmware \\
-	Model motor, struktur \gls{foc}, desain pengendali \gls{pi}, pengaturan waktu pengambilan sampel \gls{adc}, dan proteksi dirancang, lalu divalidasi melalui simulasi sebelum diimplementasikan pada firmware.
+	Arus fasa, rugi MOSFET, \f{shunt}, \f{gain} INA240, dan \f{dead time} dihitung, lalu dituangkan ke skematik dan \gls{pcb} hasil revisi.
+	Struktur \gls{foc}, pengendali \gls{pi}, dan pengaturan waktu pengambilan sampel \gls{adc} dirancang secara paralel.
 	\item Implementasi dan pengujian \\
-	Perangkat keras dirakit dan diuji bertahap. Firmware buatan penulis dan firmware VESC diuji pada kondisi yang sama.
-	\item Analisis dan kesimpulan \\
+	Perangkat keras dirakit, firmware diimplementasikan pada STM32F405, lalu keduanya diuji bertahap, mulai dari tegangan dan arus rendah. Setelah itu \f{back-EMF} motor diukur, lalu respons kecepatan tanpa beban diuji dengan firmware buatan penulis dan firmware VESC pada kondisi yang sama. \f{Field weakening} pada firmware buatan penulis diuji paling akhir.
+	\item Analisis hasil dan penarikan kesimpulan \\
 	Hasil pengukuran dibandingkan dengan perhitungan teoretis dan antar firmware, lalu ditarik kesimpulan beserta saran.
 \end{enumerate}
 
@@ -165,18 +110,18 @@ Berikut ini adalah langkah penelitian yang dilakukan. Rincian masukan, proses, d
 \section{Sistematika Penulisan}
 \label{sec:sistematikaPenulisan}
 %-----------------------------------------------------------------------------%
-Sistematika penulisan laporan adalah sebagai berikut:
+Skripsi ini terdiri atas enam bab, yaitu sebagai berikut.
 \begin{itemize}
-	\item Bab 1 \babSatu \\
-		Bab ini mencakup latar belakang, permasalahan, tujuan, manfaat, posisi, dan langkah penelitian.
-	\item Bab 2 \babDua \\
-		Bab ini mencakup teori motor \gls{bldc}, metode kendali, inverter tiga fasa, \f{gate driver}, pengukuran arus, kapasitor \f{DC-link}, perancangan \gls{pcb} arus tinggi, mikrokontroler STM32F405, dan penelitian terkait.
-	\item Bab 3 \babTiga \\
-		Bab ini mencakup alur penelitian, spesifikasi, perhitungan dan perancangan perangkat keras, perancangan kendali dan firmware, rencana pengujian, serta alat ukur yang digunakan.
-	\item Bab 4 \babEmpat \\
-		Bab ini mencakup pembahasan implementasi perangkat keras dan firmware.
-	\item Bab 5 \babLima \\
-		Bab ini mencakup hasil pengujian, analisis hasil, dan perbandingan dengan perhitungan teoretis serta firmware VESC.
-	\item Bab 6 \kesimpulan \\
-		Bab ini mencakup kesimpulan akhir penelitian dan saran untuk pengembangan berikutnya.
+	\item Bab~\ref{bab:1} Pendahuluan \\
+	Bab ini berisi latar belakang, rumusan masalah, batasan masalah, tujuan penelitian, metode penelitian, dan sistematika penulisan.
+	\item Bab~\ref{bab:2} Tinjauan Pustaka \\
+	Bab ini membahas teori yang mendukung penelitian, meliputi motor magnet permanen, sensor Hall, metode kendali motor, inverter tiga fasa, MOSFET daya, mikrokontroler STM32F405, penelitian terkait, dan metrik kinerja.
+	\item Bab~\ref{bab:3} Metodologi Penelitian \\
+	Bab ini memaparkan alur penelitian, spesifikasi dan asumsi, perhitungan perangkat keras, perancangan kendali dan firmware, rencana pengujian, serta alat ukur.
+	\item Bab~4 Implementasi Sistem \\
+	Bab ini menjelaskan implementasi perangkat keras dan firmware.
+	\item Bab~5 Pengujian dan Analisis Hasil \\
+	Bab ini menyajikan hasil pengujian beserta analisisnya.
+	\item Bab~6 Penutup \\
+	Bab ini berisi kesimpulan dan saran.
 \end{itemize}
